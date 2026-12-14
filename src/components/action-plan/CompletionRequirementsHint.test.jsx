@@ -49,4 +49,11 @@ describe('CompletionRequirementsHint', () => {
     render(<CompletionRequirementsHint status="Not Achieved" />);
     expect(screen.queryByText(/^Setelah bulan ditutup, rencana ini masuk antrean/)).not.toBeInTheDocument();
   });
+
+  it('marks evidence optional for Not Achieved when the policy is off', () => {
+    render(<CompletionRequirementsHint status="Not Achieved" evidenceRequired={false} />);
+    expect(screen.queryByText(/Minimal satu bukti/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Bukti tidak wajib/)).toBeInTheDocument();
+    expect(screen.getByText(/Kategori penyebab/)).toBeInTheDocument();
+  });
 });

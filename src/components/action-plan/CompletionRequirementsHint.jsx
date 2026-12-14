@@ -12,7 +12,7 @@ import { CheckCircle2, XCircle, Info } from 'lucide-react';
  * scored zero automatically and skips grading entirely, so it was being chosen for work
  * that had simply not finished yet.
  */
-export default function CompletionRequirementsHint({ status }) {
+export default function CompletionRequirementsHint({ status, evidenceRequired = true }) {
   if (status !== 'Achieved' && status !== 'Not Achieved') return null;
 
   const achieved = status === 'Achieved';
@@ -28,7 +28,9 @@ export default function CompletionRequirementsHint({ status }) {
       'Pastikan tautannya bisa dibuka orang lain, bukan tautan yang terkunci di akun Anda.',
     ]
     : [
-      'Minimal satu bukti — berkas atau tautan yang menunjukkan apa yang sudah dikerjakan.',
+      evidenceRequired
+        ? 'Minimal satu bukti — berkas atau tautan yang menunjukkan apa yang sudah dikerjakan.'
+        : 'Bukti tidak wajib, tapi lampirkan bila ada berkas atau tautan yang menunjukkan apa yang sudah dikerjakan.',
       'Kategori penyebab dan penjelasannya, pada bagian merah di bawah.',
     ];
 

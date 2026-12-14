@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { batchResolveProfiles, collectAllPicUuids, fetchScoringPolicies } from '../utils/picUtils';
+import { batchResolveProfiles, collectAllPicUuids, fetchScoringPolicies, DEFAULT_SCORING_POLICIES } from '../utils/picUtils';
 
 /**
  * Hook to batch-resolve PIC UUIDs from a list of plans into display names.
@@ -44,7 +44,7 @@ export function usePicProfiles(plans) {
  * Hook to fetch scoring policies (e.g., allow_multiple_pics) for a company.
  */
 export function useScoringPolicies(companyId) {
-    const [policies, setPolicies] = useState({ allow_multiple_pics: true });
+    const [policies, setPolicies] = useState({ ...DEFAULT_SCORING_POLICIES });
     const [loading, setLoading] = useState(true);
 
     const refetch = useCallback(async () => {
@@ -58,7 +58,7 @@ export function useScoringPolicies(companyId) {
         if (companyId) {
             refetch();
         } else {
-            setPolicies({ allow_multiple_pics: true });
+            setPolicies({ ...DEFAULT_SCORING_POLICIES });
             setLoading(false);
         }
     }, [companyId, refetch]);

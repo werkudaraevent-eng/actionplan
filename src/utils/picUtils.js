@@ -215,11 +215,39 @@ export function isUserPicOfPlan(plan, profile) {
 }
 
 /**
+ * Defaults for system_settings.scoring_policies. A key missing from the stored JSONB
+ * falls back to these, so companies saved before a key existed keep the old behaviour.
+ * - require_evidence_not_achieved: Not Achieved needs at least one evidence attachment.
+ */
+export const DEFAULT_SCORING_POLICIES = Object.freeze({
+    allow_multiple_pics: true,
+    require_evidence_not_achieved: true,
+});
+
+export function normalizeScoringPolicies(raw) {
+    const policies = raw || {};
+    return {
+        allow_multiple_pics: policies.allow_multiple_pics ?? DEFAULT_SCORING_POLICIES.allow_multiple_pics,
+        require_evidence_not_achieved: policies.require_evidence_not_achieved ?? DEFAULT_SCORING_POLICIES.require_evidence_not_achieved,
+    };
+}
+
+/**
+ * Whether a plan saved with this status must carry at least one evidence attachment.
+ * Achieved always does; Not Achieved only while the company policy requires it.
+ */
+export function isEvidenceRequired(status, policies) {
+    if (status === 'Achieved') return true;
+    if (status === 'Not Achieved') return normalizeScoringPolicies(policies).require_evidence_not_achieved;
+    return false;
+}
+
+/**
  * Fetch the scoring_policies JSONB from system_settings for a company.
  * Returns the parsed object or defaults.
  */
 export async function fetchScoringPolicies(companyId) {
-    if (!companyId) return { allow_multiple_pics: true };
+    if (!companyId) return { ...DEFAULT_SCORING_POLICIES };
 
     try {
         const { data, error } = await supabase
@@ -230,13 +258,10 @@ export async function fetchScoringPolicies(companyId) {
 
         if (error) throw error;
 
-        const policies = data?.scoring_policies || {};
-        return {
-            allow_multiple_pics: policies.allow_multiple_pics ?? true,
-        };
+        return normalizeScoringPolicies(data?.scoring_policies);
     } catch (err) {
         console.error('[picUtils] Failed to fetch scoring policies:', err);
-        return { allow_multiple_pics: true };
+        return { ...DEFAULT_SCORING_POLICIES };
     }
 }
 

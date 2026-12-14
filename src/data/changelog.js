@@ -13,6 +13,15 @@
 
 export const CHANGELOG = [
   {
+    version: '1.31.0',
+    date: '2026-12-14',
+    title: 'Bukti Not Achieved Bisa Dibuat Opsional',
+    changes: [
+      { type: 'feature', description: 'Toggle baru Require Evidence for Not Achieved di Settings → Scoring & Policies. Admin bisa mematikan kewajiban melampirkan bukti saat menandai rencana Not Achieved. Bawaannya tetap wajib' },
+      { type: 'improvement', description: 'Form action plan dan petunjuk status menyesuaikan pengaturan ini: tanda wajib dan tombol simpan hanya menuntut bukti untuk Not Achieved bila toggle menyala. Achieved tetap selalu wajib bukti' },
+    ],
+  },
+  {
     version: '1.30.0',
     date: '2026-11-18',
     title: 'AI Membaca Link OneDrive',

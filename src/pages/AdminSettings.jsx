@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Settings, Building2, Target, History, Plus, Pencil, Trash2, Save, X, Loader2, Upload, Download, User, UserPlus, Users, List, ToggleLeft, ToggleRight, ChevronUp, ChevronDown, Database, AlertTriangle, FileSpreadsheet, Shield, ShieldAlert, Lock, Calendar, RefreshCw, Mail, Star, Power, Megaphone, ArrowRightLeft } from 'lucide-react';
+import { Settings, Building2, Target, History, Plus, Pencil, Trash2, Save, X, Loader2, Upload, Download, User, UserPlus, Users, List, ToggleLeft, ToggleRight, ChevronUp, ChevronDown, Database, AlertTriangle, FileSpreadsheet, Shield, ShieldAlert, Lock, Calendar, RefreshCw, Mail, Star, Power, Megaphone, ArrowRightLeft, Paperclip } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
@@ -18,6 +18,7 @@ import ScopeHistoryPanel from '../components/settings/ScopeHistoryPanel';
 import { useCompanyContext } from '../context/CompanyContext';
 import { buildDivisionSettings, filterCompanyRows } from '../utils/divisionManagementUtils';
 import { getCarryOverLevel } from '../utils/resolutionWizardUtils';
+import { DEFAULT_SCORING_POLICIES, normalizeScoringPolicies } from '../utils/picUtils';
 
 const TABS = [
   { id: 'departments', label: 'Departments', icon: Building2 },
@@ -1611,9 +1612,9 @@ function SystemSettingsTab() {
   const [savingDropPolicy, setSavingDropPolicy] = useState(null); // which key is being saved
 
   // Scoring policies (JSONB column)
-  const DEFAULT_SCORING = { allow_multiple_pics: true };
+  const DEFAULT_SCORING = { ...DEFAULT_SCORING_POLICIES };
   const [scoringPolicies, setScoringPolicies] = useState(DEFAULT_SCORING);
-  const [savingScoringPolicy, setSavingScoringPolicy] = useState(false);
+  const [savingScoringPolicy, setSavingScoringPolicy] = useState(null); // which key is being saved
   const [aiConfig, setAiConfig] = useState(null); // raw system_settings.ai_config; AiSettingsSection normalizes it
 
   const LOCK_YEARS_RANGE = [2025, 2026, 2027, 2028, 2029, 2030];
@@ -1672,10 +1673,7 @@ function SystemSettingsTab() {
           drop_approval_req_l: settingsResult.data.drop_approval_req_l ?? false,
         });
         // Scoring policies (JSONB)
-        const sp = settingsResult.data.scoring_policies;
-        setScoringPolicies({
-          allow_multiple_pics: sp?.allow_multiple_pics ?? true,
-        });
+        setScoringPolicies(normalizeScoringPolicies(settingsResult.data.scoring_policies));
         setAiConfig(settingsResult.data.ai_config || null);
       }
       // else: defaults already set by the state cleanup above
@@ -2044,10 +2042,14 @@ function SystemSettingsTab() {
     setSavingDropPolicy(null);
   };
 
-  // Toggle scoring policy: allow_multiple_pics
+  // Toggle a scoring policy key (allow_multiple_pics, require_evidence_not_achieved)
+  const SCORING_POLICY_LABELS = {
+    allow_multiple_pics: 'Multiple PICs',
+    require_evidence_not_achieved: 'Evidence requirement for Not Achieved',
+  };
   const handleToggleScoringPolicy = async (policyKey) => {
     const newValue = !scoringPolicies[policyKey];
-    setSavingScoringPolicy(true);
+    setSavingScoringPolicy(policyKey);
     try {
       // Merge into existing JSONB — spread current policies, override the toggled key
       const merged = { ...scoringPolicies, [policyKey]: newValue };
@@ -2055,14 +2057,14 @@ function SystemSettingsTab() {
       setScoringPolicies(merged);
       toast({
         title: 'Scoring Policy Updated',
-        description: `Multiple PICs ${newValue ? 'enabled' : 'disabled'}.`,
+        description: `${SCORING_POLICY_LABELS[policyKey] || policyKey} ${newValue ? 'enabled' : 'disabled'}.`,
         variant: 'success'
       });
     } catch (error) {
       console.error('Error updating scoring policy:', error);
       toast({ title: 'Error', description: error.message || 'Failed to update scoring policy.', variant: 'error' });
     }
-    setSavingScoringPolicy(false);
+    setSavingScoringPolicy(null);
   };
 
   if (loading) return <LoadingState />;
@@ -2691,14 +2693,14 @@ function SystemSettingsTab() {
             </div>
             <button
               onClick={() => handleToggleScoringPolicy('allow_multiple_pics')}
-              disabled={savingScoringPolicy}
+              disabled={!!savingScoringPolicy}
               className={`p-1 rounded-lg transition-all flex-shrink-0 ml-3 ${scoringPolicies.allow_multiple_pics
                 ? 'text-indigo-600 hover:bg-indigo-100'
                 : 'text-gray-400 hover:bg-gray-100'
                 }`}
               title={scoringPolicies.allow_multiple_pics ? 'Multi-select enabled — click to force single PIC' : 'Single-select only — click to allow multiple PICs'}
             >
-              {savingScoringPolicy ? (
+              {savingScoringPolicy === 'allow_multiple_pics' ? (
                 <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
               ) : scoringPolicies.allow_multiple_pics ? (
                 <ToggleRight className="w-8 h-8" />
@@ -2716,6 +2718,46 @@ function SystemSettingsTab() {
                 ? 'Multi-select — staff can assign multiple PICs to share accountability on a single plan.'
                 : 'Single-select — each action plan must have exactly one PIC.'}
             </p>
+          </div>
+
+          {/* Evidence requirement for Not Achieved */}
+          <div
+            className={`mt-4 flex items-center justify-between p-4 rounded-xl border-2 transition-all ${scoringPolicies.require_evidence_not_achieved
+              ? 'border-indigo-200 bg-indigo-50/50'
+              : 'border-gray-100 bg-gray-50/50'
+              }`}
+          >
+            <div className="flex items-center gap-3 flex-1 min-w-0">
+              <div className={`p-2 rounded-lg flex-shrink-0 ${scoringPolicies.require_evidence_not_achieved
+                ? 'bg-indigo-200 text-indigo-700'
+                : 'bg-gray-200 text-gray-500'
+                }`}>
+                <Paperclip className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-semibold text-gray-800">Require Evidence for Not Achieved</p>
+                <p className="text-xs text-gray-500 mt-0.5">
+                  If enabled, marking a plan Not Achieved needs at least one evidence file or link. If disabled, evidence becomes optional for Not Achieved. Achieved always requires evidence.
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={() => handleToggleScoringPolicy('require_evidence_not_achieved')}
+              disabled={!!savingScoringPolicy}
+              className={`p-1 rounded-lg transition-all flex-shrink-0 ml-3 ${scoringPolicies.require_evidence_not_achieved
+                ? 'text-indigo-600 hover:bg-indigo-100'
+                : 'text-gray-400 hover:bg-gray-100'
+                }`}
+              title={scoringPolicies.require_evidence_not_achieved ? 'Evidence required — click to make it optional' : 'Evidence optional — click to require it'}
+            >
+              {savingScoringPolicy === 'require_evidence_not_achieved' ? (
+                <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+              ) : scoringPolicies.require_evidence_not_achieved ? (
+                <ToggleRight className="w-8 h-8" />
+              ) : (
+                <ToggleLeft className="w-8 h-8" />
+              )}
+            </button>
           </div>
         </div>
       </div>

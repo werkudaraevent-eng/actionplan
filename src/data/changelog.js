@@ -13,6 +13,15 @@
 
 export const CHANGELOG = [
   {
+    version: '1.31.1',
+    date: '2026-12-14',
+    title: 'Label Completion Rate Lebih Jelas',
+    changes: [
+      { type: 'improvement', description: 'Kartu hijau di dashboard berganti nama menjadi Verified Completion Rate, agar jelas bahwa angkanya hanya menghitung Achieved yang sudah diverifikasi admin. Rumusnya tidak berubah' },
+      { type: 'improvement', description: 'Footer kartu yang sama sekarang menampilkan angka termasuk pending, misalnya "47.2% incl. 134 pending", sehingga selisih dengan kartu Achieved langsung terlihat' },
+    ],
+  },
+  {
     version: '1.31.0',
     date: '2026-12-14',
     title: 'Bukti Not Achieved Bisa Dibuat Opsional',

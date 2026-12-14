@@ -77,7 +77,7 @@ export default function GlobalStatsGrid({
 
     if (scope === 'personal') {
       return {
-        completion: `My Completion Rate${periodSuffix}`,
+        completion: `My Verified Completion Rate${periodSuffix}`,
         verification: `My Verification Score${periodSuffix}`,
         total: 'My Tasks',
         achieved: 'Achieved',
@@ -86,7 +86,7 @@ export default function GlobalStatsGrid({
       };
     } else if (scope === 'department') {
       return {
-        completion: `Completion Rate${periodSuffix}`,
+        completion: `Verified Completion Rate${periodSuffix}`,
         verification: `Verification Score${periodSuffix}`,
         total: 'Total Plans',
         achieved: 'Achieved',
@@ -96,7 +96,7 @@ export default function GlobalStatsGrid({
     } else {
       // company scope
       return {
-        completion: `Completion Rate${periodSuffix}`,
+        completion: `Verified Completion Rate${periodSuffix}`,
         verification: `Verification Score${periodSuffix}`,
         total: 'Total Plans',
         achieved: 'Achieved',
@@ -159,7 +159,12 @@ export default function GlobalStatsGrid({
               </div>
               <div className="flex items-center justify-between text-xs">
                 {stats.assessablePending > 0 ? (
-                  <span className="text-[8px] uppercase text-white/70 font-bold">+{stats.assessablePending} pending verify</span>
+                  <span
+                    className="text-[8px] uppercase text-white/70 font-bold"
+                    title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans awaiting verification are approved`}
+                  >
+                    {stats.claimedCompletionRate}% incl. {stats.assessablePending} pending
+                  </span>
                 ) : (
                   <span className="text-[8px] uppercase text-white/50">Target: {TARGET}%</span>
                 )}

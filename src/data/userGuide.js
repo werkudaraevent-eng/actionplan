@@ -126,13 +126,13 @@ export const USER_GUIDE = [
     table: {
       head: ['Angka', 'Artinya'],
       rows: [
-        ['Completion Rate', 'Porsi rencana yang Achieved dan sudah dinilai admin. Yang Achieved tapi belum dinilai belum dihitung di sini.'],
+        ['Verified Completion Rate', 'Porsi rencana yang Achieved dan sudah dinilai admin. Yang Achieved tapi belum dinilai belum dihitung di sini. Angka kecil di bawahnya ("incl. N pending") adalah persentase bila yang menunggu dinilai ikut dihitung.'],
         ['Verification Score', 'Rata-rata nilai yang diberikan admin atas bukti yang dilampirkan.'],
         ['Total Plans', 'Jumlah rencana pada periode yang sedang ditampilkan.'],
         ['Achieved / In Progress / Not Achieved', 'Sebaran status pada periode itu.'],
       ],
     },
-    note: 'Completion Rate sengaja hanya menghitung yang sudah diverifikasi. Karena itu angkanya bisa lebih kecil dari jumlah Achieved yang Anda lihat — selisihnya adalah rencana yang masih menunggu dinilai.',
+    note: 'Verified Completion Rate sengaja hanya menghitung yang sudah diverifikasi. Karena itu angkanya bisa lebih kecil dari jumlah Achieved yang Anda lihat — selisihnya adalah rencana yang masih menunggu dinilai.',
   },
   {
     id: 'dashboard-settings',

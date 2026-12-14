@@ -38,3 +38,7 @@ scripts/*.png
 
 # Local Supabase dev overrides
 .env.localdev
+
+# Agent session transcripts and ad-hoc schema dumps
+session-ses_*.md
+temp_schema_dump*.sql

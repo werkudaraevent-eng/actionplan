@@ -29,7 +29,7 @@ export const USER_GUIDE = [
         ['Open', 'Belum dikerjakan.'],
         ['On Progress', 'Sedang dikerjakan, belum selesai.'],
         ['Achieved', 'Selesai dan tercapai. Wajib melampirkan bukti.'],
-        ['Not Achieved', 'Sudah tidak akan tercapai. Wajib bukti dan analisis penyebab.'],
+        ['Not Achieved', 'Sudah tidak akan tercapai. Wajib analisis penyebab, dan bukti bila diwajibkan admin di Settings.'],
       ],
     },
     note: 'Achieved dan Not Achieved adalah status akhir. Memilih salah satunya akan membuka formulir rencana, karena keduanya menuntut isian tambahan. Selama pekerjaan masih berjalan, pakai On Progress — jangan Not Achieved.',

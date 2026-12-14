@@ -7,7 +7,7 @@ import { supabase, MONTHS, STATUS_OPTIONS, REPORT_FORMATS, BLOCKER_CATEGORIES, A
 import { useDepartments } from '../../hooks/useDepartments';
 import { useDepartmentUsers } from '../../hooks/useDepartmentUsers';
 import { useScoringPolicies } from '../../hooks/usePicProfiles';
-import { getPicDisplayName, batchResolveProfiles, isUserPicOfPlan } from '../../utils/picUtils';
+import { getPicDisplayName, batchResolveProfiles, isUserPicOfPlan, isEvidenceRequired } from '../../utils/picUtils';
 import { useToast } from '../common/Toast';
 import { getLockStatus, getLockStatusMessage } from '../../utils/lockUtils';
 import { getDivisionOptions } from '../../utils/divisionManagementUtils';
@@ -306,6 +306,8 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
   // Fetch scoring policies (allow_multiple_pics toggle)
   const { policies: scoringPolicies } = useScoringPolicies(activeCompanyId);
   const allowMultiplePics = scoringPolicies.allow_multiple_pics;
+  // Achieved always needs evidence; Not Achieved only while Settings → Scoring & Policies says so
+  const evidenceRequired = isEvidenceRequired(formData.status, scoringPolicies);
 
   // Profile map for resolving edit data PIC names (display in read-only section)
   const [editPicNames, setEditPicNames] = useState('');
@@ -2343,19 +2345,19 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
 
           {/* States what a completion status asks for, and what happens after, right above
               the fields it is asking about. */}
-          <CompletionRequirementsHint status={formData.status} />
+          <CompletionRequirementsHint status={formData.status} evidenceRequired={evidenceRequired} />
 
           {/* Row 8: Proof of Evidence (Full Width) */}
           {/* Enabled for: Full edit mode OR Submission mode (unless graded) */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Proof of Evidence
-              {(formData.status === 'Achieved' || formData.status === 'Not Achieved') && (
+              {evidenceRequired && (
                 <span className="text-red-500 ml-1">*</span>
               )}
             </label>
             <p className="text-xs text-gray-500 mb-2">
-              {(formData.status === 'Achieved' || formData.status === 'Not Achieved')
+              {evidenceRequired
                 ? 'Required: Upload files or add links as proof of evidence.'
                 : 'Optional: Attach files or links as proof of evidence.'}
             </p>
@@ -2367,7 +2369,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               onFileStaged={handleFileStaged}
               onFileUnstaged={handleFileUnstaged}
             />
-            {(formData.status === 'Achieved' || formData.status === 'Not Achieved') && attachments.length === 0 && (
+            {evidenceRequired && attachments.length === 0 && (
               <p className="text-amber-600 text-xs mt-2">⚠️ At least one evidence attachment is required for {formData.status} status.</p>
             )}
           </div>
@@ -2713,13 +2715,8 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       if (!hasProgress && !hasResolution) return true;
                     }
 
-                    // Completion status validation
-                    const isCompletionStatus = formData.status === 'Achieved' || formData.status === 'Not Achieved';
-
-                    if (isCompletionStatus) {
-                      // At least 1 evidence attachment required for completion
-                      if (attachments.length === 0) return true;
-                    }
+                    // At least 1 evidence attachment for Achieved, and for Not Achieved when the policy requires it
+                    if (evidenceRequired && attachments.length === 0) return true;
 
                     // Additional validation for "Not Achieved"
                     if (formData.status === 'Not Achieved') {

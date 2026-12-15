@@ -338,7 +338,7 @@ export default function GlobalAuditLog() {
         </div>
 
         {/* Filters Bar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 p-4 mb-6">
           <div className="flex flex-wrap items-center gap-3">
             {/* Search */}
             <div className="relative flex-1 min-w-[220px] max-w-sm">
@@ -435,7 +435,7 @@ export default function GlobalAuditLog() {
         </div>
 
         {/* Main Table Card */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {loading && allMerged.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16">
               <Loader2 className="w-8 h-8 text-blue-600 animate-spin mb-3" />

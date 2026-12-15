@@ -163,7 +163,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
   // Empty state - show Top Performers instead
   if (chartData.length === 0 && failureReasons.length === 0) {
     return (
-      <div className={`bg-white rounded-xl shadow-sm border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
+      <div className={`bg-white rounded-xl border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
         <div className="flex items-center gap-2 mb-4">
           <CheckCircle2 className="w-5 h-5 text-green-500" />
           <h3 className="text-lg font-bold text-gray-800">All On Track!</h3>
@@ -209,7 +209,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
   const hasFailureReasons = failureReasons.length > 0;
 
   return (
-    <div className={`bg-white rounded-xl shadow-sm border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
+    <div className={`bg-white rounded-xl border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
       {/* Header */}
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">

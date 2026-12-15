@@ -1034,7 +1034,7 @@ export default function ExecutiveActionCenter() {
                                     const justification = plan.gap_analysis || 'No justification provided';
 
                                     return (
-                                        <div key={plan.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                                        <div key={plan.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
                                             {/* A. Card Header — Identity */}
                                             <div className="px-5 py-4">
                                                 <div className="flex items-start justify-between gap-3">
@@ -1160,7 +1160,7 @@ export default function ExecutiveActionCenter() {
                                 <span className="ml-2 text-gray-500">Loading escalations...</span>
                             </div>
                         ) : escalationCount === 0 ? (
-                            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+                            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
                                 <div className="flex flex-col items-center gap-4">
                                     <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center">
                                         <PartyPopper className="w-10 h-10 text-green-600" />
@@ -1306,10 +1306,10 @@ export default function ExecutiveActionCenter() {
                         ) : (
                             <div className="space-y-4">
                                 {groupedUnlockRequests.map((group) => (
-                                    <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                                    <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                                         <div className="p-5">
                                             <div className="flex items-start gap-4">
-                                                <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                                <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                                                     <User className="w-6 h-6 text-white" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -1409,10 +1409,10 @@ export default function ExecutiveActionCenter() {
                                     const urgencyColor = hoursLeft < 2 ? 'red' : hoursLeft < 12 ? 'amber' : 'blue';
 
                                     return (
-                                        <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                                        <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                                             <div className="p-5">
                                                 <div className="flex items-start gap-4">
-                                                    <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                                    <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                                                         <User className="w-6 h-6 text-white" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">

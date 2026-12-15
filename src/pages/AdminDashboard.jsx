@@ -1739,7 +1739,7 @@ export default function AdminDashboard({ onNavigate }) {
         {/* Weekly Activity Pulse - Real-time department engagement tracking */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* CHART: Department Activity Bar Chart */}
-          <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -1849,7 +1849,7 @@ export default function AdminDashboard({ onNavigate }) {
           </div>
 
           {/* LIST: Recent Activity Feed */}
-          <div className={`bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col ${weeklyActivityData.recentUpdates.length > 0 ? 'h-[420px]' : 'h-auto min-h-[200px]'}`}>
+          <div className={`bg-white p-6 rounded-xl border border-gray-200 flex flex-col ${weeklyActivityData.recentUpdates.length > 0 ? 'h-[420px]' : 'h-auto min-h-[200px]'}`}>
             <div className="flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-gray-500" />
               <h3 className="text-lg font-bold text-gray-800">Latest Updates</h3>
@@ -1937,7 +1937,7 @@ export default function AdminDashboard({ onNavigate }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
 
           {/* YoY Trend Chart - Left Column (Span 2) */}
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[340px] flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-xl border border-gray-100 p-5 h-[340px] flex flex-col">
             {/* Chart Header */}
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3 gap-3">
               {/* LEFT: Standardized Title & Subtitle */}
@@ -2143,7 +2143,7 @@ export default function AdminDashboard({ onNavigate }) {
         {!isHistoricalView && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             {/* Focus Area Performance - Horizontal Bar Chart */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-gray-200">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <Layers className="w-5 h-5 text-slate-600" />
@@ -2245,7 +2245,7 @@ export default function AdminDashboard({ onNavigate }) {
             </div>
 
             {/* Priority Execution - Horizontal Bar Chart */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-gray-200">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <PieChartIcon className="w-5 h-5 text-slate-600" />
@@ -2359,7 +2359,7 @@ export default function AdminDashboard({ onNavigate }) {
         )}
 
         {/* Performance by Department/PIC */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 p-6 mb-6">
           <div className="flex items-start justify-between mb-2">
             <div>
               <h3 className="text-lg font-bold text-gray-800">{orgTitle}</h3>
@@ -2399,7 +2399,7 @@ export default function AdminDashboard({ onNavigate }) {
         </div>
 
         {/* Department Leaderboard */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+        <div className="bg-white rounded-xl border border-gray-100">
           <div className="p-5 border-b border-gray-100 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">

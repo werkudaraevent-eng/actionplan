@@ -149,9 +149,9 @@ export default function MonthlyLockSchedule({ defaultCutoffDay = 6 }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white">
+      <div className="p-5 border-b border-gray-100 bg-blue-50">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-blue-100 rounded-lg">

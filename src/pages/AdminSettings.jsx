@@ -66,7 +66,7 @@ export default function AdminSettings({ onNavigateToUsers }) {
 
       <main className="p-6">
         {/* Tabs */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 mb-6">
           <div className="flex flex-nowrap items-center gap-1 overflow-x-auto border-b border-gray-100 scrollbar-thin pb-1">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -363,7 +363,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div><h2 className="font-semibold text-gray-800">Department Management</h2><p className="text-sm text-gray-500 mt-1">Department is parent. Divisions are optional children managed inside each department.</p></div>
@@ -662,7 +662,7 @@ function TargetsTab() {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100">
         <h2 className="font-semibold text-gray-800">Company Annual Targets</h2>
         <p className="text-sm text-gray-500 mt-1">Set the global completion target percentage for each fiscal year</p>
@@ -991,7 +991,7 @@ function HistoricalTab() {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100">
         <div className="flex items-center justify-between mb-3">
           <div>
@@ -1164,7 +1164,7 @@ function DropdownOptionsTab() {
   return (
     <div className="space-y-6">
       {/* Intro */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+      <div className="bg-white rounded-xl border border-gray-100 p-4">
         <h3 className="font-semibold text-gray-800">Dropdown Options Management</h3>
         <p className="text-sm text-gray-500 mt-1">
           Manage all system dropdowns and form options from a single control center.
@@ -1198,7 +1198,7 @@ function DropdownOptionsTab() {
 // Loading State Component
 function LoadingState() {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+    <div className="bg-white rounded-xl border border-gray-100 p-8">
       <div className="flex items-center justify-center gap-3 text-gray-500">
         <Loader2 className="w-5 h-5 animate-spin" />
         Loading...
@@ -1399,7 +1399,7 @@ function DataManagementTab() {
   return (
     <div className="space-y-6">
       {/* Export Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="bg-white p-6 rounded-xl border border-gray-100">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-blue-50 rounded-lg">
             <Download className="w-6 h-6 text-blue-600" />
@@ -1422,7 +1422,7 @@ function DataManagementTab() {
       </div>
 
       {/* Import Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="bg-white p-6 rounded-xl border border-gray-100">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-blue-50 rounded-lg">
             <Upload className="w-6 h-6 text-blue-700" />
@@ -1463,7 +1463,7 @@ function DataManagementTab() {
       />
 
       {/* Universal Bulk Update Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-purple-200">
+      <div className="bg-white p-6 rounded-xl border border-purple-200">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-purple-50 rounded-lg">
             <RefreshCw className="w-6 h-6 text-purple-600" />
@@ -2089,9 +2089,9 @@ function SystemSettingsTab() {
       <OneDriveReaderCard key={`onedrive-${activeCompanyId}`} companyId={activeCompanyId} />
 
       {/* Auto-Lock Control Center */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-blue-100 rounded-lg">
@@ -2336,8 +2336,8 @@ function SystemSettingsTab() {
       </div>
 
       {/* Carry Over Penalty Rules */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-amber-50 to-white">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <div className="p-5 border-b border-gray-100 bg-amber-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-amber-100 rounded-lg">
               <Target className="w-5 h-5 text-amber-600" />
@@ -2436,8 +2436,8 @@ function SystemSettingsTab() {
       </div>
 
       {/* Grading Strategy Configuration */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-white">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <div className="p-5 border-b border-gray-100 bg-purple-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-purple-100 rounded-lg">
               <Star className="w-5 h-5 text-purple-600" />
@@ -2569,9 +2569,9 @@ function SystemSettingsTab() {
       </div>
 
       {/* Drop Approval Policy */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-rose-100 rounded-lg">
               <ShieldAlert className="w-5 h-5 text-rose-600" />
@@ -2653,9 +2653,9 @@ function SystemSettingsTab() {
       </div>
 
       {/* Scoring & Policies */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-indigo-100 rounded-lg">
               <Users className="w-5 h-5 text-indigo-600" />
@@ -2881,7 +2881,7 @@ function MaintenanceControlPanel() {
 
   if (loading) {
     return (
-      <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+      <div className="mt-6 bg-white rounded-xl border border-gray-100 p-8">
         <div className="flex items-center justify-center gap-3 text-gray-500">
           <Loader2 className="w-5 h-5 animate-spin" />
           <span className="text-sm">Loading system controls...</span>
@@ -3021,7 +3021,7 @@ function MaintenanceControlPanel() {
       {showMaintenanceModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="bg-gradient-to-r from-red-50 to-amber-50 px-6 pt-6 pb-4 text-center">
+            <div className="bg-red-50 px-6 pt-6 pb-4 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-200">
                 <AlertTriangle className="w-8 h-8 text-white" />
               </div>
@@ -3127,9 +3127,9 @@ function DeveloperZone() {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-red-200 overflow-hidden">
+    <div className="bg-white rounded-xl border border-red-200 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-red-100 bg-gradient-to-r from-red-50 to-white">
+      <div className="p-5 border-b border-red-100 bg-red-50">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-red-100 rounded-lg">
             <AlertTriangle className="w-5 h-5 text-red-600" />

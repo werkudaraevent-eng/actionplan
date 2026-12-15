@@ -1356,7 +1356,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
         {/* 2x2 Matrix Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* QUADRANT 1 (Top Left): Strategy/PIC Breakdown Chart */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[400px] flex flex-col">
+          <div className="bg-white rounded-xl border border-gray-100 p-6 h-[400px] flex flex-col">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <h3 className="text-lg font-bold text-gray-800">{breakdownTitle}</h3>
@@ -1407,7 +1407,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
           </div>
 
           {/* QUADRANT 2 (Top Right): Monthly/Quarterly Trend Chart */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[400px] flex flex-col">
+          <div className="bg-white rounded-xl border border-gray-100 p-6 h-[400px] flex flex-col">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
               <div className="min-w-0">
@@ -1542,7 +1542,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
           {/* QUADRANT 3 (Bottom Left): Priority Focus - Only show for current year with data */}
           {selectedYear === CURRENT_YEAR && yearFilteredPlans.length > 0 && (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[350px] flex flex-col">
+            <div className="bg-white rounded-xl border border-gray-100 p-6 h-[350px] flex flex-col">
               <div className="flex items-center gap-2 mb-4 flex-shrink-0 border-b border-gray-100 pb-3">
                 <AlertTriangle className="w-5 h-5 text-amber-500" />
                 <h3 className="text-lg font-bold text-gray-800">Priority Focus</h3>
@@ -1627,7 +1627,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
           {/* QUADRANT 4 (Bottom Right): Failure Analysis - Only show for current year with data */}
           {selectedYear === CURRENT_YEAR && yearFilteredPlans.length > 0 && (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[350px] flex flex-col">
+            <div className="bg-white rounded-xl border border-gray-100 p-6 h-[350px] flex flex-col">
               <div className="flex items-center gap-2 mb-2 flex-shrink-0 border-b border-gray-100 pb-3">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
                 <h3 className="text-lg font-bold text-gray-800">Failure Analysis</h3>

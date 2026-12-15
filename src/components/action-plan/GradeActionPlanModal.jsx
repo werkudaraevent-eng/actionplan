@@ -439,8 +439,8 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
             <>
               {/* SECTION 1: STICKY HEADER - Context/Metadata (Does NOT scroll) */}
               <div className={`p-5 border-b border-gray-200 shrink-0 rounded-t-xl ${isUpdateMode
-                ? 'bg-gradient-to-r from-blue-50 to-indigo-50'
-                : 'bg-gradient-to-r from-purple-50 to-indigo-50'
+                ? 'bg-blue-50'
+                : 'bg-purple-50'
                 }`}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">

@@ -526,7 +526,7 @@ export default function StaffWorkspace() {
 
         {/* Empty State for no assigned tasks */}
         {myPlans.length === 0 && !loading ? (
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+          <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
             <ClipboardList className="w-16 h-16 text-gray-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-700 mb-2">No Tasks Assigned</h3>
             <p className="text-gray-500 text-sm">

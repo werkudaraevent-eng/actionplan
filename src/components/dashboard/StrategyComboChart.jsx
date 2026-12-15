@@ -136,7 +136,7 @@ export default function StrategyComboChart({ plans, isCompletionView = true, sor
 
   if (chartData.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-white rounded-xl border border-gray-100 p-6">
         <div className="flex items-center gap-2 mb-4">
           <Target className="w-5 h-5 text-blue-700" />
           <h3 className="text-lg font-bold text-gray-800">Strategy Performance</h3>
@@ -149,7 +149,7 @@ export default function StrategyComboChart({ plans, isCompletionView = true, sor
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+    <div className="bg-white rounded-xl border border-gray-100 p-6">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
           <Target className="w-5 h-5 text-blue-700" />

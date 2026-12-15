@@ -223,7 +223,7 @@ export default function DivisionManagement() {
       </header>
 
       <main className="p-6 space-y-6 max-w-7xl">
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm p-5" aria-labelledby="division-settings-heading">
+        <section className="bg-white rounded-xl border border-gray-100 p-5" aria-labelledby="division-settings-heading">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div><h2 id="division-settings-heading" className="font-semibold text-gray-800">Hierarchy Settings</h2><p className="text-sm text-gray-500 mt-1">Feature stays off until admin enables it.</p></div>
             <div className="flex flex-wrap items-center gap-4">
@@ -241,7 +241,7 @@ export default function DivisionManagement() {
           <p role="status" className="mt-3 text-xs text-gray-500">Current mode: {settings.division_hierarchy_enabled ? 'Enabled' : 'Disabled'} · {settings.division_readiness_policy}</p>
         </section>
 
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden" aria-labelledby="divisions-heading">
+        <section className="bg-white rounded-xl border border-gray-100 overflow-hidden" aria-labelledby="divisions-heading">
           <div className="p-5 border-b border-gray-100 flex flex-wrap items-center justify-between gap-3"><div><h2 id="divisions-heading" className="font-semibold text-gray-800">Divisions</h2><p className="text-sm text-gray-500 mt-1">Create divisions under existing departments.</p></div><span className="text-sm text-gray-500">{divisions.length} divisions</span></div>
           <form onSubmit={saveDivision} className="p-4 bg-blue-50 border-b border-blue-100 grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
             <label className="text-sm text-gray-700">Code<input required value={divisionForm.code} onChange={(event) => setDivisionForm({ ...divisionForm, code: event.target.value })} className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg uppercase" placeholder="SALES_A" /></label>
@@ -253,7 +253,7 @@ export default function DivisionManagement() {
           {divisions.length === 0 ? <div className="p-8 text-center text-gray-500">No divisions yet. Add first division above.</div> : <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="bg-gray-50 text-xs uppercase text-gray-500"><tr><th className="text-left px-5 py-3">Code</th><th className="text-left px-5 py-3">Name</th><th className="text-left px-5 py-3">Department</th><th className="text-left px-5 py-3">Status</th><th className="text-left px-5 py-3">Members</th><th className="text-right px-5 py-3">Actions</th></tr></thead><tbody className="divide-y divide-gray-100">{divisions.map((division) => <tr key={division.id}><td className="px-5 py-3 font-mono font-semibold text-blue-800">{division.code}</td><td className="px-5 py-3 text-gray-800">{division.name}</td><td className="px-5 py-3 text-gray-600">{division.department_code}</td><td className="px-5 py-3"><span className={`px-2 py-1 rounded-full text-xs ${division.is_active ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>{division.is_active ? 'Active' : 'Inactive'}</span></td><td className="px-5 py-3 text-gray-600">{getDivisionMemberCount(memberships, division.id)}</td><td className="px-5 py-3"><div className="flex justify-end gap-2"><button type="button" onClick={() => { setEditingId(division.id); setDivisionForm({ code: division.code, name: division.name, department_code: division.department_code, is_active: division.is_active }); }} className="px-2 py-1 text-blue-700 hover:bg-blue-50 rounded">Edit</button><button type="button" onClick={() => setConfirmDelete(division)} className="p-1 text-red-600 hover:bg-red-50 rounded" aria-label={`Delete ${division.code}`}><Trash2 className="w-4 h-4" /></button></div></td></tr>)}</tbody></table></div>}
         </section>
 
-        <section className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden" aria-labelledby="membership-heading">
+        <section className="bg-white rounded-xl border border-gray-100 overflow-hidden" aria-labelledby="membership-heading">
           <div className="p-5 border-b border-gray-100"><h2 id="membership-heading" className="font-semibold text-gray-800">Division Memberships</h2><p className="text-sm text-gray-500 mt-1">Assign company users to divisions.</p></div>
           <form onSubmit={saveMembership} className="p-4 bg-gray-50 border-b border-gray-100 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
             <label className="text-sm text-gray-700">Division<select required value={membershipForm.division_id} onChange={(event) => setMembershipForm({ ...membershipForm, division_id: event.target.value, user_id: '' })} className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg"><option value="">Select division</option>{divisions.filter((division) => division.is_active).map((division) => <option key={division.id} value={division.id}>{division.code} - {division.name}</option>)}</select></label>

@@ -226,8 +226,8 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
   const modelsDisabled = models.loading || (isAnthropic && modelOptions.length === 0);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-      <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-white">
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+      <div className="p-5 border-b border-gray-100 bg-purple-50">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-purple-100 rounded-lg">
             <BrainCircuit className="w-5 h-5 text-purple-700" />

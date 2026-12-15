@@ -1596,7 +1596,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12">
+      <div className="bg-white rounded-xl border border-gray-100 p-12">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
           <p className="text-gray-500">Loading action plans...</p>
@@ -1609,7 +1609,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
     <>
       {/* Anchor for the first-run tour. Lives on the component's own root so every page
           that renders a plan table can be pointed at without each one wiring it up. */}
-      <div data-tour="plans-table" className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+      <div data-tour="plans-table" className="bg-white rounded-xl border border-gray-100 overflow-hidden flex flex-col">
         {/* TABLE WRAPPER - Auto height with horizontal scroll only */}
         <div className="overflow-x-auto scrollbar-thin">
           {/* CRITICAL: border-separate + border-spacing-0 fixes sticky column visual detachment */}

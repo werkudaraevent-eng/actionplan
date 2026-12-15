@@ -358,7 +358,7 @@ export default function ResolutionWizardModal({
         <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-300">
           <div className="p-8 text-center">
             {/* Success Icon */}
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-lg">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-brand flex items-center justify-center shadow-lg">
               <CheckCircle2 className="w-10 h-10 text-white" />
             </div>
 

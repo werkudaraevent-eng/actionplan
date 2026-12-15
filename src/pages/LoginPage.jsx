@@ -159,13 +159,6 @@ export default function LoginPage() {
     <div className="min-h-screen flex">
       {/* Left Panel — Branding */}
       <div className="hidden lg:flex lg:w-1/2 bg-brand relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-300 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-400 rounded-full blur-3xl" />
-        </div>
-
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           {/* Logo & Company */}
@@ -191,17 +184,17 @@ export default function LoginPage() {
             </div>
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <ClipboardList className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Tracking</p>
                 <p className="text-blue-300 text-xs mt-1">Monitor progress action plan</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <BarChart3 className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Reporting</p>
                 <p className="text-blue-300 text-xs mt-1">Laporan bulanan otomatis</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <TrendingUp className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Analytics</p>
                 <p className="text-blue-300 text-xs mt-1">Real-time KPI dashboard</p>
@@ -210,7 +203,7 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <p className="text-blue-300/60 text-sm">
+          <p className="text-blue-200 text-sm">
             &copy; {new Date().getFullYear()} Werkudara Group. All rights reserved.
           </p>
         </div>
@@ -243,7 +236,7 @@ export default function LoginPage() {
           )}
 
           {/* Form Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
                 {isRecoveryMode ? 'Reset Password' : 'Welcome back'}

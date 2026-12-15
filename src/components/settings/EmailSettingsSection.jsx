@@ -565,15 +565,15 @@ export default function EmailSettingsSection() {
 
       {/* Loading State */}
       {loading ? (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 flex flex-col items-center justify-center">
+        <div className="bg-white rounded-xl border border-gray-100 p-12 flex flex-col items-center justify-center">
           <Loader2 className="w-8 h-8 text-blue-700 animate-spin mb-3" />
           <p className="text-gray-500 text-sm">Loading email settings...</p>
         </div>
       ) : (
         /* Main Card: Email Service Configuration */
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
           {/* Header */}
-          <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+          <div className="p-5 border-b border-gray-100 bg-slate-50">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-blue-100 rounded-lg">
                 <Mail className="w-5 h-5 text-blue-600" />
@@ -589,7 +589,7 @@ export default function EmailSettingsSection() {
 
           {/* Secure SMTP Status Card */}
           <div className="p-5 border-b border-gray-100">
-            <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-emerald-50 to-blue-50 rounded-xl border border-emerald-200">
+            <div className="flex items-start gap-3 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
               <div className="p-2.5 bg-emerald-100 rounded-lg shrink-0 mt-0.5">
                 <ShieldCheck className="w-5 h-5 text-emerald-600" />
               </div>

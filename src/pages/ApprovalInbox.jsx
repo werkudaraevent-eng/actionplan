@@ -404,7 +404,7 @@ export default function ApprovalInbox() {
               <Loader2 className="w-8 h-8 text-blue-700 animate-spin" />
             </div>
           ) : groupedRequests.length === 0 ? (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Check className="w-8 h-8 text-gray-500" />
               </div>
@@ -414,10 +414,10 @@ export default function ApprovalInbox() {
           ) : (
             <div className="space-y-4">
               {groupedRequests.map((group) => (
-                <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                   <div className="p-5">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                         <User className="w-6 h-6 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -494,7 +494,7 @@ export default function ApprovalInbox() {
               <Loader2 className="w-8 h-8 text-blue-700 animate-spin" />
             </div>
           ) : groupedActiveUnlocks.length === 0 ? (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-gray-500" />
               </div>
@@ -511,11 +511,11 @@ export default function ApprovalInbox() {
                 const urgencyColor = hoursLeft < 2 ? 'red' : hoursLeft < 12 ? 'amber' : 'blue';
 
                 return (
-                  <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                  <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                     <div className="p-5">
                       <div className="flex items-start gap-4">
                         {/* Avatar */}
-                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                           <User className="w-6 h-6 text-white" />
                         </div>
 

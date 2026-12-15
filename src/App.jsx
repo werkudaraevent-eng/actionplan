@@ -540,7 +540,9 @@ function AppRoutes() {
           {/* Changelog - accessible to all authenticated users */}
           <Route path="/changelog" element={<ChangelogPage />} />
 
-          <Route path="/panduan" element={<UserGuidePage onRestartTour={onboarding.restart} />} />
+          <Route path="/guide" element={<UserGuidePage onRestartTour={onboarding.restart} />} />
+          {/* Old address, kept so saved links still open the guide */}
+          <Route path="/panduan" element={<Navigate to="/guide" replace />} />
 
           {/* Catch-all redirect */}
           <Route path="*" element={<DefaultRedirect />} />

@@ -13,6 +13,17 @@
 
 export const CHANGELOG = [
   {
+    version: '1.33.0',
+    date: '2026-12-15',
+    title: 'The Whole App in English',
+    changes: [
+      { type: 'improvement', description: 'Every screen is now in English, including the login page, the product tour, the User Guide, division readiness, carry-over history, user management, and notifications' },
+      { type: 'improvement', description: 'The changelog for every past release has been translated into English' },
+      { type: 'improvement', description: 'Dates in exports, the changelog, and carry-over history use English month names' },
+      { type: 'improvement', description: 'The User Guide moved to /guide. Old links to /panduan still open it' },
+    ],
+  },
+  {
     version: '1.32.0',
     date: '2026-12-15',
     title: 'A Calmer Interface and the Werkudara Logo',

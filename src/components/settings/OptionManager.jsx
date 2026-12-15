@@ -629,7 +629,7 @@ export default function OptionManager({
                                 <button
                                     onClick={confirmImport}
                                     disabled={importing}
-                                    className="px-3 py-1 text-xs font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1"
+                                    className="px-3 py-1 text-xs font-medium bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1"
                                 >
                                     {importing ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                                     Confirm
@@ -812,7 +812,7 @@ export default function OptionManager({
                             <button
                                 onClick={handleAdd}
                                 disabled={saving || !newLabel.trim()}
-                                className="px-3 py-1.5 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                                className="px-3 py-1.5 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1.5 transition-colors"
                             >
                                 <Plus className="w-4 h-4" />
                                 Add

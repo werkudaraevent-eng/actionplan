@@ -390,7 +390,7 @@ export default function ApprovalInbox() {
             <Unlock className="w-4 h-4" />
             Active Unlocks
             {totalActiveItems > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 text-xs font-bold bg-blue-600 text-white rounded-full">
+              <span className="ml-1 px-1.5 py-0.5 text-xs font-bold bg-brand text-white rounded-full">
                 {totalActiveItems}
               </span>
             )}

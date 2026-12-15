@@ -387,7 +387,7 @@ export default function ResolutionWizardModal({
                   onFinalSubmit?.();
                 }}
                 disabled={submitting}
-                className="flex-[2] flex items-center justify-center gap-2 px-4 py-3 bg-blue-700 text-white rounded-xl hover:bg-blue-800 transition-all font-bold shadow-lg shadow-blue-200 hover:shadow-blue-300 disabled:opacity-75 disabled:cursor-not-allowed transform active:scale-95"
+                className="flex-[2] flex items-center justify-center gap-2 px-4 py-3 bg-brand text-white rounded-xl hover:bg-brand-dark transition-all font-bold disabled:opacity-75 disabled:cursor-not-allowed transform active:scale-95"
               >
                 {submitting ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
@@ -640,7 +640,7 @@ export default function ResolutionWizardModal({
               <button
                 onClick={handleResolveSubmit}
                 disabled={!allDecided || submitting || loadingSettings}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>

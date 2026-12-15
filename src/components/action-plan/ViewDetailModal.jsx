@@ -859,7 +859,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                     <div>
                       <span className="text-xs text-gray-500 block mb-1">Proof of Evidence</span>
                       {isUrl(plan.outcome_link) ? (
-                        <a href={plan.outcome_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium">
+                        <a href={plan.outcome_link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-1.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors text-sm font-medium">
                           <ExternalLink className="w-3.5 h-3.5" />View Evidence
                         </a>
                       ) : (
@@ -911,7 +911,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                     <button
                       onClick={handlePostUpdate}
                       disabled={!newMessage.trim() || posting}
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {posting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                       Save

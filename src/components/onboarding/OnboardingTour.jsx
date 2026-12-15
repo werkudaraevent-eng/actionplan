@@ -176,7 +176,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
             <button
               type="button"
               onClick={() => (isLast ? onFinish?.() : setIndex((i) => i + 1))}
-              className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800"
+              className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-brand rounded-lg hover:bg-brand-dark"
             >
               {isLast ? <><Check className="w-4 h-4" /> Selesai</> : <>Lanjut <ArrowRight className="w-4 h-4" /></>}
             </button>

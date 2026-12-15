@@ -434,7 +434,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                             type="button"
                             onClick={handleAddLink}
                             disabled={disabled || !linkUrl.trim()}
-                            className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors flex-shrink-0"
+                            className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white bg-brand rounded-lg hover:bg-brand-dark disabled:opacity-40 transition-colors flex-shrink-0"
                         >
                             <Plus className="w-4 h-4" />
                             Add

@@ -723,7 +723,7 @@ export default function UserManagement({ initialFilter = '' }) {
           {canCreate && (
             <button
               onClick={() => setUserModal({ isOpen: true, editData: null })}
-              className="flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors"
             >
               <Plus className="w-4 h-4" />
               Add User

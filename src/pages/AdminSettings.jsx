@@ -370,7 +370,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
           <button
             onClick={startAdd}
             disabled={isAdding}
-            className="flex items-center gap-2 px-3 py-2 bg-blue-700 text-white text-sm rounded-lg hover:bg-blue-800 disabled:opacity-50"
+            className="flex items-center gap-2 px-3 py-2 bg-brand text-white text-sm rounded-lg hover:bg-brand-dark disabled:opacity-50"
           >
             <Plus className="w-4 h-4" /> Add Department
           </button>
@@ -435,7 +435,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
             <div className="col-span-3 text-gray-500 text-sm italic">—</div>
             <div className="col-span-2 text-gray-500 text-sm italic">—</div>
             <div className="col-span-2 flex justify-end gap-2">
-              <button onClick={handleSaveNew} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
+              <button onClick={handleSaveNew} disabled={saving} className="p-2 bg-brand text-white rounded-lg hover:bg-brand-dark">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               </button>
               <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
@@ -478,7 +478,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                   </div>
                   <div className="col-span-2 text-gray-500 text-sm">—</div>
                   <div className="col-span-2 flex justify-end gap-2">
-                    <button onClick={() => handleSaveEdit(dept.code)} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
+                    <button onClick={() => handleSaveEdit(dept.code)} disabled={saving} className="p-2 bg-brand text-white rounded-lg hover:bg-brand-dark">
                       {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     </button>
                     <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
@@ -687,7 +687,7 @@ function TargetsTab() {
                 <button
                   onClick={() => handleSave(year)}
                   disabled={saving === year}
-                  className="ml-auto p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50"
+                  className="ml-auto p-2 bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50"
                 >
                   {saving === year ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 </button>
@@ -1012,7 +1012,7 @@ function HistoricalTab() {
               onClick={handleSaveAll}
               disabled={saving || !hasChanges}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasChanges
-                ? 'bg-blue-700 text-white hover:bg-blue-800'
+                ? 'bg-brand text-white hover:bg-brand-dark'
                 : 'bg-gray-100 text-gray-500 cursor-not-allowed'
                 }`}
             >
@@ -1445,7 +1445,7 @@ function DataManagementTab() {
             <div className="mt-4">
               <button
                 onClick={() => setShowImportModal(true)}
-                className="px-4 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-800 flex items-center gap-2 transition-colors shadow-sm"
+                className="px-4 py-2 bg-brand text-white font-medium rounded-lg hover:bg-brand-dark flex items-center gap-2 transition-colors shadow-sm"
               >
                 <Upload className="w-4 h-4" />
                 Select Excel File
@@ -2187,7 +2187,7 @@ function SystemSettingsTab() {
                 <button
                   onClick={handleSaveCutoffDay}
                   disabled={saving}
-                  className="px-3 py-1.5 bg-blue-700 text-white text-xs font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-brand text-white text-xs font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1.5 transition-colors"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                   Save
@@ -2266,7 +2266,7 @@ function SystemSettingsTab() {
                             <button aria-label="Save date"
                               onClick={() => handleSaveDate(month.index)}
                               disabled={isSaving || !editDate}
-                              className="p-1 bg-blue-700 text-white rounded hover:bg-blue-800 disabled:opacity-50"
+                              className="p-1 bg-brand text-white rounded hover:bg-brand-dark disabled:opacity-50"
                             >
                               <Save className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
@@ -2426,7 +2426,7 @@ function SystemSettingsTab() {
             <button
               onClick={handleSavePenalties}
               disabled={savingPenalties || !isPenaltiesValid()}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 transition-colors"
             >
               {savingPenalties ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Save Configuration
@@ -2559,7 +2559,7 @@ function SystemSettingsTab() {
             <button
               onClick={handleSaveGrading}
               disabled={savingGrading}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 transition-colors"
             >
               {savingGrading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Save Configuration

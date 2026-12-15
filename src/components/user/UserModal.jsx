@@ -605,7 +605,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
             <button
               onClick={handleSubmit}
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>

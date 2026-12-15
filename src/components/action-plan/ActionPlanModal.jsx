@@ -1368,7 +1368,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                           setResolvingAction(null);
                         }
                       }}
-                      className="flex-1 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="flex-1 px-4 py-2.5 bg-brand hover:bg-brand-dark text-white rounded-lg font-medium text-sm transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       {resolvingAction === 'carry_over' ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

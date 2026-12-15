@@ -336,7 +336,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                     onClick={() => setActiveTab('file')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${activeTab === 'file'
                         ? 'bg-white shadow text-gray-800'
-                        : 'text-gray-500 hover:text-gray-700'
+                        : 'text-gray-600 hover:text-gray-900'
                         }`}
                     disabled={disabled}
                 >
@@ -348,7 +348,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                     onClick={() => setActiveTab('link')}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${activeTab === 'link'
                         ? 'bg-white shadow text-gray-800'
-                        : 'text-gray-500 hover:text-gray-700'
+                        : 'text-gray-600 hover:text-gray-900'
                         }`}
                     disabled={disabled}
                 >
@@ -434,7 +434,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                             type="button"
                             onClick={handleAddLink}
                             disabled={disabled || !linkUrl.trim()}
-                            className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 disabled:opacity-40 transition-colors flex-shrink-0"
+                            className="inline-flex items-center gap-1 px-3 py-2 text-sm font-medium text-white bg-brand rounded-lg hover:bg-brand-dark disabled:opacity-40 transition-colors flex-shrink-0"
                         >
                             <Plus className="w-4 h-4" />
                             Add
@@ -451,7 +451,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
 
             {/* ─── Error Display ─── */}
             {error && (
-                <div className="flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-100 rounded-lg text-sm text-red-600">
+                <div className="flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-100 rounded-lg text-sm text-red-700">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     {error}
                     <button aria-label="Dismiss error" type="button" onClick={() => setError('')} className="ml-auto">
@@ -505,8 +505,8 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
 
                             {/* Type badge */}
                             <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file'
-                                ? 'bg-gray-100 text-gray-500'
-                                : 'bg-indigo-50 text-indigo-500'
+                                ? 'bg-gray-100 text-gray-600'
+                                : 'bg-indigo-50 text-indigo-700'
                                 }`}>
                                 {item.type}
                             </span>

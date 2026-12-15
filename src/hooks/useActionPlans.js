@@ -277,7 +277,7 @@ export function useActionPlans(departmentCode = null, companyId = null, excludeC
         console.log('[useActionPlans.updatePlan] BLOCKED: Period is locked');
         const error = new Error('PERIOD_LOCKED');
         error.code = 'PERIOD_LOCKED';
-        error.message = `⛔ Action Denied: The deadline for ${original.month} has passed or was updated by Admin. Please refresh the page.`;
+        error.message = `Action Denied: The deadline for ${original.month} has passed or was updated by Admin. Please refresh the page.`;
         throw error;
       }
     }

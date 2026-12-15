@@ -46,7 +46,7 @@ const DivisionTooltip = ({ active, payload }) => {
 export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivisionClick }) {
   if (rows.length === 0) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+      <div className="bg-white rounded-xl border border-gray-100 p-5">
         <ChartHeader title="Division Breakdown" subtitle={periodLabel} icon={Network} />
         <div className="flex items-center gap-2 text-sm text-gray-500 py-8 justify-center">
           <Info className="w-4 h-4" />
@@ -62,7 +62,7 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
   const chartHeight = Math.max(160, rows.length * 44);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+    <div className="bg-white rounded-xl border border-gray-100 p-5">
       <ChartHeader
         title="Division Breakdown"
         subtitle={periodLabel ? `Completion rate by division · ${periodLabel}` : 'Completion rate by division'}

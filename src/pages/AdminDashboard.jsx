@@ -95,7 +95,7 @@ function SortDropdown({ value, onChange }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Sort order"
-        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-500 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-600 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500"
       >
         <option value="high-low">↓ Highest</option>
         <option value="low-high">↑ Lowest</option>
@@ -1492,7 +1492,7 @@ export default function AdminDashboard({ onNavigate }) {
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
                 <span>Executive Performance Overview — FY {selectedYear}</span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  📅 {periodLabel}
+                  {periodLabel}
                 </span>
               </div>
             </div>
@@ -1739,7 +1739,7 @@ export default function AdminDashboard({ onNavigate }) {
         {/* Weekly Activity Pulse - Real-time department engagement tracking */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
           {/* CHART: Department Activity Bar Chart */}
-          <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+          <div className="lg:col-span-2 bg-white p-6 rounded-xl border border-gray-200">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
               <div>
                 <div className="flex items-center gap-2">
@@ -1849,7 +1849,7 @@ export default function AdminDashboard({ onNavigate }) {
           </div>
 
           {/* LIST: Recent Activity Feed */}
-          <div className={`bg-white p-6 rounded-xl border border-gray-200 shadow-sm flex flex-col ${weeklyActivityData.recentUpdates.length > 0 ? 'h-[420px]' : 'h-auto min-h-[200px]'}`}>
+          <div className={`bg-white p-6 rounded-xl border border-gray-200 flex flex-col ${weeklyActivityData.recentUpdates.length > 0 ? 'h-[420px]' : 'h-auto min-h-[200px]'}`}>
             <div className="flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-gray-500" />
               <h3 className="text-lg font-bold text-gray-800">Latest Updates</h3>
@@ -1937,7 +1937,7 @@ export default function AdminDashboard({ onNavigate }) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6">
 
           {/* YoY Trend Chart - Left Column (Span 2) */}
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-5 h-[340px] flex flex-col">
+          <div className="lg:col-span-2 bg-white rounded-xl border border-gray-100 p-5 h-[340px] flex flex-col">
             {/* Chart Header */}
             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-3 gap-3">
               {/* LEFT: Standardized Title & Subtitle */}
@@ -1993,14 +1993,14 @@ export default function AdminDashboard({ onNavigate }) {
             {/* No comparison data warning */}
             {comparisonYear !== 'none' && !hasComparisonData && (
               <div className="mb-3 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-700">
-                ⚠️ No data available for {comparisonLabel}
+                No data available for {comparisonLabel}
               </div>
             )}
 
             {/* Verification Score not available for historical years warning */}
             {!isCompletionView && selectedYear < 2026 && (
               <div className="mb-3 px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">
-                ℹ️ Verification Score system was introduced in 2026. No score data available for {selectedYear}.
+                Verification Score system was introduced in 2026. No score data available for {selectedYear}.
               </div>
             )}
 
@@ -2143,7 +2143,7 @@ export default function AdminDashboard({ onNavigate }) {
         {!isHistoricalView && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
             {/* Focus Area Performance - Horizontal Bar Chart */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-gray-200">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <Layers className="w-5 h-5 text-slate-600" />
@@ -2245,7 +2245,7 @@ export default function AdminDashboard({ onNavigate }) {
             </div>
 
             {/* Priority Execution - Horizontal Bar Chart */}
-            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-gray-200">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <PieChartIcon className="w-5 h-5 text-slate-600" />
@@ -2359,7 +2359,7 @@ export default function AdminDashboard({ onNavigate }) {
         )}
 
         {/* Performance by Department/PIC */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 p-6 mb-6">
           <div className="flex items-start justify-between mb-2">
             <div>
               <h3 className="text-lg font-bold text-gray-800">{orgTitle}</h3>
@@ -2399,7 +2399,7 @@ export default function AdminDashboard({ onNavigate }) {
         </div>
 
         {/* Department Leaderboard */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+        <div className="bg-white rounded-xl border border-gray-100">
           <div className="p-5 border-b border-gray-100 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
@@ -2449,7 +2449,7 @@ export default function AdminDashboard({ onNavigate }) {
                         {getDeptName(dept.code)}
                         {/* Units retired mid-year are ranked on the months they actually worked. */}
                         {dept.activePeriod && dept.activePeriod !== 'Jan–Dec' && (
-                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-xs font-medium align-middle">
+                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-xs font-medium align-middle">
                             {dept.activePeriod}
                           </span>
                         )}

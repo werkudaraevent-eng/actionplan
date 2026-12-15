@@ -241,7 +241,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
             <SubsidiaryBanner />
 
             {error && (
-              <div className="px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
+              <div className="px-3 py-2 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
                 {error}
               </div>
             )}
@@ -257,7 +257,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 disabled={isEdit}
                 placeholder="user@company.com"
-                className={`w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${isEdit ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : ''
+                className={`w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${isEdit ? 'bg-gray-50 text-gray-600 cursor-not-allowed' : ''
                   }`}
               />
               {isEdit && (
@@ -605,7 +605,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
             <button
               onClick={handleSubmit}
               disabled={saving}
-              className="flex-1 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors font-medium text-sm disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>

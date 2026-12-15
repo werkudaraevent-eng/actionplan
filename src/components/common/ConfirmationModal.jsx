@@ -67,15 +67,15 @@ export default function ConfirmationModal({
 
   const variantStyles = {
     danger: {
-      icon: 'bg-red-100 text-red-600',
+      icon: 'bg-red-100 text-red-700',
       button: 'bg-red-600 hover:bg-red-700 focus:ring-red-500',
     },
     warning: {
-      icon: 'bg-amber-100 text-amber-600',
+      icon: 'bg-amber-100 text-amber-700',
       button: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
     },
     info: {
-      icon: 'bg-blue-100 text-blue-600',
+      icon: 'bg-blue-100 text-blue-700',
       button: 'bg-blue-600 hover:bg-blue-700 focus:ring-blue-500',
     },
   };
@@ -134,7 +134,7 @@ export default function ConfirmationModal({
               value={reason}
               onChange={(e) => setReason(e.target.value)}
               disabled={loadingOptions}
-              className={`w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 ${isNoReasonSelected ? 'border-gray-300 text-gray-500' : 'border-gray-300 text-gray-900'
+              className={`w-full px-3 py-2 border rounded-lg text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500 ${isNoReasonSelected ? 'border-gray-300 text-gray-600' : 'border-gray-300 text-gray-900'
                 } ${loadingOptions ? 'bg-gray-50' : ''}`}
             >
               <option value="" disabled>

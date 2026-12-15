@@ -693,7 +693,7 @@ export default function ExecutiveActionCenter() {
                                 onClick={() => setActiveTab('needs_grading')}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'needs_grading'
                                     ? 'bg-white shadow text-purple-700'
-                                    : 'text-gray-500 hover:text-gray-700'
+                                    : 'text-gray-600 hover:text-gray-900'
                                     }`}
                             >
                                 <ClipboardCheck className="w-4 h-4" />
@@ -710,7 +710,7 @@ export default function ExecutiveActionCenter() {
                             onClick={() => setActiveTab('drop_requests')}
                             className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'drop_requests'
                                 ? 'bg-white shadow text-rose-700'
-                                : 'text-gray-500 hover:text-gray-700'
+                                : 'text-gray-600 hover:text-gray-900'
                                 }`}
                         >
                             <ShieldAlert className="w-4 h-4" />
@@ -726,7 +726,7 @@ export default function ExecutiveActionCenter() {
                             onClick={() => setActiveTab('escalations')}
                             className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'escalations'
                                 ? 'bg-white shadow text-amber-700'
-                                : 'text-gray-500 hover:text-gray-700'
+                                : 'text-gray-600 hover:text-gray-900'
                                 }`}
                         >
                             <AlertTriangle className="w-4 h-4" />
@@ -747,7 +747,7 @@ export default function ExecutiveActionCenter() {
                                     onClick={() => setActiveTab('unlock_requests')}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'unlock_requests'
                                         ? 'bg-white shadow text-blue-800'
-                                        : 'text-gray-500 hover:text-gray-700'
+                                        : 'text-gray-600 hover:text-gray-900'
                                         }`}
                                 >
                                     <Lock className="w-4 h-4" />
@@ -763,7 +763,7 @@ export default function ExecutiveActionCenter() {
                                     onClick={() => setActiveTab('active_unlocks')}
                                     className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'active_unlocks'
                                         ? 'bg-white shadow text-emerald-700'
-                                        : 'text-gray-500 hover:text-gray-700'
+                                        : 'text-gray-600 hover:text-gray-900'
                                         }`}
                                 >
                                     <Unlock className="w-4 h-4" />
@@ -871,7 +871,7 @@ export default function ExecutiveActionCenter() {
                             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
-                                        <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                                        <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-600 border-b border-gray-200">
                                             <tr>
                                                 <th className="px-4 py-3 font-bold">Action Plan</th>
                                                 <th className="px-3 py-3 font-bold">Dept</th>
@@ -915,10 +915,10 @@ export default function ExecutiveActionCenter() {
                                                             {item.month} {item.year}
                                                         </td>
                                                         <td className="px-3 py-3">
-                                                            <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${statusBadge === 'Achieved' ? 'bg-emerald-50 text-emerald-600'
-                                                                : statusBadge === 'Not Achieved' ? 'bg-red-50 text-red-600'
-                                                                    : statusBadge === 'On Progress' ? 'bg-blue-50 text-blue-600'
-                                                                        : 'bg-gray-100 text-gray-500'
+                                                            <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${statusBadge === 'Achieved' ? 'bg-emerald-50 text-emerald-700'
+                                                                : statusBadge === 'Not Achieved' ? 'bg-red-50 text-red-700'
+                                                                    : statusBadge === 'On Progress' ? 'bg-blue-50 text-blue-700'
+                                                                        : 'bg-gray-100 text-gray-600'
                                                                 }`}>
                                                                 {statusBadge}
                                                             </span>
@@ -1034,7 +1034,7 @@ export default function ExecutiveActionCenter() {
                                     const justification = plan.gap_analysis || 'No justification provided';
 
                                     return (
-                                        <div key={plan.id} className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                                        <div key={plan.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
                                             {/* A. Card Header — Identity */}
                                             <div className="px-5 py-4">
                                                 <div className="flex items-start justify-between gap-3">
@@ -1160,7 +1160,7 @@ export default function ExecutiveActionCenter() {
                                 <span className="ml-2 text-gray-500">Loading escalations...</span>
                             </div>
                         ) : escalationCount === 0 ? (
-                            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+                            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
                                 <div className="flex flex-col items-center gap-4">
                                     <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center">
                                         <PartyPopper className="w-10 h-10 text-green-600" />
@@ -1199,7 +1199,7 @@ export default function ExecutiveActionCenter() {
                                                             {item.action_plan || 'Untitled Plan'}
                                                         </p>
                                                         {isInstructed ? (
-                                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-600 flex-shrink-0">
+                                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-700 flex-shrink-0">
                                                                 <CheckCircle className="w-2.5 h-2.5" />
                                                                 Instructed
                                                             </span>
@@ -1210,7 +1210,7 @@ export default function ExecutiveActionCenter() {
                                                     {/* Row 2: Metadata + Blocker */}
                                                     <div className="flex items-center gap-1.5 mt-1.5">
                                                         <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">{item.department_code}</span>
-                                                        <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-500">{item.month}</span>
+                                                        <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">{item.month}</span>
                                                         <span className="text-gray-300 text-xs">·</span>
                                                         <span className="text-xs text-amber-600 truncate max-w-[250px]" title={item.blocker_reason}>
                                                             <AlertTriangle className="w-3 h-3 inline-block mr-0.5 -mt-0.5" />
@@ -1306,10 +1306,10 @@ export default function ExecutiveActionCenter() {
                         ) : (
                             <div className="space-y-4">
                                 {groupedUnlockRequests.map((group) => (
-                                    <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                                    <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                                         <div className="p-5">
                                             <div className="flex items-start gap-4">
-                                                <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                                <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                                                     <User className="w-6 h-6 text-white" />
                                                 </div>
                                                 <div className="flex-1 min-w-0">
@@ -1348,7 +1348,7 @@ export default function ExecutiveActionCenter() {
                                                         Reject Batch
                                                     </button>
                                                     <button onClick={() => setUnlockExpandedKey(unlockExpandedKey === group.key ? null : group.key)}
-                                                        className="flex items-center justify-center gap-1 px-3 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors text-sm">
+                                                        className="flex items-center justify-center gap-1 px-3 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors text-sm">
                                                         {unlockExpandedKey === group.key ? (<><ChevronUp className="w-4 h-4" />Hide Items</>) : (<><ChevronDown className="w-4 h-4" />Show Items</>)}
                                                     </button>
                                                 </div>
@@ -1409,10 +1409,10 @@ export default function ExecutiveActionCenter() {
                                     const urgencyColor = hoursLeft < 2 ? 'red' : hoursLeft < 12 ? 'amber' : 'blue';
 
                                     return (
-                                        <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                                        <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                                             <div className="p-5">
                                                 <div className="flex items-start gap-4">
-                                                    <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                                                    <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                                                         <User className="w-6 h-6 text-white" />
                                                     </div>
                                                     <div className="flex-1 min-w-0">
@@ -1566,7 +1566,7 @@ export default function ExecutiveActionCenter() {
                         </div>
                         <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
                             <p className="text-sm text-amber-800">
-                                <strong>⚠️ Warning:</strong> Rejecting will force the user to Carry Over or Drop these {unlockRejectingGroup.items.length} item(s) via the Resolution Wizard.
+                                <strong>Warning:</strong> Rejecting will force the user to Carry Over or Drop these {unlockRejectingGroup.items.length} item(s) via the Resolution Wizard.
                             </p>
                         </div>
                         <div className="mb-4">

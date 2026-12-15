@@ -167,7 +167,7 @@ export default function UnifiedPageHeader({
             {onBack && (
               <button aria-label="Back"
                 onClick={onBack}
-                className="p-2 -ml-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 -ml-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -610,7 +610,7 @@ export default function UnifiedPageHeader({
               {hasActiveFilters && (
                 <button
                   onClick={onClear}
-                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors shrink-0"
+                  className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                   Clear

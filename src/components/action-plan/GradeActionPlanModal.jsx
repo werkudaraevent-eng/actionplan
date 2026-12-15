@@ -439,8 +439,8 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
             <>
               {/* SECTION 1: STICKY HEADER - Context/Metadata (Does NOT scroll) */}
               <div className={`p-5 border-b border-gray-200 shrink-0 rounded-t-xl ${isUpdateMode
-                ? 'bg-gradient-to-r from-blue-50 to-indigo-50'
-                : 'bg-gradient-to-r from-purple-50 to-indigo-50'
+                ? 'bg-blue-50'
+                : 'bg-purple-50'
                 }`}>
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
@@ -621,7 +621,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                             {item.type === 'file' && item.size && (
                               <span className="text-xs text-gray-500 flex-shrink-0">{formatFileSize(item.size)}</span>
                             )}
-                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-600' : 'bg-indigo-50 text-indigo-700'
                               }`}>
                               {item.type}
                             </span>
@@ -650,7 +650,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     </div>
                   ) : (
                     <div className="bg-amber-50 rounded-lg p-4 text-amber-700 text-sm border border-amber-100">
-                      ⚠️ No proof of evidence provided
+                      No proof of evidence provided
                     </div>
                   )}
 
@@ -840,14 +840,14 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                           : 'bg-rose-50 border border-rose-200 text-rose-700'
                           }`}>
                           <Target className="w-4 h-4" />
-                          <span>🎯 Target ({priorityLabel}): {targetScore}{targetScore < selectedThreshold ? ` (capped from ${selectedThreshold})` : ''}</span>
+                          <span>Target ({priorityLabel}): {targetScore}{targetScore < selectedThreshold ? ` (capped from ${selectedThreshold})` : ''}</span>
                           <span className="ml-auto text-xs font-bold">
                             {meetsTarget ? '✓ PASS' : '✗ BELOW TARGET'}
                           </span>
                         </div>
                       )}
                       {!gradingConfig.strict && (
-                        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-gray-50 border border-gray-200 text-gray-500">
+                        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-gray-50 border border-gray-200 text-gray-600">
                           <Target className="w-4 h-4" />
                           <span>Target: Admin Discretion</span>
                         </div>
@@ -1105,7 +1105,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                       </p>
                     )}
                     {errorMessage && (
-                      <p className="text-sm text-red-500 mt-2 p-2 bg-red-50 rounded-lg">
+                      <p className="text-sm text-red-700 mt-2 p-2 bg-red-50 rounded-lg">
                         {errorMessage}
                       </p>
                     )}

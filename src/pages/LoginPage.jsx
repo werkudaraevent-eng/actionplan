@@ -1,9 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Building2, Mail, Lock, Loader2, AlertCircle, ArrowLeft, CheckCircle, KeyRound, Eye, EyeOff, ShieldAlert, BarChart3, ClipboardList, TrendingUp } from 'lucide-react';
+import { Mail, Lock, Loader2, AlertCircle, ArrowLeft, CheckCircle, KeyRound, Eye, EyeOff, ShieldAlert, BarChart3, ClipboardList, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/common/Toast';
 import { supabase } from '../lib/supabase';
 import { passwordResetRedirectUrl } from '../utils/passwordRecovery';
+import logoCircleBlue from '../assets/brand/logo-circle-blue.svg';
+import logoCircleWhite from '../assets/brand/logo-circle-white.svg';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -157,21 +159,12 @@ export default function LoginPage() {
     <div className="min-h-screen flex">
       {/* Left Panel — Branding */}
       <div className="hidden lg:flex lg:w-1/2 bg-brand relative overflow-hidden">
-        {/* Background pattern */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-300 rounded-full blur-3xl" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-400 rounded-full blur-3xl" />
-        </div>
-
         {/* Content */}
         <div className="relative z-10 flex flex-col justify-between p-12 w-full">
           {/* Logo & Company */}
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                <Building2 className="w-7 h-7 text-white" />
-              </div>
+              <img src={logoCircleWhite} alt="" width="48" height="48" className="w-12 h-12 shrink-0" />
               <div>
                 <h1 className="text-white text-xl font-bold">Werkudara Group</h1>
                 <p className="text-blue-200 text-sm">Action Plan Tracker</p>
@@ -191,17 +184,17 @@ export default function LoginPage() {
             </div>
 
             <div className="grid grid-cols-3 gap-4">
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <ClipboardList className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Tracking</p>
                 <p className="text-blue-300 text-xs mt-1">Monitor progress action plan</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <BarChart3 className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Reporting</p>
                 <p className="text-blue-300 text-xs mt-1">Laporan bulanan otomatis</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+              <div className="bg-white/10 rounded-xl p-4">
                 <TrendingUp className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Analytics</p>
                 <p className="text-blue-300 text-xs mt-1">Real-time KPI dashboard</p>
@@ -210,7 +203,7 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <p className="text-blue-300/60 text-sm">
+          <p className="text-blue-200 text-sm">
             &copy; {new Date().getFullYear()} Werkudara Group. All rights reserved.
           </p>
         </div>
@@ -221,9 +214,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden text-center mb-8">
-            <div className="w-14 h-14 bg-brand rounded-xl flex items-center justify-center mx-auto mb-3">
-              <Building2 className="w-8 h-8 text-white" />
-            </div>
+            <img src={logoCircleBlue} alt="" width="56" height="56" className="w-14 h-14 mx-auto mb-3" />
             <h1 className="text-xl font-bold text-gray-900">Werkudara Group</h1>
             <p className="text-gray-500 text-sm">Action Plan Tracker</p>
           </div>
@@ -245,7 +236,7 @@ export default function LoginPage() {
           )}
 
           {/* Form Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+          <div className="bg-white rounded-2xl border border-gray-200 p-8">
             <div className="mb-6">
               <h2 className="text-2xl font-bold text-gray-900">
                 {isRecoveryMode ? 'Reset Password' : 'Welcome back'}
@@ -287,7 +278,7 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-600 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder={isLocked ? 'Login disabled' : 'you@werkudara.com'}
                       required
                       disabled={loading || isLocked}
@@ -313,7 +304,7 @@ export default function LoginPage() {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-600 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder="Enter your password"
                       required
                       disabled={loading || isLocked}
@@ -383,7 +374,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={exitRecoveryMode}
-                  className="w-full py-2 text-gray-500 hover:text-gray-700 text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 text-gray-600 hover:text-gray-900 text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Back to Login

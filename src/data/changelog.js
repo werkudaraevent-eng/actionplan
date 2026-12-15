@@ -13,6 +13,18 @@
 
 export const CHANGELOG = [
   {
+    version: '1.32.0',
+    date: '2026-12-15',
+    title: 'Tampilan Lebih Tenang dan Logo Werkudara',
+    changes: [
+      { type: 'feature', description: 'Logo resmi Werkudara Group kini tampil di tab browser, ikon aplikasi saat di-install, dan halaman login. Sebelumnya ikon ini kosong karena filenya belum ada' },
+      { type: 'improvement', description: 'Kartu KPI di dashboard kini berlatar putih. Warna hanya dipakai untuk status (hijau, kuning, merah), dan Verified Completion Rate ditonjolkan dengan biru Werkudara. Nama kartu tidak lagi terpotong' },
+      { type: 'improvement', description: 'Tombol utama memakai biru Werkudara, sedangkan tombol Export Excel dan Export PDF kini abu-abu netral. Merah hanya untuk aksi yang menghapus' },
+      { type: 'improvement', description: 'Emoji di judul notifikasi, peringatan, dan filter dihapus atau diganti ikon. Bayangan dan gradasi dekoratif dikurangi' },
+      { type: 'fix', description: 'Teks di label berwarna, tab yang tidak aktif, dan nama departemen di sidebar dibuat lebih kontras agar mudah dibaca' },
+    ],
+  },
+  {
     version: '1.31.2',
     date: '2026-12-15',
     title: 'Lebih Mudah Dipakai dengan Keyboard dan Lebih Terbaca',

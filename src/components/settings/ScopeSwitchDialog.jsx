@@ -215,7 +215,7 @@ export default function ScopeSwitchDialog({ mode, source, departments, parentDep
 
         <div className="flex justify-end gap-2 pt-1">
           <button type="button" onClick={onClose} className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50">Cancel</button>
-          <button type="submit" disabled={submitting || checking || !isSwitchCommittable(preview)} className="inline-flex items-center gap-1.5 px-4 py-2 text-sm bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50">
+          <button type="submit" disabled={submitting || checking || !isSwitchCommittable(preview)} className="inline-flex items-center gap-1.5 px-4 py-2 text-sm bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50">
             {(submitting || checking) && <Loader2 className="w-4 h-4 animate-spin" />}
             {direction === 'to_division' ? `Move ${source?.code}` : `Promote ${source?.code}`}
           </button>

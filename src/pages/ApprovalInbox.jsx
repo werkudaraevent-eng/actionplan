@@ -390,7 +390,7 @@ export default function ApprovalInbox() {
             <Unlock className="w-4 h-4" />
             Active Unlocks
             {totalActiveItems > 0 && (
-              <span className="ml-1 px-1.5 py-0.5 text-xs font-bold bg-blue-600 text-white rounded-full">
+              <span className="ml-1 px-1.5 py-0.5 text-xs font-bold bg-brand text-white rounded-full">
                 {totalActiveItems}
               </span>
             )}
@@ -404,7 +404,7 @@ export default function ApprovalInbox() {
               <Loader2 className="w-8 h-8 text-blue-700 animate-spin" />
             </div>
           ) : groupedRequests.length === 0 ? (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Check className="w-8 h-8 text-gray-500" />
               </div>
@@ -414,10 +414,10 @@ export default function ApprovalInbox() {
           ) : (
             <div className="space-y-4">
               {groupedRequests.map((group) => (
-                <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                   <div className="p-5">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                      <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                         <User className="w-6 h-6 text-white" />
                       </div>
                       <div className="flex-1 min-w-0">
@@ -456,7 +456,7 @@ export default function ApprovalInbox() {
                           Reject Batch
                         </button>
                         <button onClick={() => toggleExpand(group.key)}
-                          className="flex items-center justify-center gap-1 px-3 py-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors text-sm">
+                          className="flex items-center justify-center gap-1 px-3 py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors text-sm">
                           {expandedGroupKey === group.key ? (<><ChevronUp className="w-4 h-4" />Hide Items</>) : (<><ChevronDown className="w-4 h-4" />Show Items</>)}
                         </button>
                       </div>
@@ -494,7 +494,7 @@ export default function ApprovalInbox() {
               <Loader2 className="w-8 h-8 text-blue-700 animate-spin" />
             </div>
           ) : groupedActiveUnlocks.length === 0 ? (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
+            <div className="bg-white rounded-xl border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Lock className="w-8 h-8 text-gray-500" />
               </div>
@@ -511,11 +511,11 @@ export default function ApprovalInbox() {
                 const urgencyColor = hoursLeft < 2 ? 'red' : hoursLeft < 12 ? 'amber' : 'blue';
 
                 return (
-                  <div key={group.key} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                  <div key={group.key} className="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
                     <div className="p-5">
                       <div className="flex items-start gap-4">
                         {/* Avatar */}
-                        <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-700 rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
+                        <div className="w-12 h-12 bg-brand rounded-full flex items-center justify-center flex-shrink-0 shadow-sm">
                           <User className="w-6 h-6 text-white" />
                         </div>
 
@@ -600,7 +600,7 @@ export default function ApprovalInbox() {
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
               <p className="text-sm text-amber-800">
-                <strong>⚠️ Warning:</strong> Rejecting will force the user to Carry Over or Drop these {rejectingGroup.items.length} item(s) via the Resolution Wizard. Penalty scoring may apply. This cannot be undone.
+                <strong>Warning:</strong> Rejecting will force the user to Carry Over or Drop these {rejectingGroup.items.length} item(s) via the Resolution Wizard. Penalty scoring may apply. This cannot be undone.
               </p>
             </div>
             <div className="mb-4">

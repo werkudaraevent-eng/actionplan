@@ -399,7 +399,7 @@ export default function NotificationCenter({ onNotificationClick }) {
           className={`relative p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 ${
             isOpen 
               ? 'bg-gray-100 text-gray-700' 
-              : 'text-gray-500 hover:text-gray-700 hover:bg-gray-100'
+              : 'text-gray-600 hover:text-gray-700 hover:bg-gray-100'
           }`}
           aria-label="Notifications"
         >
@@ -431,7 +431,7 @@ export default function NotificationCenter({ onNotificationClick }) {
                     className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                       activeTab === 'all'
                         ? 'bg-gray-100 text-gray-900'
-                        : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                        : 'text-gray-600 hover:text-gray-700 hover:bg-gray-50'
                     }`}
                   >
                     All
@@ -441,7 +441,7 @@ export default function NotificationCenter({ onNotificationClick }) {
                     className={`px-3 py-1.5 text-sm font-medium rounded-md transition-colors ${
                       activeTab === 'mentions'
                         ? 'bg-gray-100 text-gray-900'
-                        : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                        : 'text-gray-600 hover:text-gray-700 hover:bg-gray-50'
                     }`}
                   >
                     Mentions

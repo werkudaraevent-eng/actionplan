@@ -95,7 +95,7 @@ export default function CredentialSuccessModal({ isOpen, onClose, credentials })
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     copiedField === 'password'
                       ? 'bg-emerald-100 text-emerald-700'
-                      : 'bg-blue-700 text-white hover:bg-blue-800'
+                      : 'bg-brand text-white hover:bg-brand-dark'
                   }`}
                 >
                   {copiedField === 'password' ? (

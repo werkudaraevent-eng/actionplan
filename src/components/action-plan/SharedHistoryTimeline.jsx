@@ -323,7 +323,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
           {item.change_type === 'STATUS_UPDATE' && item.new_value?.status === 'Not Achieved' && (
             <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-xs space-y-2">
               <div className="flex items-center gap-2 text-red-800 font-semibold">
-                <span>📋 Failure Analysis</span>
+                <span>Failure Analysis</span>
               </div>
 
               {/* Reason for Non-Achievement */}
@@ -389,7 +389,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                   </span>
                   <span className="text-gray-500">→</span>
                   <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded font-medium">
-                    🚨 Escalated
+                    Escalated
                   </span>
                 </div>
               )}
@@ -427,7 +427,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
 
                 // If userNote is already shown above, just show simple confirmation
                 if (userNote) {
-                  return <span className="font-medium text-emerald-800">✅ Blocker resolved</span>;
+                  return <span className="font-medium text-emerald-800">Blocker resolved</span>;
                 } else if (cleanRemark) {
                   return (
                     <>
@@ -444,7 +444,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                   );
                 } else {
                   // Fallback: Just show confirmation without the old blocker reason
-                  return <span className="font-medium text-emerald-800">✅ Blocker marked as resolved</span>;
+                  return <span className="font-medium text-emerald-800">Blocker marked as resolved</span>;
                 }
               })()}
             </div>
@@ -453,7 +453,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
           {/* Carry Over details */}
           {item.change_type === 'CARRY_OVER' && item.new_value && (
             <div className="p-2 bg-blue-50 border border-blue-200 rounded text-xs">
-              <span className="font-medium text-blue-800">⏭️ Carried to: </span>
+              <span className="font-medium text-blue-800">Carried to: </span>
               <span className="text-blue-700">{item.new_value.month} {item.new_value.year}</span>
               <span className="text-blue-500 ml-2">• Status reset to Open</span>
             </div>

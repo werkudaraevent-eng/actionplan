@@ -665,7 +665,7 @@ export default function Sidebar() {
             </button>
 
             {!hasMultipleDepts && (
-              <p className={`${theme.textSecondary} opacity-60 text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
+              <p className={`${theme.textSecondary} text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
                 {getUserDeptName()}
               </p>
             )}
@@ -728,7 +728,7 @@ export default function Sidebar() {
             </button>
 
             {!hasMultipleDepts && (
-              <p className={`${theme.textSecondary} opacity-60 text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
+              <p className={`${theme.textSecondary} text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
                 {getUserDeptName()}
               </p>
             )}

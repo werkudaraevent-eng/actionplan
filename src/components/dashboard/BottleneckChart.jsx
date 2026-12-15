@@ -163,7 +163,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
   // Empty state - show Top Performers instead
   if (chartData.length === 0 && failureReasons.length === 0) {
     return (
-      <div className={`bg-white rounded-xl shadow-sm border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
+      <div className={`bg-white rounded-xl border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
         <div className="flex items-center gap-2 mb-4">
           <CheckCircle2 className="w-5 h-5 text-green-500" />
           <h3 className="text-lg font-bold text-gray-800">All On Track!</h3>
@@ -209,7 +209,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
   const hasFailureReasons = failureReasons.length > 0;
 
   return (
-    <div className={`bg-white rounded-xl shadow-sm border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
+    <div className={`bg-white rounded-xl border border-gray-100 p-5 ${WIDGET_HEIGHT} flex flex-col`}>
       {/* Header */}
       <div className="flex items-center justify-between mb-1">
         <div className="flex items-center gap-2">
@@ -227,7 +227,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
           onClick={() => setViewMode('dept')}
           className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${viewMode === 'dept'
             ? 'bg-white text-gray-800 shadow-sm'
-            : 'text-gray-500 hover:text-gray-700'
+            : 'text-gray-600 hover:text-gray-900'
             }`}
         >
           <Building2 className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
           onClick={() => setViewMode('reason')}
           className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${viewMode === 'reason'
             ? 'bg-white text-gray-800 shadow-sm'
-            : 'text-gray-500 hover:text-gray-700'
+            : 'text-gray-600 hover:text-gray-900'
             }`}
         >
           <FileWarning className="w-3.5 h-3.5" />
@@ -316,7 +316,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
                       >
                         <div className="flex items-center justify-between text-sm">
                           <span className={`font-medium text-gray-700 truncate flex-1 mr-2 ${onReasonClick ? 'group-hover:text-blue-700' : ''}`}>
-                            {isTop && <span className="text-red-500 mr-1">⚠️</span>}
+                            {isTop && <AlertTriangle className="inline w-3.5 h-3.5 text-red-600 mr-1 -mt-0.5" aria-label="Most frequent" />}
                             {item.reason}
                           </span>
                           <span className="text-gray-500 text-xs whitespace-nowrap">

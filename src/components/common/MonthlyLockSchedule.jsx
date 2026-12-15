@@ -149,9 +149,9 @@ export default function MonthlyLockSchedule({ defaultCutoffDay = 6 }) {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-blue-50 to-white">
+      <div className="p-5 border-b border-gray-100 bg-blue-50">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-blue-100 rounded-lg">
@@ -246,7 +246,7 @@ export default function MonthlyLockSchedule({ defaultCutoffDay = 6 }) {
                             <button
                               onClick={() => handleSave(month.index)}
                               disabled={isSaving || !editDate}
-                              className="p-1.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors"
+                              className="p-1.5 bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50 transition-colors"
                               title="Save"
                             >
                               {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
@@ -265,7 +265,7 @@ export default function MonthlyLockSchedule({ defaultCutoffDay = 6 }) {
                             <button
                               onClick={() => startEdit(month.index)}
                               disabled={isSaving}
-                              className="px-3 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
+                              className="px-3 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors"
                             >
                               {hasOverride ? 'Edit' : 'Set Custom'}
                             </button>

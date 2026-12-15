@@ -143,8 +143,8 @@ export default function OneDriveReaderCard({ companyId }) {
   const connectFormOpen = !connected || showConnect;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-      <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-sky-50 to-white">
+    <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+      <div className="p-5 border-b border-gray-100 bg-sky-50">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-sky-100 rounded-lg">
             <Cloud className="w-5 h-5 text-sky-700" />

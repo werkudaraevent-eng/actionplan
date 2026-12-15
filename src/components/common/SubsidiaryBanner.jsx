@@ -6,11 +6,10 @@ import { useCompanyContext } from '../../context/CompanyContext';
  * subsidiary the current operation targets. Reduces "context anxiety"
  * in modals where data is being created or imported.
  *
- * @param {string}  [icon]    - Emoji prefix (default: 🏢)
  * @param {string}  [prefix]  - Text before the company name (default: 'Target Subsidiary')
  * @param {string}  [variant] - 'default' | 'import' — alters color scheme
  */
-export default function SubsidiaryBanner({ icon = '🏢', prefix = 'Target Subsidiary', variant = 'default' }) {
+export default function SubsidiaryBanner({ prefix = 'Target Subsidiary', variant = 'default' }) {
     const { activeCompany } = useCompanyContext();
 
     // Only show when we have a resolved company context
@@ -28,7 +27,7 @@ export default function SubsidiaryBanner({ icon = '🏢', prefix = 'Target Subsi
         <div className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg border text-sm ${styles}`}>
             <Building2 className="w-4 h-4 flex-shrink-0 opacity-60" />
             <span>
-                {icon} {prefix}: <span className={nameStyles}>{activeCompany.name}</span>
+                {prefix}: <span className={nameStyles}>{activeCompany.name}</span>
             </span>
         </div>
     );

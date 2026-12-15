@@ -12,7 +12,19 @@ import {
   ChevronRight,
   AlertCircle,
   Search,
-  X
+  X,
+  CheckCircle2,
+  ClipboardList,
+  Link2,
+  MessageSquare,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Send,
+  Trash2,
+  Undo2,
+  Unlock,
+  XCircle
 } from 'lucide-react';
 import { supabase, withTimeout } from '../lib/supabase';
 import { parseMentions } from '../utils/mentionUtils';
@@ -22,41 +34,41 @@ import { useDepartments } from '../hooks/useDepartments';
 // Change type styling and labels — grouped by visual severity
 const CHANGE_TYPE_CONFIG = {
   // Urgent (rose/red)
-  'SOFT_DELETE': { label: 'Trashed', color: 'bg-rose-100 text-rose-700', icon: '🗑️', group: 'destructive' },
-  'DELETED': { label: 'Deleted', color: 'bg-rose-100 text-rose-700', icon: '🗑️', group: 'destructive' },
-  'REJECTED': { label: 'Rejected', color: 'bg-rose-100 text-rose-700', icon: '❌', group: 'destructive' },
-  'UNLOCK_REJECTED': { label: 'Unlock Denied', color: 'bg-rose-100 text-rose-700', icon: '❌', group: 'destructive' },
+  'SOFT_DELETE': { label: 'Trashed', color: 'bg-rose-100 text-rose-700', icon: Trash2, group: 'destructive' },
+  'DELETED': { label: 'Deleted', color: 'bg-rose-100 text-rose-700', icon: Trash2, group: 'destructive' },
+  'REJECTED': { label: 'Rejected', color: 'bg-rose-100 text-rose-700', icon: XCircle, group: 'destructive' },
+  'UNLOCK_REJECTED': { label: 'Unlock Denied', color: 'bg-rose-100 text-rose-700', icon: XCircle, group: 'destructive' },
   // Progress (amber)
-  'STATUS_UPDATE': { label: 'Status', color: 'bg-amber-100 text-amber-700', icon: '🔄', group: 'status' },
-  'REVISION_REQUESTED': { label: 'Revision', color: 'bg-amber-100 text-amber-700', icon: '↩️', group: 'status' },
-  'UNLOCK_REQUESTED': { label: 'Unlock Req', color: 'bg-amber-100 text-amber-700', icon: '🔓', group: 'status' },
-  'GRADE_RESET': { label: 'Reset', color: 'bg-orange-100 text-orange-700', icon: '🔄', group: 'status' },
+  'STATUS_UPDATE': { label: 'Status', color: 'bg-amber-100 text-amber-700', icon: RefreshCw, group: 'status' },
+  'REVISION_REQUESTED': { label: 'Revision', color: 'bg-amber-100 text-amber-700', icon: Undo2, group: 'status' },
+  'UNLOCK_REQUESTED': { label: 'Unlock Req', color: 'bg-amber-100 text-amber-700', icon: Unlock, group: 'status' },
+  'GRADE_RESET': { label: 'Reset', color: 'bg-orange-100 text-orange-700', icon: RefreshCw, group: 'status' },
   // Submissions (blue)
-  'SUBMITTED_FOR_REVIEW': { label: 'Submitted', color: 'bg-blue-100 text-blue-700', icon: '📤', group: 'submission' },
-  'LEADER_BATCH_SUBMIT': { label: 'Batch Submit', color: 'bg-blue-100 text-blue-700', icon: '📤', group: 'submission' },
-  'MARKED_READY': { label: 'Ready', color: 'bg-purple-100 text-purple-700', icon: '✅', group: 'submission' },
+  'SUBMITTED_FOR_REVIEW': { label: 'Submitted', color: 'bg-blue-100 text-blue-700', icon: Send, group: 'submission' },
+  'LEADER_BATCH_SUBMIT': { label: 'Batch Submit', color: 'bg-blue-100 text-blue-700', icon: Send, group: 'submission' },
+  'MARKED_READY': { label: 'Ready', color: 'bg-purple-100 text-purple-700', icon: CheckCircle2, group: 'submission' },
   // Success (green)
-  'CREATED': { label: 'Created', color: 'bg-green-100 text-green-700', icon: '➕', group: 'success' },
-  'RESTORE': { label: 'Restored', color: 'bg-green-100 text-green-700', icon: '♻️', group: 'success' },
-  'APPROVED': { label: 'Graded', color: 'bg-green-100 text-green-700', icon: '✅', group: 'success' },
-  'UNLOCK_APPROVED': { label: 'Unlocked', color: 'bg-green-100 text-green-700', icon: '✅', group: 'success' },
+  'CREATED': { label: 'Created', color: 'bg-green-100 text-green-700', icon: Plus, group: 'success' },
+  'RESTORE': { label: 'Restored', color: 'bg-green-100 text-green-700', icon: RotateCcw, group: 'success' },
+  'APPROVED': { label: 'Graded', color: 'bg-green-100 text-green-700', icon: CheckCircle2, group: 'success' },
+  'UNLOCK_APPROVED': { label: 'Unlocked', color: 'bg-green-100 text-green-700', icon: CheckCircle2, group: 'success' },
   // Info / updates (slate/gray)
-  'REMARK_UPDATE': { label: 'Remark', color: 'bg-purple-100 text-purple-700', icon: '📝', group: 'update' },
-  'OUTCOME_UPDATE': { label: 'Evidence', color: 'bg-blue-100 text-blue-800', icon: '🔗', group: 'update' },
-  'FULL_UPDATE': { label: 'Updated', color: 'bg-gray-100 text-gray-600', icon: '✏️', group: 'update' },
+  'REMARK_UPDATE': { label: 'Remark', color: 'bg-purple-100 text-purple-700', icon: FileText, group: 'update' },
+  'OUTCOME_UPDATE': { label: 'Evidence', color: 'bg-blue-100 text-blue-800', icon: Link2, group: 'update' },
+  'FULL_UPDATE': { label: 'Updated', color: 'bg-gray-100 text-gray-600', icon: Pencil, group: 'update' },
   // Comments (slate)
-  'PROGRESS_UPDATE': { label: 'Comment', color: 'bg-slate-100 text-slate-600', icon: '💬', group: 'comment' },
+  'PROGRESS_UPDATE': { label: 'Comment', color: 'bg-slate-100 text-slate-600', icon: MessageSquare, group: 'comment' },
 };
 
 // Type filter options for the dropdown
 const TYPE_FILTER_OPTIONS = [
   { value: 'ALL', label: 'All Actions' },
-  { value: 'comment', label: '💬 Comments' },
-  { value: 'status', label: '🔄 Status Updates' },
-  { value: 'submission', label: '📤 Submissions' },
-  { value: 'success', label: '✅ Grading & Approvals' },
-  { value: 'destructive', label: '🗑️ Deletions & Rejections' },
-  { value: 'update', label: '✏️ Field Updates' },
+  { value: 'comment', label: 'Comments' },
+  { value: 'status', label: 'Status Updates' },
+  { value: 'submission', label: 'Submissions' },
+  { value: 'success', label: 'Grading & Approvals' },
+  { value: 'destructive', label: 'Deletions & Rejections' },
+  { value: 'update', label: 'Field Updates' },
 ];
 
 const PAGE_SIZE = 50;
@@ -100,7 +112,7 @@ function RichDescription({ text }) {
         typeof part === 'string' ? (
           <span key={i}>{part}</span>
         ) : (
-          <span key={i} className="text-indigo-600 font-semibold bg-indigo-50 px-0.5 rounded">
+          <span key={i} className="text-indigo-700 font-semibold bg-indigo-50 px-0.5 rounded">
             @{part.display}
           </span>
         )
@@ -326,7 +338,7 @@ export default function GlobalAuditLog() {
         </div>
 
         {/* Filters Bar */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 p-4 mb-6">
           <div className="flex flex-wrap items-center gap-3">
             {/* Search */}
             <div className="relative flex-1 min-w-[220px] max-w-sm">
@@ -423,7 +435,7 @@ export default function GlobalAuditLog() {
         </div>
 
         {/* Main Table Card */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {loading && allMerged.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16">
               <Loader2 className="w-8 h-8 text-blue-600 animate-spin mb-3" />
@@ -463,7 +475,7 @@ export default function GlobalAuditLog() {
                   <tbody className="divide-y divide-gray-100">
                     {pagedLogs.map((log) => {
                       const typeConfig = CHANGE_TYPE_CONFIG[log.change_type] || {
-                        label: log.change_type, color: 'bg-gray-100 text-gray-600', icon: '📋', group: 'update'
+                        label: log.change_type, color: 'bg-gray-100 text-gray-600', icon: ClipboardList, group: 'update'
                       };
                       const deptCode = log.action_plan?.department_code || '—';
                       const userName = log.profile?.full_name || 'System';
@@ -496,7 +508,7 @@ export default function GlobalAuditLog() {
                           </td>
                           <td className="px-4 py-3">
                             <span className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium ${typeConfig.color}`}>
-                              <span>{typeConfig.icon}</span>
+                              {typeConfig.icon && <typeConfig.icon className="w-3.5 h-3.5" aria-hidden="true" />}
                               <span>{typeConfig.label}</span>
                             </span>
                           </td>
@@ -510,7 +522,7 @@ export default function GlobalAuditLog() {
                                   </p>
                                   {log.action_plan.indicator && (
                                     <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
-                                      <span className="text-xs font-bold text-gray-500 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
+                                      <span className="text-xs font-bold text-gray-600 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
                                       <span
                                         className="text-xs text-gray-500 italic truncate cursor-help"
                                         title={log.action_plan.indicator}

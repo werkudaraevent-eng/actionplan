@@ -214,7 +214,7 @@ export default function ResetPasswordPage() {
           <p className="text-gray-600 mb-6">Your password has been changed. Redirecting to login...</p>
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-brand text-white rounded-lg font-semibold hover:bg-brand-dark transition-colors"
           >
             <ArrowLeft className="w-4 h-4" /> Go to Login
           </Link>
@@ -304,7 +304,7 @@ export default function ResetPasswordPage() {
             <button
               type="submit"
               disabled={requestLoading}
-              className="w-full py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 bg-brand text-white rounded-lg font-semibold hover:bg-brand-dark disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors"
             >
               {requestLoading ? (
                 <>
@@ -388,7 +388,7 @@ export default function ResetPasswordPage() {
                 !confirmPassword ||
                 newPassword !== confirmPassword
               }
-              className="w-full py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors"
+              className="w-full py-3 bg-brand text-white rounded-lg font-semibold hover:bg-brand-dark disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center gap-2 transition-colors"
             >
               {updating ? (
                 <>

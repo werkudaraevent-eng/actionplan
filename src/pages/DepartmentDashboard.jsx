@@ -1083,7 +1083,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
                 <span>Performance Overview — FY {selectedYear}</span>
                 <span className="hidden sm:inline-block">•</span>
-                <span className="text-emerald-600 font-medium">Welcome back, {profile?.full_name}</span>
+                <span className="text-emerald-700 font-medium">Welcome back, {profile?.full_name}</span>
               </div>
             </div>
 
@@ -1356,7 +1356,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
         {/* 2x2 Matrix Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* QUADRANT 1 (Top Left): Strategy/PIC Breakdown Chart */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[400px] flex flex-col">
+          <div className="bg-white rounded-xl border border-gray-100 p-6 h-[400px] flex flex-col">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <h3 className="text-lg font-bold text-gray-800">{breakdownTitle}</h3>
@@ -1407,7 +1407,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
           </div>
 
           {/* QUADRANT 2 (Top Right): Monthly/Quarterly Trend Chart */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[400px] flex flex-col">
+          <div className="bg-white rounded-xl border border-gray-100 p-6 h-[400px] flex flex-col">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
               <div className="min-w-0">
@@ -1445,7 +1445,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
             {/* Warning if no comparison data */}
             {comparisonYear !== 'none' && !hasComparisonData && (
               <div className="mb-2 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-700">
-                ⚠️ No data for {comparisonLabel}
+                No data for {comparisonLabel}
               </div>
             )}
 
@@ -1542,7 +1542,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
           {/* QUADRANT 3 (Bottom Left): Priority Focus - Only show for current year with data */}
           {selectedYear === CURRENT_YEAR && yearFilteredPlans.length > 0 && (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[350px] flex flex-col">
+            <div className="bg-white rounded-xl border border-gray-100 p-6 h-[350px] flex flex-col">
               <div className="flex items-center gap-2 mb-4 flex-shrink-0 border-b border-gray-100 pb-3">
                 <AlertTriangle className="w-5 h-5 text-amber-500" />
                 <h3 className="text-lg font-bold text-gray-800">Priority Focus</h3>
@@ -1612,7 +1612,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                               ? 'bg-red-200 text-red-800'
                               : 'bg-amber-200 text-amber-800'
                               }`}>
-                              {item.isOverdue ? '⚠️ ' : '⏰ '}{item.month}
+                              {item.isOverdue ? 'Overdue: ' : 'Due: '}{item.month}
                             </span>
                             <span className="text-xs text-gray-500">{item.status}</span>
                           </div>
@@ -1627,7 +1627,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
           {/* QUADRANT 4 (Bottom Right): Failure Analysis - Only show for current year with data */}
           {selectedYear === CURRENT_YEAR && yearFilteredPlans.length > 0 && (
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 h-[350px] flex flex-col">
+            <div className="bg-white rounded-xl border border-gray-100 p-6 h-[350px] flex flex-col">
               <div className="flex items-center gap-2 mb-2 flex-shrink-0 border-b border-gray-100 pb-3">
                 <AlertTriangle className="w-5 h-5 text-red-500" />
                 <h3 className="text-lg font-bold text-gray-800">Failure Analysis</h3>
@@ -1657,7 +1657,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                           <div key={item.reason} className="space-y-1.5">
                             <div className="flex items-center justify-between text-sm">
                               <span className={`${isTop ? 'font-semibold text-red-700' : 'text-gray-700'}`} title={item.reason}>
-                                {isTop && '🔥 '}{item.reason}
+                                {item.reason}
                               </span>
                               <span className={`font-medium ${isTop ? 'text-red-600' : 'text-gray-600'}`}>
                                 {item.count} ({item.percentage}%)
@@ -1697,7 +1697,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
         {isHistoricalView && (
           <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
             <p className="text-blue-700 text-sm">
-              📊 Showing historical data for {selectedYear}. Strategy/PIC breakdown is not available for historical years.
+              Showing historical data for {selectedYear}. Strategy/PIC breakdown is not available for historical years.
             </p>
           </div>
         )}

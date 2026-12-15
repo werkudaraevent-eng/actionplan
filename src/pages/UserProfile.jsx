@@ -206,7 +206,7 @@ export default function UserProfile() {
         {/* ═══════════════════════════════════════════════════ */}
         {/* Section 1: Profile Card                            */}
         {/* ═══════════════════════════════════════════════════ */}
-        <section className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <section className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {/* Card Header */}
           <div className="px-6 py-5 border-b border-gray-100">
             <h2 className="text-base font-semibold text-gray-900">Profile</h2>
@@ -388,7 +388,7 @@ export default function UserProfile() {
         {/* ═══════════════════════════════════════════════════ */}
         {/* Section 2: Password & Security Card                */}
         {/* ═══════════════════════════════════════════════════ */}
-        <section className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+        <section className="bg-white rounded-xl border border-gray-200 overflow-hidden">
           {/* Card Header */}
           <div className="px-6 py-5 border-b border-gray-100">
             <div className="flex items-center gap-2">

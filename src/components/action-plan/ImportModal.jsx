@@ -482,7 +482,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
         {/* SCROLLABLE CONTENT */}
         <div className="flex-1 overflow-y-auto p-6">
           {/* Subsidiary context badge — always visible across all steps */}
-          <SubsidiaryBanner icon="📤" prefix="Importing data into" variant="import" />
+          <SubsidiaryBanner icon="" prefix="Importing data into" variant="import" />
 
           {step === 1 && (
             <div className="space-y-5 mt-4">
@@ -519,7 +519,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                 </p>
                 <button
                   onClick={downloadTemplate}
-                  className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                  className="flex items-center gap-2 px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors text-sm"
                 >
                   <Download className="w-4 h-4" />
                   Download Template (.xlsx)
@@ -598,7 +598,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                   <p className="text-sm font-medium text-gray-700 mb-2">Error Details:</p>
                   <div className="space-y-2">
                     {results.errors.slice(0, 10).map((err, idx) => (
-                      <div key={idx} className="text-xs text-red-600 bg-red-50 rounded p-2">
+                      <div key={idx} className="text-xs text-red-700 bg-red-50 rounded p-2">
                         <span className="font-medium">Row {err.row}:</span> {err.errors.join(', ')}
                       </div>
                     ))}
@@ -618,7 +618,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
             <button
               onClick={processImport}
               disabled={!file}
-              className="w-full py-3 bg-blue-700 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+              className="w-full py-3 bg-brand text-white rounded-lg font-medium hover:bg-brand-dark transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
             >
               Import to {selectedYear}
             </button>
@@ -633,7 +633,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
               </button>
               <button
                 onClick={handleClose}
-                className="flex-1 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors"
+                className="flex-1 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors"
               >
                 Done
               </button>

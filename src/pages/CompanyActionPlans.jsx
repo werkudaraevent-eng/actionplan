@@ -994,7 +994,7 @@ export default function CompanyActionPlans({ initialStatusFilter = '', initialDe
                 <button
                   onClick={handleExportExcel}
                   disabled={exporting || filteredPlans.length === 0}
-                  className="flex items-center gap-2 px-4 py-2.5 border border-blue-700 text-blue-700 bg-white rounded-lg hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 text-gray-700 bg-white rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   {exporting ? 'Exporting...' : 'Export Excel'}
@@ -1002,7 +1002,7 @@ export default function CompanyActionPlans({ initialStatusFilter = '', initialDe
                 <button
                   onClick={() => setShowExportModal(true)}
                   disabled={exportingPdf || filteredPlans.length === 0}
-                  className="flex items-center gap-2 px-4 py-2.5 border border-red-500 text-red-500 bg-white rounded-lg hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 text-gray-700 bg-white rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <FileText className="w-4 h-4" />
                   {exportingPdf ? 'Exporting...' : 'Export PDF'}

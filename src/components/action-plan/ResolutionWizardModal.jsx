@@ -358,7 +358,7 @@ export default function ResolutionWizardModal({
         <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-300">
           <div className="p-8 text-center">
             {/* Success Icon */}
-            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-lg">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-brand flex items-center justify-center shadow-lg">
               <CheckCircle2 className="w-10 h-10 text-white" />
             </div>
 
@@ -387,12 +387,12 @@ export default function ResolutionWizardModal({
                   onFinalSubmit?.();
                 }}
                 disabled={submitting}
-                className="flex-[2] flex items-center justify-center gap-2 px-4 py-3 bg-blue-700 text-white rounded-xl hover:bg-blue-800 transition-all font-bold shadow-lg shadow-blue-200 hover:shadow-blue-300 disabled:opacity-75 disabled:cursor-not-allowed transform active:scale-95"
+                className="flex-[2] flex items-center justify-center gap-2 px-4 py-3 bg-brand text-white rounded-xl hover:bg-brand-dark transition-all font-bold disabled:opacity-75 disabled:cursor-not-allowed transform active:scale-95"
               >
                 {submitting ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
                 ) : (
-                  <><Rocket className="w-5 h-5" /> Submit Report 🚀</>
+                  <><Rocket className="w-5 h-5" /> Submit Report </>
                 )}
               </button>
             </div>
@@ -547,7 +547,7 @@ export default function ResolutionWizardModal({
                                 </span>
                               </button>
                             ) : (
-                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-500 border border-gray-200">
+                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 border border-gray-200">
                                 <Ban className="w-4 h-4" />
                                 Carry-over limit reached
                               </div>
@@ -569,7 +569,7 @@ export default function ResolutionWizardModal({
                           </div>
                           {/* Approval notice for items that need it */}
                           {needsApproval && !decision && (
-                            <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 px-2.5 py-1.5 rounded-md">
+                            <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-md">
                               <ShieldAlert className="w-3.5 h-3.5 flex-shrink-0" />
                               {priorityCode} priority — dropping requires Management Approval
                             </div>
@@ -640,7 +640,7 @@ export default function ResolutionWizardModal({
               <button
                 onClick={handleResolveSubmit}
                 disabled={!allDecided || submitting || loadingSettings}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {submitting ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Processing...</>

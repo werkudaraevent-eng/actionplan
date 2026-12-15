@@ -896,7 +896,7 @@ export default function BulkOperationsPage() {
                             )}
                             {plan.origin_month_resolved && (
                               <span
-                                className={`mr-1.5 px-1.5 py-0.5 rounded text-xs font-medium align-middle ${plan.carried_in ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-500'}`}
+                                className={`mr-1.5 px-1.5 py-0.5 rounded text-xs font-medium align-middle ${plan.carried_in ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'}`}
                                 title={plan.carried_in
                                   ? `Carried in from ${plan.origin_month_resolved}, outside this range — deleting it leaves that plan pointing at nothing`
                                   : `Carried over from ${plan.origin_month_resolved}, inside this range`}

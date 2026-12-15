@@ -723,7 +723,7 @@ export default function UserManagement({ initialFilter = '' }) {
           {canCreate && (
             <button
               onClick={() => setUserModal({ isOpen: true, editData: null })}
-              className="flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors"
+              className="flex items-center gap-2 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors"
             >
               <Plus className="w-4 h-4" />
               Add User
@@ -757,7 +757,7 @@ export default function UserManagement({ initialFilter = '' }) {
           {/* Tab 1: Subsidiary Team */}
           <TabsContent value="subsidiary">
             {/* Search Bar & Department Filter */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4 mb-6">
+            <div className="bg-white rounded-xl border border-gray-100 p-4 mb-6">
               <div className="flex flex-col sm:flex-row gap-3">
                 {/* Text Search */}
                 <div className="relative flex-1 max-w-md">
@@ -881,7 +881,7 @@ export default function UserManagement({ initialFilter = '' }) {
             </div>
 
             {/* Users Table */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
               {loading ? (
                 <div className="p-12 text-center">
                   <Loader2 className="w-8 h-8 text-blue-600 animate-spin mx-auto mb-3" />
@@ -931,7 +931,7 @@ export default function UserManagement({ initialFilter = '' }) {
               </div>
 
               {/* Holding Users Table */}
-              <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
                 {holdingLoading ? (
                   <div className="p-12 text-center">
                     <Loader2 className="w-8 h-8 text-amber-500 animate-spin mx-auto mb-3" />

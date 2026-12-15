@@ -201,7 +201,7 @@ export default function RecycleBinModal({
                         <button
                           onClick={() => handlePermanentDelete(plan.id)}
                           disabled={restoringId === plan.id || deletingId === plan.id}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors disabled:opacity-50"
+                          className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 rounded-lg transition-colors disabled:opacity-50"
                           title="Permanently delete"
                         >
                           {deletingId === plan.id ? (

@@ -66,7 +66,7 @@ export default function AdminSettings({ onNavigateToUsers }) {
 
       <main className="p-6">
         {/* Tabs */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+        <div className="bg-white rounded-xl border border-gray-100 mb-6">
           <div className="flex flex-nowrap items-center gap-1 overflow-x-auto border-b border-gray-100 scrollbar-thin pb-1">
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -76,7 +76,7 @@ export default function AdminSettings({ onNavigateToUsers }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex-shrink-0 whitespace-nowrap flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 -mb-px ${activeTab === tab.id
                     ? 'border-blue-700 text-blue-700'
-                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                    : 'border-transparent text-gray-600 hover:text-gray-900'
                     }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -363,14 +363,14 @@ function DepartmentsTab({ onNavigateToUsers }) {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div><h2 className="font-semibold text-gray-800">Department Management</h2><p className="text-sm text-gray-500 mt-1">Department is parent. Divisions are optional children managed inside each department.</p></div>
           <button
             onClick={startAdd}
             disabled={isAdding}
-            className="flex items-center gap-2 px-3 py-2 bg-blue-700 text-white text-sm rounded-lg hover:bg-blue-800 disabled:opacity-50"
+            className="flex items-center gap-2 px-3 py-2 bg-brand text-white text-sm rounded-lg hover:bg-brand-dark disabled:opacity-50"
           >
             <Plus className="w-4 h-4" /> Add Department
           </button>
@@ -378,7 +378,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
         <div className="flex flex-wrap items-center gap-4 rounded-lg border border-blue-100 bg-blue-50 p-3">
           <label className="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" checked={divisionSettings.division_hierarchy_enabled} disabled={saving} onChange={(event) => handleSaveDivisionSettings({ division_hierarchy_enabled: event.target.checked })} className="w-4 h-4 text-blue-700 rounded" /> Enable optional divisions</label>
           <label className="flex items-center gap-2 text-sm text-gray-700">Readiness policy<select value={divisionSettings.division_readiness_policy} disabled={saving} onChange={(event) => handleSaveDivisionSettings({ division_readiness_policy: event.target.value })} className="px-2 py-1 border border-gray-300 rounded-lg bg-white"><option value="ADVISORY">Advisory</option><option value="REQUIRED">Required</option></select></label>
-          <span role="status" className="text-xs text-gray-500">{divisionSettings.division_hierarchy_enabled ? 'Enabled' : 'Disabled'} · {divisionSettings.division_readiness_policy}</span>
+          <span role="status" className="text-xs text-gray-600">{divisionSettings.division_hierarchy_enabled ? 'Enabled' : 'Disabled'} · {divisionSettings.division_readiness_policy}</span>
         </div>
       </div>
 
@@ -401,7 +401,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
       )}
 
       {/* Table Header */}
-      <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+      <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-600 uppercase tracking-wide">
         <div className="col-span-2">Code</div>
         <div className="col-span-3">Department Name</div>
         <div className="col-span-3">Leader</div>
@@ -435,7 +435,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
             <div className="col-span-3 text-gray-500 text-sm italic">—</div>
             <div className="col-span-2 text-gray-500 text-sm italic">—</div>
             <div className="col-span-2 flex justify-end gap-2">
-              <button onClick={handleSaveNew} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
+              <button onClick={handleSaveNew} disabled={saving} className="p-2 bg-brand text-white rounded-lg hover:bg-brand-dark">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               </button>
               <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
@@ -478,7 +478,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                   </div>
                   <div className="col-span-2 text-gray-500 text-sm">—</div>
                   <div className="col-span-2 flex justify-end gap-2">
-                    <button onClick={() => handleSaveEdit(dept.code)} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
+                    <button onClick={() => handleSaveEdit(dept.code)} disabled={saving} className="p-2 bg-brand text-white rounded-lg hover:bg-brand-dark">
                       {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     </button>
                     <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
@@ -501,7 +501,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                         {leader.full_name}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-700 rounded-full text-sm font-medium">
                         <UserPlus className="w-3.5 h-3.5" />
                         VACANT
                       </span>
@@ -513,7 +513,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                         onClick={() => onNavigateToUsers && onNavigateToUsers(dept.code)}
                         disabled={headcount === 0}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm transition-colors ${headcount === 0
-                          ? 'bg-gray-100 text-gray-500 cursor-not-allowed'
+                          ? 'bg-gray-100 text-gray-600 cursor-not-allowed'
                           : 'bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer'
                           }`}
                         title={headcount > 0 ? `View ${headcount} primary team members` : 'No primary users in this department'}
@@ -662,7 +662,7 @@ function TargetsTab() {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100">
         <h2 className="font-semibold text-gray-800">Company Annual Targets</h2>
         <p className="text-sm text-gray-500 mt-1">Set the global completion target percentage for each fiscal year</p>
@@ -687,7 +687,7 @@ function TargetsTab() {
                 <button
                   onClick={() => handleSave(year)}
                   disabled={saving === year}
-                  className="ml-auto p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50"
+                  className="ml-auto p-2 bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50"
                 >
                   {saving === year ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 </button>
@@ -991,7 +991,7 @@ function HistoricalTab() {
   if (loading) return <LoadingState />;
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+    <div className="bg-white rounded-xl border border-gray-100">
       <div className="p-4 border-b border-gray-100">
         <div className="flex items-center justify-between mb-3">
           <div>
@@ -1012,8 +1012,8 @@ function HistoricalTab() {
               onClick={handleSaveAll}
               disabled={saving || !hasChanges}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasChanges
-                ? 'bg-blue-700 text-white hover:bg-blue-800'
-                : 'bg-gray-100 text-gray-500 cursor-not-allowed'
+                ? 'bg-brand text-white hover:bg-brand-dark'
+                : 'bg-gray-100 text-gray-600 cursor-not-allowed'
                 }`}
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -1164,7 +1164,7 @@ function DropdownOptionsTab() {
   return (
     <div className="space-y-6">
       {/* Intro */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-4">
+      <div className="bg-white rounded-xl border border-gray-100 p-4">
         <h3 className="font-semibold text-gray-800">Dropdown Options Management</h3>
         <p className="text-sm text-gray-500 mt-1">
           Manage all system dropdowns and form options from a single control center.
@@ -1198,7 +1198,7 @@ function DropdownOptionsTab() {
 // Loading State Component
 function LoadingState() {
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+    <div className="bg-white rounded-xl border border-gray-100 p-8">
       <div className="flex items-center justify-center gap-3 text-gray-500">
         <Loader2 className="w-5 h-5 animate-spin" />
         Loading...
@@ -1399,7 +1399,7 @@ function DataManagementTab() {
   return (
     <div className="space-y-6">
       {/* Export Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="bg-white p-6 rounded-xl border border-gray-100">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-blue-50 rounded-lg">
             <Download className="w-6 h-6 text-blue-600" />
@@ -1422,7 +1422,7 @@ function DataManagementTab() {
       </div>
 
       {/* Import Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+      <div className="bg-white p-6 rounded-xl border border-gray-100">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-blue-50 rounded-lg">
             <Upload className="w-6 h-6 text-blue-700" />
@@ -1445,7 +1445,7 @@ function DataManagementTab() {
             <div className="mt-4">
               <button
                 onClick={() => setShowImportModal(true)}
-                className="px-4 py-2 bg-blue-700 text-white font-medium rounded-lg hover:bg-blue-800 flex items-center gap-2 transition-colors shadow-sm"
+                className="px-4 py-2 bg-brand text-white font-medium rounded-lg hover:bg-brand-dark flex items-center gap-2 transition-colors shadow-sm"
               >
                 <Upload className="w-4 h-4" />
                 Select Excel File
@@ -1463,7 +1463,7 @@ function DataManagementTab() {
       />
 
       {/* Universal Bulk Update Section */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-purple-200">
+      <div className="bg-white p-6 rounded-xl border border-purple-200">
         <div className="flex items-start gap-4">
           <div className="p-3 bg-purple-50 rounded-lg">
             <RefreshCw className="w-6 h-6 text-purple-600" />
@@ -2089,9 +2089,9 @@ function SystemSettingsTab() {
       <OneDriveReaderCard key={`onedrive-${activeCompanyId}`} companyId={activeCompanyId} />
 
       {/* Auto-Lock Control Center */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-blue-100 rounded-lg">
@@ -2187,7 +2187,7 @@ function SystemSettingsTab() {
                 <button
                   onClick={handleSaveCutoffDay}
                   disabled={saving}
-                  className="px-3 py-1.5 bg-blue-700 text-white text-xs font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-brand text-white text-xs font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1.5 transition-colors"
                 >
                   {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                   Save
@@ -2266,7 +2266,7 @@ function SystemSettingsTab() {
                             <button aria-label="Save date"
                               onClick={() => handleSaveDate(month.index)}
                               disabled={isSaving || !editDate}
-                              className="p-1 bg-blue-700 text-white rounded hover:bg-blue-800 disabled:opacity-50"
+                              className="p-1 bg-brand text-white rounded hover:bg-brand-dark disabled:opacity-50"
                             >
                               <Save className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
@@ -2336,8 +2336,8 @@ function SystemSettingsTab() {
       </div>
 
       {/* Carry Over Penalty Rules */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-amber-50 to-white">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <div className="p-5 border-b border-gray-100 bg-amber-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-amber-100 rounded-lg">
               <Target className="w-5 h-5 text-amber-600" />
@@ -2426,7 +2426,7 @@ function SystemSettingsTab() {
             <button
               onClick={handleSavePenalties}
               disabled={savingPenalties || !isPenaltiesValid()}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 transition-colors"
             >
               {savingPenalties ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Save Configuration
@@ -2436,8 +2436,8 @@ function SystemSettingsTab() {
       </div>
 
       {/* Grading Strategy Configuration */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-white">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
+        <div className="p-5 border-b border-gray-100 bg-purple-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-purple-100 rounded-lg">
               <Star className="w-5 h-5 text-purple-600" />
@@ -2559,7 +2559,7 @@ function SystemSettingsTab() {
             <button
               onClick={handleSaveGrading}
               disabled={savingGrading}
-              className="flex items-center gap-2 px-4 py-2 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 transition-colors"
             >
               {savingGrading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               Save Configuration
@@ -2569,9 +2569,9 @@ function SystemSettingsTab() {
       </div>
 
       {/* Drop Approval Policy */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-rose-100 rounded-lg">
               <ShieldAlert className="w-5 h-5 text-rose-600" />
@@ -2653,9 +2653,9 @@ function SystemSettingsTab() {
       </div>
 
       {/* Scoring & Policies */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-gray-100 bg-gradient-to-r from-slate-50 to-white">
+        <div className="p-5 border-b border-gray-100 bg-slate-50">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-indigo-100 rounded-lg">
               <Users className="w-5 h-5 text-indigo-600" />
@@ -2836,7 +2836,7 @@ function MaintenanceControlPanel() {
 
       setMaintenanceMode(newValue);
       toast({
-        title: newValue ? '🔒 Maintenance Mode Enabled' : '✅ Maintenance Mode Disabled',
+        title: newValue ? 'Maintenance Mode Enabled' : 'Maintenance Mode Disabled',
         description: newValue
           ? 'All users are now locked out. The maintenance screen is active.'
           : 'The system is back online. Users can access the platform.',
@@ -2881,7 +2881,7 @@ function MaintenanceControlPanel() {
 
   if (loading) {
     return (
-      <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+      <div className="mt-6 bg-white rounded-xl border border-gray-100 p-8">
         <div className="flex items-center justify-center gap-3 text-gray-500">
           <Loader2 className="w-5 h-5 animate-spin" />
           <span className="text-sm">Loading system controls...</span>
@@ -3021,7 +3021,7 @@ function MaintenanceControlPanel() {
       {showMaintenanceModal && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden">
-            <div className="bg-gradient-to-r from-red-50 to-amber-50 px-6 pt-6 pb-4 text-center">
+            <div className="bg-red-50 px-6 pt-6 pb-4 text-center">
               <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center shadow-lg shadow-red-200">
                 <AlertTriangle className="w-8 h-8 text-white" />
               </div>
@@ -3090,7 +3090,7 @@ function DeveloperZone() {
       setLastResult({ type: 'hard', ...data });
       setShowHardResetConfirm(false);
       toast({
-        title: '✅ Hard Reset Complete',
+        title: 'Hard Reset Complete',
         description: `Deleted ${data?.deleted_carry_over ?? 0} carry-over plans, reset ${data?.reset_parents ?? 0} parents, removed ${data?.deleted_duplicates ?? 0} duplicates.`,
         variant: 'success'
       });
@@ -3113,7 +3113,7 @@ function DeveloperZone() {
       setLastResult({ type: 'safe', ...data });
       setShowSafeResetConfirm(false);
       toast({
-        title: '✅ Safe Reset Complete',
+        title: 'Safe Reset Complete',
         description: `Reset ${data?.reset_count ?? 0} action plans to Open. No records deleted.`,
         variant: 'success'
       });
@@ -3127,9 +3127,9 @@ function DeveloperZone() {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-red-200 overflow-hidden">
+    <div className="bg-white rounded-xl border border-red-200 overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-red-100 bg-gradient-to-r from-red-50 to-white">
+      <div className="p-5 border-b border-red-100 bg-red-50">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-red-100 rounded-lg">
             <AlertTriangle className="w-5 h-5 text-red-600" />

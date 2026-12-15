@@ -480,7 +480,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* PENDING DROP REQUEST indicator - Shows for non-admins to explain lock */}
             {!isAdmin && isDropPending && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 bg-amber-50 rounded-md cursor-default border border-amber-200 mb-1">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 rounded-md cursor-default border border-amber-200 mb-1">
                 <LockKeyhole className="w-4 h-4 animate-pulse hidden" />
                 <Lock className="w-4 h-4" />
                 <div className="flex flex-col">
@@ -492,7 +492,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* Pending Unlock Request indicator - Shows for non-admins when pending */}
             {!isAdmin && isPendingUnlock && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 bg-amber-50 rounded-md cursor-default">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 rounded-md cursor-default">
                 <Clock className="w-4 h-4 animate-pulse" />
                 <span className="font-medium">Awaiting Approval</span>
               </div>
@@ -500,13 +500,13 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* Approved Unlock indicator - Shows when unlock is approved */}
             {isApprovedUnlock && !isAdmin && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-green-600 bg-green-50 rounded-md cursor-default">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-green-700 bg-green-50 rounded-md cursor-default">
                 <Unlock className="w-4 h-4" />
                 <div className="flex flex-col">
                   <span className="font-medium">Unlocked</span>
                   {item.approved_until && new Date(item.approved_until) > new Date() && (
                     <span className="text-xs text-green-500">
-                      Until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
+                      Unlocked until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
                     </span>
                   )}
                 </div>
@@ -515,7 +515,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* REJECTED Unlock indicator - Shows when unlock was rejected */}
             {isRejectedUnlock && !isAdmin && (
-              <div className="group relative flex items-center gap-2 px-3 py-2 text-sm text-red-600 bg-red-50 rounded-md cursor-help">
+              <div className="group relative flex items-center gap-2 px-3 py-2 text-sm text-red-700 bg-red-50 rounded-md cursor-help">
                 <X className="w-4 h-4" />
                 <span className="font-medium">Rejected</span>
                 {/* Tooltip with rejection reason */}
@@ -1214,7 +1214,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       if (serverLockStatus.isLocked) {
         // A. Show error toast immediately (with longer duration)
         toast({
-          title: '⛔ Modification Denied',
+          title: 'Modification Denied',
           description: 'This reporting period is LOCKED. Refreshing data...',
           variant: 'error',
           duration: 4000 // 4 seconds to ensure user reads it
@@ -1412,7 +1412,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✋ Blocker Reported',
+        title: 'Blocker Reported',
         description: data?.leader_notified
           ? 'Your Leader has been notified about this issue.'
           : 'Blocker recorded. No leader found for this department.',
@@ -1482,7 +1482,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✅ Blocker Resolved',
+        title: 'Blocker Resolved',
         description: 'The blocker has been cleared. Task remains in progress.',
         variant: 'success'
       });
@@ -1562,7 +1562,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✅ Task Completed',
+        title: 'Task Completed',
         description: 'Blocker resolved and status updated to Achieved.',
         variant: 'success'
       });
@@ -1596,7 +1596,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
 
   if (loading) {
     return (
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12">
+      <div className="bg-white rounded-xl border border-gray-100 p-12">
         <div className="flex flex-col items-center gap-3">
           <Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
           <p className="text-gray-500">Loading action plans...</p>
@@ -1609,7 +1609,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
     <>
       {/* Anchor for the first-run tour. Lives on the component's own root so every page
           that renders a plan table can be pointed at without each one wiring it up. */}
-      <div data-tour="plans-table" className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
+      <div data-tour="plans-table" className="bg-white rounded-xl border border-gray-100 overflow-hidden flex flex-col">
         {/* TABLE WRAPPER - Auto height with horizontal scroll only */}
         <div className="overflow-x-auto scrollbar-thin">
           {/* CRITICAL: border-separate + border-spacing-0 fixes sticky column visual detachment */}
@@ -1771,7 +1771,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
 
                           // Status display text — revision mode overrides, then blocked appends age
                           const statusDisplayText = isRevisionMode
-                            ? `⏳ Revision: ${revisionDaysLeft}d`
+                            ? `Revision: ${revisionDaysLeft}d`
                             : isBlocked ? `Blocked (${blockedLabel})` : item.status;
 
                           // Severity-based badge colors for Blocked status
@@ -1797,7 +1797,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                             if (isStatusLocked && !isAdmin) {
                               // Show lock message for non-admins
                               toast({
-                                title: '🔒 Period Locked',
+                                title: 'Period Locked',
                                 description: lockMessage || 'This reporting period is locked.',
                                 variant: 'warning',
                                 duration: 3000
@@ -2106,7 +2106,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                     title="Admin granted temporary access. Please update status and submit before this time."
                                   >
                                     <Unlock className="w-3 h-3" />
-                                    🔓 Until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
+                                    Unlocked until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
                                   </span>
                                 )}
                                 {/* Revision Grace Period Countdown — shows when admin requested revision */}
@@ -2124,7 +2124,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                     className="text-xs text-gray-500 mt-0.5 cursor-help"
                                     title="This item was dropped via the monthly resolution wizard."
                                   >
-                                    ❌ Closed / Dropped
+                                    Closed / Dropped
                                   </span>
                                 )}
                               </div>
@@ -2462,7 +2462,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   <AlertTriangle className="w-5 h-5 text-amber-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-amber-900">✋ Report Issue to Leader</h3>
+                  <h3 className="text-lg font-bold text-amber-900">Report Issue to Leader</h3>
                   <p className="text-sm text-amber-700">
                     {blockerModal.plan?.action_plan?.substring(0, 50)}...
                   </p>
@@ -2530,7 +2530,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   </>
                 ) : (
                   <>
-                    ✋ Report Blocker
+                    Report Blocker
                   </>
                 )}
               </button>
@@ -2552,7 +2552,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   <Check className="w-5 h-5 text-emerald-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-emerald-900">✅ Blocker Resolution Required</h3>
+                  <h3 className="text-lg font-bold text-emerald-900">Blocker Resolution Required</h3>
                   <p className="text-sm text-emerald-700">
                     {blockerResolutionModal.plan?.action_plan?.substring(0, 50)}...
                   </p>

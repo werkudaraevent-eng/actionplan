@@ -1746,14 +1746,14 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
       const result = await carryOverPlan(item.id);
 
       toast({
-        title: '⏭️ Plan Carried Over',
+        title: 'Plan Carried Over',
         description: `Action plan has been carried over to ${result?.next_month || 'next month'} ${result?.next_year || ''} (max score: ${result?.max_possible_score ?? 80}%).`,
         variant: 'success'
       });
     } catch (error) {
       console.error('Carry over failed:', error);
       toast({
-        title: '❌ Carry Over Failed',
+        title: 'Carry Over Failed',
         description: error.message || 'Failed to carry over the action plan. Please try again.',
         variant: 'error'
       });
@@ -1999,7 +1999,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                 <button
                   onClick={handleExportExcel}
                   disabled={exporting || plans.length === 0}
-                  className="flex items-center gap-2 px-4 py-2.5 border border-blue-700 text-blue-700 bg-white rounded-lg hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 text-gray-700 bg-white rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   {exporting ? 'Exporting...' : 'Export Excel'}
@@ -2009,7 +2009,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                 <button
                   onClick={() => setShowExportModal(true)}
                   disabled={exportingPdf || plans.length === 0}
-                  className="flex items-center gap-2 px-4 py-2.5 border border-red-500 text-red-500 bg-white rounded-lg hover:bg-red-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-2 px-4 py-2.5 border border-gray-300 text-gray-700 bg-white rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <FileText className="w-4 h-4" />
                   {exportingPdf ? 'Exporting...' : 'Export PDF'}
@@ -2036,7 +2036,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                   setEditData(null);
                   setIsModalOpen(true);
                 }}
-                className="flex items-center gap-2 px-4 py-2.5 bg-blue-700 text-white rounded-lg hover:bg-blue-800 transition-colors"
+                className="flex items-center gap-2 px-4 py-2.5 bg-brand text-white rounded-lg hover:bg-brand-dark transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Add Action Plan
@@ -2058,7 +2058,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
               </div>
               <div>
                 <p className="font-medium text-amber-800">
-                  ⚠️ Missed Submission Deadline
+                  Missed Submission Deadline
                 </p>
                 <p className="text-sm text-amber-600">
                   {lockedMonthsNeedingAttention.length === 1
@@ -2117,7 +2117,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                   </div>
                   <div>
                     <p className="font-semibold text-red-800">
-                      ⛔ Unlock Request Denied
+                      Unlock Request Denied
                     </p>
                     <p className="text-sm text-red-600">
                       {monthLockStatus.rejectedCount} item(s) have been rejected by Management.
@@ -2153,7 +2153,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                   </div>
                   <div>
                     <p className="font-medium text-amber-800">
-                      🔒 This period ({selectedMonth} {CURRENT_YEAR}) is locked
+                      This period ({selectedMonth} {CURRENT_YEAR}) is locked
                     </p>
                     <p className="text-sm text-amber-600">
                       {monthLockStatus.lockedItems.length} item(s) cannot be edited.
@@ -2403,7 +2403,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                     <span className="font-bold">{recallSuccess.count}</span> ungraded item(s) for <span className="font-bold">{recallSuccess.month}</span> have been moved back to Draft.
                   </p>
                   <p className="text-amber-700 text-sm mt-2">
-                    ⚠️ {recallSuccess.gradedCount} already graded item(s) remained locked.
+                    {recallSuccess.gradedCount} already graded item(s) remained locked.
                   </p>
                 </>
               ) : (

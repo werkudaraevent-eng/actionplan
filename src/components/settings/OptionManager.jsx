@@ -508,10 +508,10 @@ export default function OptionManager({
 
     // ─── RENDER ─────────────────────────────────────────────────────
     return (
-        <div className="h-[600px] flex flex-col bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+        <div className="h-[600px] flex flex-col bg-white rounded-xl border border-gray-200 overflow-hidden">
 
             {/* ══ HEADER (flex-none) ════════════════════════════════ */}
-            <div className="flex-none p-4 border-b border-gray-200 bg-gradient-to-r from-gray-50 to-white">
+            <div className="flex-none p-4 border-b border-gray-200 bg-gray-50">
                 <div className="flex items-start justify-between gap-3">
                     <div className="flex-1 min-w-0">
                         <h3 className="font-semibold text-gray-800 text-base leading-tight">{title}</h3>
@@ -629,7 +629,7 @@ export default function OptionManager({
                                 <button
                                     onClick={confirmImport}
                                     disabled={importing}
-                                    className="px-3 py-1 text-xs font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1"
+                                    className="px-3 py-1 text-xs font-medium bg-brand text-white rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1"
                                 >
                                     {importing ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                                     Confirm
@@ -812,7 +812,7 @@ export default function OptionManager({
                             <button
                                 onClick={handleAdd}
                                 disabled={saving || !newLabel.trim()}
-                                className="px-3 py-1.5 bg-blue-700 text-white text-sm font-medium rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1.5 transition-colors"
+                                className="px-3 py-1.5 bg-brand text-white text-sm font-medium rounded-lg hover:bg-brand-dark disabled:opacity-50 flex items-center gap-1.5 transition-colors"
                             >
                                 <Plus className="w-4 h-4" />
                                 Add

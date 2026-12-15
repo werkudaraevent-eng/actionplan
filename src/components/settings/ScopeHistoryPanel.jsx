@@ -69,7 +69,7 @@ export default function ScopeHistoryPanel({ companyId, divisions = [], onRolledB
   }
 
   return (
-    <section className="mt-6 bg-white rounded-xl border border-gray-200 shadow-sm">
+    <section className="mt-6 bg-white rounded-xl border border-gray-200">
       <div className="p-5 border-b border-gray-100 flex items-start gap-3">
         <div className="p-2.5 rounded-lg bg-gray-100 text-gray-700"><History className="w-5 h-5" /></div>
         <div>

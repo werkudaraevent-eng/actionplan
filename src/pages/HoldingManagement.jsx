@@ -417,7 +417,7 @@ export default function HoldingManagement() {
             <main className="p-6">
                 {/* Summary Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div className="bg-white rounded-xl border border-gray-100 p-5">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                                 <Globe2 className="w-5 h-5 text-blue-600" />
@@ -428,7 +428,7 @@ export default function HoldingManagement() {
                             </div>
                         </div>
                     </div>
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div className="bg-white rounded-xl border border-gray-100 p-5">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
                                 <Building2 className="w-5 h-5 text-emerald-600" />
@@ -441,7 +441,7 @@ export default function HoldingManagement() {
                             </div>
                         </div>
                     </div>
-                    <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+                    <div className="bg-white rounded-xl border border-gray-100 p-5">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
                                 <Shield className="w-5 h-5 text-purple-600" />
@@ -465,14 +465,14 @@ export default function HoldingManagement() {
                     return (
                         <div
                             onClick={() => openEditModal(holdingCompany)}
-                            className={`bg-white rounded-xl shadow-sm border overflow-hidden mb-6 cursor-pointer transition-all hover:shadow-md ${isHqActive ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-100'
+                            className={`bg-white rounded-xl border overflow-hidden mb-6 cursor-pointer transition-all hover:shadow-md ${isHqActive ? 'border-amber-300 ring-1 ring-amber-200' : 'border-gray-100'
                                 }`}
                         >
                             <div className="px-5 py-4 flex items-center gap-4">
                                 {/* HQ Logo */}
                                 <div className="flex-shrink-0">
                                     {holdingCompany.logo_url ? (
-                                        <div className="w-14 h-14 bg-white rounded-xl border border-gray-200/80 shadow-sm p-1.5 flex items-center justify-center">
+                                        <div className="w-14 h-14 bg-white rounded-xl border border-gray-200/80 p-1.5 flex items-center justify-center">
                                             <img
                                                 src={holdingCompany.logo_url}
                                                 alt={holdingCompany.name}
@@ -520,7 +520,7 @@ export default function HoldingManagement() {
                                 {/* Active/Switch */}
                                 <div className="flex-shrink-0">
                                     {isSwitchingId === holdingCompany.id ? (
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold ring-1 ring-amber-200">
+                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold ring-1 ring-amber-200">
                                             <Loader2 className="w-3 h-3 animate-spin" />
                                             Switching…
                                         </span>
@@ -547,7 +547,7 @@ export default function HoldingManagement() {
                 {/* ═══════════════════════════════════════════════════════ */}
                 {/* Section 2: Subsidiary Companies List                   */}
                 {/* ═══════════════════════════════════════════════════════ */}
-                <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+                <div className="bg-white rounded-xl border border-gray-100">
                     {/* List Header */}
                     <div className="p-4 border-b border-gray-100 flex items-center justify-between gap-4">
                         <h2 className="font-semibold text-gray-800">Subsidiaries</h2>
@@ -610,7 +610,7 @@ export default function HoldingManagement() {
                                         {/* LEFT: Company Logo / Avatar */}
                                         <div className="flex-shrink-0">
                                             {company.logo_url ? (
-                                                <div className="w-11 h-11 bg-white rounded-xl border border-gray-200/80 shadow-sm p-1.5 flex items-center justify-center">
+                                                <div className="w-11 h-11 bg-white rounded-xl border border-gray-200/80 p-1.5 flex items-center justify-center">
                                                     <img
                                                         src={company.logo_url}
                                                         alt={company.name}
@@ -660,7 +660,7 @@ export default function HoldingManagement() {
                                         {/* RIGHT: Active Badge / Switch Button */}
                                         <div className="flex-shrink-0">
                                             {isSwitchingId === company.id ? (
-                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold ring-1 ring-amber-200">
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold ring-1 ring-amber-200">
                                                     <Loader2 className="w-3 h-3 animate-spin" />
                                                     Switching…
                                                 </span>
@@ -717,7 +717,7 @@ export default function HoldingManagement() {
                 </div>
 
                 {/* Info Banner */}
-                <div className="mt-6 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-xl p-5">
+                <div className="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-5">
                     <div className="flex items-start gap-3">
                         <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
                             <Crown className="w-4 h-4 text-amber-600" />
@@ -919,7 +919,7 @@ export default function HoldingManagement() {
                             )}
 
                             {modalMode === 'add' && (
-                                <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
+                                <p className="text-xs text-gray-600 bg-gray-50 rounded-lg p-3">
                                     After creating the subsidiary, switch to it using the sidebar company switcher to start adding departments and users.
                                 </p>
                             )}

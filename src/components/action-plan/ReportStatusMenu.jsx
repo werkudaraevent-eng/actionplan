@@ -317,7 +317,7 @@ export default function ReportStatusMenu({
         <button
           onClick={() => handleSubmit(monthData.month)}
           disabled={submitting || disabled}
-          className="px-2.5 py-1 text-xs font-medium text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+          className="px-2.5 py-1 text-xs font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
           title={`${monthData.incompleteCount} item(s) not yet Achieved/Not Achieved`}
         >
           {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Send className="w-3 h-3" />}
@@ -411,7 +411,7 @@ export default function ReportStatusMenu({
                     {monthData.month}
                   </span>
                   {monthData.totalCount > 0 && (
-                    <span className="text-xs text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-full leading-none">
+                    <span className="text-xs text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded-full leading-none">
                       {monthData.totalCount}
                     </span>
                   )}

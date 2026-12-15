@@ -3,10 +3,10 @@ import { Sparkles, Bug, Zap, Shield, Tag } from 'lucide-react';
 import { CHANGELOG, getLatestVersion } from '../data/changelog';
 
 const TYPE_CONFIG = {
-  feature: { label: 'Fitur Baru', icon: Sparkles, bg: 'bg-emerald-100', text: 'text-emerald-700', border: 'border-emerald-200' },
-  improvement: { label: 'Peningkatan', icon: Zap, bg: 'bg-blue-100', text: 'text-blue-700', border: 'border-blue-200' },
-  fix: { label: 'Perbaikan', icon: Bug, bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
-  security: { label: 'Keamanan', icon: Shield, bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200' },
+  feature: { label: 'New', icon: Sparkles, bg: 'bg-emerald-100', text: 'text-emerald-700', border: 'border-emerald-200' },
+  improvement: { label: 'Improved', icon: Zap, bg: 'bg-blue-100', text: 'text-blue-700', border: 'border-blue-200' },
+  fix: { label: 'Fixed', icon: Bug, bg: 'bg-amber-100', text: 'text-amber-700', border: 'border-amber-200' },
+  security: { label: 'Security', icon: Shield, bg: 'bg-red-100', text: 'text-red-700', border: 'border-red-200' },
 };
 
 function formatDate(dateStr) {
@@ -33,7 +33,7 @@ export default function ChangelogPage() {
       {/* Sticky Header */}
       <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4 shrink-0">
         <h1 className="text-2xl font-bold text-gray-900">Changelog</h1>
-        <p className="text-sm text-gray-500 mt-1">Riwayat pembaruan dan perbaikan platform</p>
+        <p className="text-sm text-gray-500 mt-1">Updates and fixes to the platform</p>
       </div>
 
       {/* Scrollable Content */}

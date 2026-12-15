@@ -244,7 +244,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
     if (!editName.trim()) return;
     const [effectiveYear, effectiveMonth] = (editEffective || '').split('-').map(Number);
     if (!effectiveYear || !effectiveMonth) {
-      toast({ title: 'Bulan berlaku belum diisi', description: 'Tentukan sejak bulan mana nama baru ini berlaku.', variant: 'warning' });
+      toast({ title: 'Effective month missing', description: 'Choose the month the new name starts from.', variant: 'warning' });
       return;
     }
     setSaving(true);
@@ -280,7 +280,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
       setEditEffective('');
       toast({
         title: 'Department Updated',
-        description: `${code} bernama "${editName.trim()}" sejak ${effectiveMonth}/${effectiveYear}. Bulan sebelumnya tetap memakai nama lama.`,
+        description: `${code} is named "${editName.trim()}" from ${effectiveMonth}/${effectiveYear}. Earlier months keep the old name.`,
         variant: 'success',
       });
     } catch (error) {
@@ -472,7 +472,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                       type="month"
                       value={editEffective}
                       onChange={(e) => setEditEffective(e.target.value)}
-                      title="Nama baru berlaku sejak bulan ini; bulan sebelumnya tetap memakai nama lama"
+                      title="The new name applies from this month; earlier months keep the old name"
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
                     />
                   </div>

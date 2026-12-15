@@ -395,7 +395,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                             <p className="text-xs text-gray-500">PDF, Images, Excel, Word, CSV — max 10 MB</p>
                             {/* Which of the two tabs to use is the question people actually
                                 have; the tabs themselves only say what they do. */}
-                            <p className="text-xs text-gray-500 mt-1">Pakai ini untuk berkas jadi, misalnya laporan atau foto kegiatan.</p>
+                            <p className="text-xs text-gray-500 mt-1">Use this for finished files, such as a report or event photos.</p>
                         </div>
                     )}
                 </div>
@@ -405,8 +405,8 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
             {activeTab === 'link' && (
                 <div className="space-y-2">
                     <p className="text-xs text-gray-500">
-                        Pakai ini untuk bukti yang tinggal di tempat lain — Google Drive, Spreadsheet, dashboard.
-                        Pastikan aksesnya terbuka, tautan yang terkunci tidak bisa dibaca penilai.
+                        Use this for evidence that lives elsewhere: Google Drive, a spreadsheet, a dashboard.
+                        Make sure it is shared. A locked link cannot be opened by the grader.
                     </p>
                     <div className="flex items-center gap-2">
                         <div className="relative flex-1">

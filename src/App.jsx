@@ -401,7 +401,7 @@ function AppRoutes() {
         <div className="shrink-0 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-1.5 text-sm font-medium shadow-md z-50">
           <span className="inline-flex items-center gap-1.5">
             <FlaskConical className="w-4 h-4" />
-            SANDBOX MODE — Data di sini tidak mempengaruhi production
+            Sandbox mode: data here does not affect production
           </span>
         </div>
       )}

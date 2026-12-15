@@ -11,14 +11,14 @@ export const ONBOARDING_VERSION = 1;
 // where your work lives, how a status changes, and what closing a month does.
 const COMMON_INTRO = {
   target: null,
-  title: 'Selamat datang di Action Plan Tracker',
-  body: 'Sebentar saja — beberapa langkah untuk menunjukkan bagian yang penting. Bisa dilewati kapan pun, dan diulang lagi dari menu profil Anda.',
+  title: 'Welcome to Action Plan Tracker',
+  body: 'A few quick steps to show you the parts that matter. Skip any time, and replay it later from your profile menu.',
 };
 
 const PROFILE_OUTRO = {
   target: 'profile-menu',
-  title: 'Selesai',
-  body: 'Dari sini Anda bisa membuka halaman Panduan — berisi langkah-langkah untuk hal yang sering ditanyakan, dan tombol untuk memutar perkenalan ini lagi.',
+  title: 'All set',
+  body: 'Open the Guide from here. It has step-by-step answers to common questions, and a button to replay this tour.',
 };
 
 const STEPS_BY_ROLE = {
@@ -26,18 +26,18 @@ const STEPS_BY_ROLE = {
     COMMON_INTRO,
     {
       target: 'nav-workspace',
-      title: 'Action plan Anda',
-      body: 'Semua rencana kerja yang menjadi tanggung jawab Anda ada di sini. Hanya milik Anda — bukan seluruh departemen.',
+      title: 'Your action plans',
+      body: 'Every plan you are responsible for lives here. Only yours, not the whole department.',
     },
     {
       target: 'plans-table',
-      title: 'Perbarui langsung dari tabel',
-      body: 'Ubah status lewat kolom Status tanpa membuka form. Setiap perubahan tercatat, jadi tidak perlu takut salah.',
+      title: 'Update straight from the table',
+      body: 'Change a status from the Status column without opening the form. Every change is logged, so a mistake is easy to trace.',
     },
     {
       target: 'plans-table',
-      title: 'Lampirkan bukti',
-      body: 'Buka satu rencana untuk menambahkan evidence — tautan atau berkas. Bukti inilah yang dipakai atasan saat menilai.',
+      title: 'Attach evidence',
+      body: 'Open a plan to add evidence: a link or a file. This is what your grader reads when scoring it.',
     },
     PROFILE_OUTRO,
   ],
@@ -45,18 +45,18 @@ const STEPS_BY_ROLE = {
     COMMON_INTRO,
     {
       target: 'nav-dashboard',
-      title: 'Ringkasan departemen',
-      body: 'Tingkat penyelesaian, skor verifikasi, dan sebaran per divisi. Tempat melihat keadaan sebelum menutup bulan.',
+      title: 'Department overview',
+      body: 'Completion rate, verification score, and the split by division. Check here before you close the month.',
     },
     {
       target: 'nav-plans',
-      title: 'Kelola action plan',
-      body: 'Seluruh rencana tim Anda. Status bisa diubah langsung dari tabel, dan filter di atas membantu mempersempit.',
+      title: 'Manage action plans',
+      body: 'All of your team\'s plans. Change a status right in the table, and use the filters above to narrow the list.',
     },
     {
       target: 'readiness-panel',
-      title: 'Menutup bulan',
-      body: 'Mengirim seluruh rencana bulan ini untuk dinilai sekaligus. Semua rencana harus sudah Achieved atau Not Achieved dulu; yang belum selesai otomatis dilanjutkan ke bulan berikutnya.',
+      title: 'Closing the month',
+      body: 'Sends every plan for this month to grading at once. Each plan must be Achieved or Not Achieved first; unfinished ones carry over to next month automatically.',
     },
     PROFILE_OUTRO,
   ],
@@ -64,23 +64,23 @@ const STEPS_BY_ROLE = {
     COMMON_INTRO,
     {
       target: 'nav-dashboard',
-      title: 'Ringkasan perusahaan',
-      body: 'Kinerja seluruh departemen dalam satu layar, bisa dipecah per departemen, divisi, atau PIC.',
+      title: 'Company overview',
+      body: 'Every department\'s performance on one screen, broken down by department, division, or PIC.',
     },
     {
       target: 'nav-action-center',
-      title: 'Antrean penilaian',
-      body: 'Rencana yang sudah dikirim menunggu penilaian Anda di sini. Yang berstatus Not Achieved dinilai 0 otomatis dan tidak masuk antrean.',
+      title: 'Grading queue',
+      body: 'Submitted plans wait here for your grade. Not Achieved plans are scored 0 automatically and skip the queue.',
     },
     {
       target: 'nav-users',
-      title: 'Mengatur orang',
-      body: 'Menambah pengguna, menentukan departemen dan divisi, serta membatasi seorang leader hanya ke divisinya.',
+      title: 'Managing people',
+      body: 'Add users, set their department and division, and restrict a leader to their own division.',
     },
     {
       target: 'nav-settings',
-      title: 'Pengaturan',
-      body: 'Penguncian bulanan, penilaian, hierarki divisi, dan restrukturisasi departemen diatur di sini.',
+      title: 'Settings',
+      body: 'Monthly locking, grading, division hierarchy, and department restructuring are set here.',
     },
     PROFILE_OUTRO,
   ],

@@ -866,7 +866,7 @@ export default function HoldingManagement() {
                                 <FlaskConical className="w-4 h-4 text-amber-600" />
                                 <div>
                                   <p className="text-sm font-medium text-amber-900">Sandbox Mode</p>
-                                  <p className="text-xs text-amber-600">Data di company ini terpisah dari production</p>
+                                  <p className="text-xs text-amber-600">Data in this company is kept separate from production</p>
                                 </div>
                               </div>
                               <button

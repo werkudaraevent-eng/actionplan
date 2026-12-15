@@ -60,15 +60,15 @@ describe('user guide', () => {
   it('searches the notes and tables, not only the titles', () => {
     const all = getGuideSections('admin');
 
-    // "nilai 0" appears only in a note; "Google Drive" only inside a table row.
-    expect(searchGuide(all, 'nilai 0').map((s) => s.id)).toContain('not-achieved');
+    // "scored 0" appears only in a note; "Google Drive" only inside a table row.
+    expect(searchGuide(all, 'scored 0').map((s) => s.id)).toContain('not-achieved');
     expect(searchGuide(all, 'google drive').map((s) => s.id)).toContain('evidence');
   });
 
   it('ignores case and returns everything for an empty query', () => {
     const all = getGuideSections('admin');
 
-    expect(searchGuide(all, 'TUTUP BULAN').map((s) => s.id)).toContain('close-month');
+    expect(searchGuide(all, 'CLOSING THE MONTH').map((s) => s.id)).toContain('close-month');
     expect(searchGuide(all, '   ')).toEqual(all);
     expect(searchGuide(all, '')).toEqual(all);
   });
@@ -80,7 +80,7 @@ describe('user guide', () => {
   it('warns, in the section about it, that Not Achieved is scored zero', () => {
     // The single most consequential fact in the app, and the one nothing used to state.
     const notAchieved = USER_GUIDE.find((s) => s.id === 'not-achieved');
-    expect(notAchieved.note).toMatch(/nilai 0/);
-    expect(notAchieved.note).toMatch(/masih berjalan/);
+    expect(notAchieved.note).toMatch(/scored 0/);
+    expect(notAchieved.note).toMatch(/still going/);
   });
 });

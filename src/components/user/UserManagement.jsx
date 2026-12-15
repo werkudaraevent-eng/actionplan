@@ -670,9 +670,9 @@ export default function UserManagement({ initialFilter = '' }) {
               {user.division_scoped_access === true && (
                 <span
                   className="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-medium"
-                  title="Dibatasi ke divisi ini — tidak melihat divisi lain di departemennya."
+                  title="Restricted to this division. Cannot see other divisions in the department."
                 >
-                  Divisi saja
+                  Division only
                 </span>
               )}
             </span>

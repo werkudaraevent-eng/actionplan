@@ -586,7 +586,7 @@ export default function ResolutionWizardModal({
                               <div className="flex items-start gap-1.5">
                                 <AlertTriangle className="w-3.5 h-3.5 text-amber-600 mt-0.5 shrink-0" />
                                 <div className="text-xs text-amber-800">
-                                  <span className="font-medium">Plan serupa sudah ada di bulan tujuan: </span>
+                                  <span className="font-medium">A similar plan already exists in the target month: </span>
                                   <span>&quot;{duplicateWarnings[item.id].duplicatePlan.action_plan}&quot;</span>
                                   <span className="text-amber-600"> ({duplicateWarnings[item.id].duplicatePlan.status})</span>
                                 </div>
@@ -666,7 +666,7 @@ export default function ResolutionWizardModal({
                   Duplikat Terdeteksi
                 </h3>
                 <p className="mt-2 text-sm text-gray-600">
-                  Beberapa plan yang akan di-carry over sudah memiliki plan serupa di bulan tujuan:
+                  Some plans you are carrying over already have a similar plan in the target month:
                 </p>
                 <div className="mt-2 space-y-2 max-h-48 overflow-y-auto">
                   {Object.entries(decisions)
@@ -684,7 +684,7 @@ export default function ResolutionWizardModal({
                   }
                 </div>
                 <p className="mt-3 text-sm text-gray-600">
-                  Melanjutkan akan membuat duplikat. Apakah Anda yakin?
+                  Continuing will create duplicates. Continue anyway?
                 </p>
               </div>
             </div>

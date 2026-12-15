@@ -952,7 +952,7 @@ export default function CompanyActionPlans({ initialStatusFilter = '', initialDe
       {/* Unified Page Header with Filters */}
       <UnifiedPageHeader
         title="All Action Plans"
-        subtitle={`Company-wide Master Tracker — ${plans.length} total plans`}
+        subtitle={`Company-wide Master Tracker: ${plans.length} total plans`}
         withFilters={true}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}

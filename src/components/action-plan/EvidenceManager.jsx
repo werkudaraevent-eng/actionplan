@@ -392,7 +392,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                             <p className="text-sm text-gray-600">
                                 <span className="text-blue-600 font-medium">Click to upload</span> or drag and drop
                             </p>
-                            <p className="text-xs text-gray-500">PDF, Images, Excel, Word, CSV — max 10 MB</p>
+                            <p className="text-xs text-gray-500">PDF, Images, Excel, Word, CSV: max 10 MB</p>
                             {/* Which of the two tabs to use is the question people actually
                                 have; the tabs themselves only say what they do. */}
                             <p className="text-xs text-gray-500 mt-1">Use this for finished files, such as a report or event photos.</p>

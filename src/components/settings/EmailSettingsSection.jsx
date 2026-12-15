@@ -600,7 +600,7 @@ export default function EmailSettingsSection() {
                 </div>
                 <p className="text-xs text-emerald-700 leading-relaxed">
                   Emails are sent via <strong>Nodemailer</strong> through a Supabase Edge Function.
-                  SMTP credentials are securely stored in <strong>Supabase Secrets</strong> — they are never exposed to the browser.
+                  SMTP credentials are securely stored in <strong>Supabase Secrets</strong>: they are never exposed to the browser.
                 </p>
                 <div className="flex items-center gap-4 mt-3">
                   <div className="flex items-center gap-1.5 text-xs text-emerald-600">

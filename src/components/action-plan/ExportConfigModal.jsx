@@ -56,7 +56,7 @@ export default function ExportConfigModal({
             <div className="text-sm text-blue-700">
               <p className="font-medium mb-1">What You See Is What You Get</p>
               <p className="text-blue-600">
-                The PDF will mirror your current table view exactly — same columns, same order, same sorting.
+                The PDF will mirror your current table view exactly: same columns, same order, same sorting.
               </p>
             </div>
           </div>

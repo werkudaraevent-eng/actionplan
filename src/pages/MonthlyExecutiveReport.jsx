@@ -631,9 +631,9 @@ export default function MonthlyExecutiveReport() {
 
   const departmentLabel = selectedDept === 'All'
     ? 'All Departments'
-    : `${selectedDept} — ${departments.find((dept) => dept.code === selectedDept)?.name || selectedDept}`;
+    : `${selectedDept} · ${departments.find((dept) => dept.code === selectedDept)?.name || selectedDept}`;
   const divisionLabel = activeDivision
-    ? `${activeDivision.code} — ${activeDivision.name || activeDivision.code}`
+    ? `${activeDivision.code} · ${activeDivision.name || activeDivision.code}`
     : 'All Divisions';
 
   useEffect(() => {
@@ -703,7 +703,7 @@ export default function MonthlyExecutiveReport() {
   const hasAnyResult = TOPICS.some((t) => topicResults[t.key]);
   const slideBadge = (topicKey) => (
     <div className="rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 text-xs font-bold text-brand">
-      {topicResults[topicKey]?.status === 'done' ? 'AI ✓' : topicResults[topicKey]?.status === 'loading' ? 'AI…' : 'AI —'}
+      {topicResults[topicKey]?.status === 'done' ? 'AI ✓' : topicResults[topicKey]?.status === 'loading' ? 'AI…' : 'AI -'}
     </div>
   );
 
@@ -724,14 +724,14 @@ export default function MonthlyExecutiveReport() {
             </select>
             <select aria-label="Department" value={selectedDept} onChange={(e) => setSelectedDept(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               <option value="All">All Departments</option>
-              {departments.map((dept) => <option key={dept.code} value={dept.code}>{dept.code} — {dept.name}</option>)}
+              {departments.map((dept) => <option key={dept.code} value={dept.code}>{dept.code} · {dept.name}</option>)}
             </select>
             {!isHoldingContext && (
               <select aria-label="Division" value={selectedDivision} onChange={(e) => setSelectedDivision(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
                 <option value="All">All Divisions</option>
                 {reportDivisions
                   .filter((division) => selectedDept === 'All' || division.department_code === selectedDept)
-                  .map((division) => <option key={division.id} value={division.id}>{division.code} — {division.name || division.code}</option>)}
+                  .map((division) => <option key={division.id} value={division.id}>{division.code} · {division.name || division.code}</option>)}
               </select>
             )}
             <button onClick={generateReport} disabled={generating || loading} className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white shadow-lg shadow-blue-900/20 hover:bg-blue-900 disabled:opacity-50">

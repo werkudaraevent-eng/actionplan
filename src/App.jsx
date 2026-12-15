@@ -392,7 +392,7 @@ function AppRoutes() {
         <div className="shrink-0 bg-gradient-to-r from-red-600 to-red-700 text-white px-4 py-2 flex items-center justify-center gap-2 text-sm font-semibold shadow-lg z-50">
           <Lock className="w-4 h-4 animate-pulse" />
           <span>MAINTENANCE MODE IS ACTIVE</span>
-          <span className="hidden sm:inline text-red-200 font-normal">— Regular users are currently locked out.</span>
+          <span className="hidden sm:inline text-red-200 font-normal">Regular users are currently locked out.</span>
           <Lock className="w-4 h-4 animate-pulse" />
         </div>
       )}

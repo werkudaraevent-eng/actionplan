@@ -672,7 +672,7 @@ export default function ExecutiveActionCenter() {
                                 <p className="text-sm text-gray-500">
                                     {totalActionItems > 0
                                         ? `${totalActionItems} item${totalActionItems !== 1 ? 's' : ''} requiring attention`
-                                        : 'All clear — no pending items'}
+                                        : 'All clear: no pending items'}
                                 </p>
                             </div>
                         </div>

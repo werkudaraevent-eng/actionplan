@@ -252,7 +252,7 @@ describe('restructure narration', () => {
       form: { sourceType: 'department', sourceDepartmentCode: 'CMC', targetType: 'division', targetDepartmentCode: 'SM', targetDivisionId: 'div-2', effectiveYear: 2026, effectiveMonth: 6 },
       departments,
       divisions,
-    })).toBe('From Jun 2026, department CMC — Corporate Marketing becomes division SM_A — Marketing Division under department SM — Sales & Marketing.');
+    })).toBe('From Jun 2026, department CMC · Corporate Marketing becomes division SM_A · Marketing Division under department SM · Sales & Marketing.');
   });
 
   it('splits the year at the effective month', () => {

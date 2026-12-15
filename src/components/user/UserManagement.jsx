@@ -556,7 +556,7 @@ export default function UserManagement({ initialFilter = '' }) {
 
           toast({
             title: 'Profile Removed',
-            description: `"${targetUser.full_name}" profile deleted. Note: their auth account may still exist — deploy the delete-user Edge Function for full cleanup.`,
+            description: `"${targetUser.full_name}" profile deleted. Note: their auth account may still exist. Deploy the delete-user Edge Function for full cleanup.`,
             variant: 'warning',
           });
         } else {

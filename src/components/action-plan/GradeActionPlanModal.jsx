@@ -901,7 +901,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     <div className="bg-rose-50 border border-rose-200 rounded-lg p-4 space-y-3">
                       <div className="flex items-center gap-2">
                         <Gavel className="w-5 h-5 text-rose-600" />
-                        <h4 className="font-bold text-rose-800 text-sm">Admin Verdict — Score Below Target</h4>
+                        <h4 className="font-bold text-rose-800 text-sm">Admin Verdict: Score Below Target</h4>
                       </div>
                       <p className="text-sm text-rose-700">
                         This score ({score}) is below the {priorityLabel} target ({targetScore}). Choose what happens next:

@@ -554,7 +554,7 @@ const summaryCells = (row) => [row.plans, row.achieved_verified, row.pending_ver
 export function snapshotToMarkdown(snapshot) {
   const { about, context, kpi } = snapshot;
   const parts = [];
-  parts.push(`# ${context.dashboard} — ${context.company || 'Company'} — ${context.period.label}`);
+  parts.push(`# ${context.dashboard} · ${context.company || 'Company'} · ${context.period.label}`);
   parts.push(`Every number the ${context.dashboard} of the Werkudara Group Action Plan Tracker shows for ${context.company || 'the selected company'}, ${context.period.label}.`);
   parts.push(`Filters: department ${context.filters.department}, priority ${context.filters.priority}. Completion target ${context.completion_target_percent}% (${context.target_source}). Exported ${context.exported_at.slice(0, 10)}.`);
 

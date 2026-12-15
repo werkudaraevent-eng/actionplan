@@ -11,7 +11,7 @@ const TYPE_CONFIG = {
 
 function formatDate(dateStr) {
   try {
-    return new Date(dateStr).toLocaleDateString('id-ID', {
+    return new Date(dateStr).toLocaleDateString('en-GB', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',

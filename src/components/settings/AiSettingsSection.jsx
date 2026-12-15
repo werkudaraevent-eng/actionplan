@@ -455,9 +455,9 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
                 <div className="min-w-0">
                   <span className="font-medium text-gray-800">{run.role} · </span>
                   <span className="font-mono text-gray-700">{run.model || 'proxy default'}</span>
-                  {run.pending && <span className="text-gray-500"> — testing…</span>}
+                  {run.pending && <span className="text-gray-500"> · testing…</span>}
                   {!run.pending && run.ok && (
-                    <span className="text-gray-600"> — answered in {(run.latency_ms / 1000).toFixed(1)} s</span>
+                    <span className="text-gray-600"> · answered in {(run.latency_ms / 1000).toFixed(1)} s</span>
                   )}
                   {!run.pending && !run.ok && <p className="text-red-600 break-words">{run.error}</p>}
                 </div>

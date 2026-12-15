@@ -346,11 +346,11 @@ export function describeRestructure({ form, departments = [], divisions = [] }) 
 
   const departmentName = (code) => {
     const match = departments.find((department) => department.code === code);
-    return match ? `${match.code} — ${match.name}` : code;
+    return match ? `${match.code} · ${match.name}` : code;
   };
   const divisionName = (id) => {
     const match = divisions.find((division) => division.id === id);
-    return match ? `${match.code} — ${match.name}` : 'the selected division';
+    return match ? `${match.code} · ${match.name}` : 'the selected division';
   };
 
   const from = `${MONTHS[period.month - 1]} ${period.year}`;

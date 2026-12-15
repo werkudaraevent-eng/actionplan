@@ -703,7 +703,7 @@ function NotificationRow({ templateKey, icon: Icon, title, description, enabled,
         <button
           onClick={onSendTest}
           disabled={isSendingTest}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-blue-600 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 hover:border-blue-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 hover:border-blue-300 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           title="Send a test email to your inbox"
         >
           {isSendingTest ? (

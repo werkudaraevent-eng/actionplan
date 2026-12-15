@@ -621,7 +621,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                             {item.type === 'file' && item.size && (
                               <span className="text-xs text-gray-500 flex-shrink-0">{formatFileSize(item.size)}</span>
                             )}
-                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-600' : 'bg-indigo-50 text-indigo-700'
                               }`}>
                               {item.type}
                             </span>
@@ -847,7 +847,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                         </div>
                       )}
                       {!gradingConfig.strict && (
-                        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-gray-50 border border-gray-200 text-gray-500">
+                        <div className="mb-3 flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium bg-gray-50 border border-gray-200 text-gray-600">
                           <Target className="w-4 h-4" />
                           <span>Target: Admin Discretion</span>
                         </div>
@@ -1105,7 +1105,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                       </p>
                     )}
                     {errorMessage && (
-                      <p className="text-sm text-red-500 mt-2 p-2 bg-red-50 rounded-lg">
+                      <p className="text-sm text-red-700 mt-2 p-2 bg-red-50 rounded-lg">
                         {errorMessage}
                       </p>
                     )}

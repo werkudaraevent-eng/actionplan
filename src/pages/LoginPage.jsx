@@ -278,7 +278,7 @@ export default function LoginPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-600 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder={isLocked ? 'Login disabled' : 'you@werkudara.com'}
                       required
                       disabled={loading || isLocked}
@@ -304,7 +304,7 @@ export default function LoginPage() {
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-600 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder="Enter your password"
                       required
                       disabled={loading || isLocked}
@@ -374,7 +374,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={exitRecoveryMode}
-                  className="w-full py-2 text-gray-500 hover:text-gray-700 text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2 text-gray-600 hover:text-gray-900 text-sm font-medium flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   Back to Login

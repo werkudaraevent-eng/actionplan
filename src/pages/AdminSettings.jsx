@@ -76,7 +76,7 @@ export default function AdminSettings({ onNavigateToUsers }) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex-shrink-0 whitespace-nowrap flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 -mb-px ${activeTab === tab.id
                     ? 'border-blue-700 text-blue-700'
-                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                    : 'border-transparent text-gray-600 hover:text-gray-900'
                     }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -378,7 +378,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
         <div className="flex flex-wrap items-center gap-4 rounded-lg border border-blue-100 bg-blue-50 p-3">
           <label className="flex items-center gap-2 text-sm font-medium text-gray-700"><input type="checkbox" checked={divisionSettings.division_hierarchy_enabled} disabled={saving} onChange={(event) => handleSaveDivisionSettings({ division_hierarchy_enabled: event.target.checked })} className="w-4 h-4 text-blue-700 rounded" /> Enable optional divisions</label>
           <label className="flex items-center gap-2 text-sm text-gray-700">Readiness policy<select value={divisionSettings.division_readiness_policy} disabled={saving} onChange={(event) => handleSaveDivisionSettings({ division_readiness_policy: event.target.value })} className="px-2 py-1 border border-gray-300 rounded-lg bg-white"><option value="ADVISORY">Advisory</option><option value="REQUIRED">Required</option></select></label>
-          <span role="status" className="text-xs text-gray-500">{divisionSettings.division_hierarchy_enabled ? 'Enabled' : 'Disabled'} · {divisionSettings.division_readiness_policy}</span>
+          <span role="status" className="text-xs text-gray-600">{divisionSettings.division_hierarchy_enabled ? 'Enabled' : 'Disabled'} · {divisionSettings.division_readiness_policy}</span>
         </div>
       </div>
 
@@ -401,7 +401,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
       )}
 
       {/* Table Header */}
-      <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+      <div className="px-4 py-3 bg-gray-50 border-b border-gray-100 grid grid-cols-12 gap-4 text-xs font-semibold text-gray-600 uppercase tracking-wide">
         <div className="col-span-2">Code</div>
         <div className="col-span-3">Department Name</div>
         <div className="col-span-3">Leader</div>
@@ -501,7 +501,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                         {leader.full_name}
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-50 text-red-700 rounded-full text-sm font-medium">
                         <UserPlus className="w-3.5 h-3.5" />
                         VACANT
                       </span>
@@ -513,7 +513,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                         onClick={() => onNavigateToUsers && onNavigateToUsers(dept.code)}
                         disabled={headcount === 0}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-sm transition-colors ${headcount === 0
-                          ? 'bg-gray-100 text-gray-500 cursor-not-allowed'
+                          ? 'bg-gray-100 text-gray-600 cursor-not-allowed'
                           : 'bg-blue-50 text-blue-700 hover:bg-blue-100 cursor-pointer'
                           }`}
                         title={headcount > 0 ? `View ${headcount} primary team members` : 'No primary users in this department'}
@@ -1013,7 +1013,7 @@ function HistoricalTab() {
               disabled={saving || !hasChanges}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasChanges
                 ? 'bg-brand text-white hover:bg-brand-dark'
-                : 'bg-gray-100 text-gray-500 cursor-not-allowed'
+                : 'bg-gray-100 text-gray-600 cursor-not-allowed'
                 }`}
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}

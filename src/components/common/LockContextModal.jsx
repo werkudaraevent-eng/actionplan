@@ -149,7 +149,7 @@ export default function LockContextModal({
               <div className="mb-4">
                 <button
                   onClick={() => setView('context')}
-                  className="text-sm text-gray-500 hover:text-gray-700 flex items-center gap-1"
+                  className="text-sm text-gray-600 hover:text-gray-900 flex items-center gap-1"
                 >
                   ← Back
                 </button>

@@ -845,7 +845,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                             {item.type === 'file' && item.size && (
                               <span className="text-xs text-gray-500 flex-shrink-0">{formatFileSize(item.size)}</span>
                             )}
-                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-600' : 'bg-indigo-50 text-indigo-700'
                               }`}>
                               {item.type}
                             </span>

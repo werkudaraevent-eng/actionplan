@@ -408,7 +408,7 @@ export default function GlobalFilterBar({
           {hasActiveFilters && (
             <button
               onClick={onClear}
-              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors shrink-0"
+              className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors shrink-0"
             >
               <X className="w-3.5 h-3.5" />
               Clear

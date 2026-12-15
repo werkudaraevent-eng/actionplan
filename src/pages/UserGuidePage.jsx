@@ -84,7 +84,7 @@ export default function UserGuidePage({ onRestartTour }) {
                 {section.table && (
                   <div className="mt-3 overflow-x-auto">
                     <table className="w-full text-sm border border-gray-100 rounded-lg">
-                      <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+                      <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-600">
                         <tr>
                           {section.table.head.map((cell) => (
                             <th key={cell} className="text-left font-semibold px-3 py-2">{cell}</th>

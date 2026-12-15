@@ -1083,7 +1083,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
                 <span>Performance Overview — FY {selectedYear}</span>
                 <span className="hidden sm:inline-block">•</span>
-                <span className="text-emerald-600 font-medium">Welcome back, {profile?.full_name}</span>
+                <span className="text-emerald-700 font-medium">Welcome back, {profile?.full_name}</span>
               </div>
             </div>
 

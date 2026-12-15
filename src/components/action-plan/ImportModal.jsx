@@ -598,7 +598,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                   <p className="text-sm font-medium text-gray-700 mb-2">Error Details:</p>
                   <div className="space-y-2">
                     {results.errors.slice(0, 10).map((err, idx) => (
-                      <div key={idx} className="text-xs text-red-600 bg-red-50 rounded p-2">
+                      <div key={idx} className="text-xs text-red-700 bg-red-50 rounded p-2">
                         <span className="font-medium">Row {err.row}:</span> {err.errors.join(', ')}
                       </div>
                     ))}

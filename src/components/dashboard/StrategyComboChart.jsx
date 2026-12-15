@@ -11,7 +11,7 @@ function SortDropdown({ value, onChange }) {
         value={value} 
         onChange={(e) => onChange(e.target.value)}
         aria-label="Sort order"
-        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-500 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-600"
+        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-600 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-600"
       >
         <option value="high-low">↓ Highest</option>
         <option value="low-high">↑ Lowest</option>

@@ -112,7 +112,7 @@ function RichDescription({ text }) {
         typeof part === 'string' ? (
           <span key={i}>{part}</span>
         ) : (
-          <span key={i} className="text-indigo-600 font-semibold bg-indigo-50 px-0.5 rounded">
+          <span key={i} className="text-indigo-700 font-semibold bg-indigo-50 px-0.5 rounded">
             @{part.display}
           </span>
         )
@@ -522,7 +522,7 @@ export default function GlobalAuditLog() {
                                   </p>
                                   {log.action_plan.indicator && (
                                     <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
-                                      <span className="text-xs font-bold text-gray-500 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
+                                      <span className="text-xs font-bold text-gray-600 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
                                       <span
                                         className="text-xs text-gray-500 italic truncate cursor-help"
                                         title={log.action_plan.indicator}

@@ -547,7 +547,7 @@ export default function ResolutionWizardModal({
                                 </span>
                               </button>
                             ) : (
-                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-500 border border-gray-200">
+                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-600 border border-gray-200">
                                 <Ban className="w-4 h-4" />
                                 Carry-over limit reached
                               </div>
@@ -569,7 +569,7 @@ export default function ResolutionWizardModal({
                           </div>
                           {/* Approval notice for items that need it */}
                           {needsApproval && !decision && (
-                            <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 px-2.5 py-1.5 rounded-md">
+                            <div className="mt-2 flex items-center gap-1.5 text-xs text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-md">
                               <ShieldAlert className="w-3.5 h-3.5 flex-shrink-0" />
                               {priorityCode} priority — dropping requires Management Approval
                             </div>

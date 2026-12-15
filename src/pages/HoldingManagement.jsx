@@ -520,7 +520,7 @@ export default function HoldingManagement() {
                                 {/* Active/Switch */}
                                 <div className="flex-shrink-0">
                                     {isSwitchingId === holdingCompany.id ? (
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold ring-1 ring-amber-200">
+                                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold ring-1 ring-amber-200">
                                             <Loader2 className="w-3 h-3 animate-spin" />
                                             Switching…
                                         </span>
@@ -660,7 +660,7 @@ export default function HoldingManagement() {
                                         {/* RIGHT: Active Badge / Switch Button */}
                                         <div className="flex-shrink-0">
                                             {isSwitchingId === company.id ? (
-                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-600 rounded-full text-xs font-semibold ring-1 ring-amber-200">
+                                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 rounded-full text-xs font-semibold ring-1 ring-amber-200">
                                                     <Loader2 className="w-3 h-3 animate-spin" />
                                                     Switching…
                                                 </span>
@@ -919,7 +919,7 @@ export default function HoldingManagement() {
                             )}
 
                             {modalMode === 'add' && (
-                                <p className="text-xs text-gray-500 bg-gray-50 rounded-lg p-3">
+                                <p className="text-xs text-gray-600 bg-gray-50 rounded-lg p-3">
                                     After creating the subsidiary, switch to it using the sidebar company switcher to start adding departments and users.
                                 </p>
                             )}

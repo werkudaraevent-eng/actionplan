@@ -1913,7 +1913,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                         </div>
                       )}
                       {(formData.pic_ids || []).length > 0 && (
-                        <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 text-xs text-gray-500">
+                        <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
                           {(formData.pic_ids || []).length} PIC(s) selected
                         </div>
                       )}
@@ -1924,7 +1924,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <select
                         value={(formData.pic_ids || [])[0] || ''}
                         onChange={(e) => setFormData({ ...formData, pic_ids: e.target.value ? [e.target.value] : [] })}
-                        className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${!formData.department_code ? 'bg-gray-50 text-gray-500' : ''}`}
+                        className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${!formData.department_code ? 'bg-gray-50 text-gray-600' : ''}`}
                         required
                         disabled={!formData.department_code || loadingStaff}
                       >
@@ -2001,7 +2001,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     </div>
                   )}
                   {(formData.support_pic_ids || []).length > 0 && (
-                    <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 text-xs text-gray-500">
+                    <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 text-xs text-gray-600">
                       {(formData.support_pic_ids || []).length} contributor(s) selected
                     </div>
                   )}
@@ -2107,7 +2107,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   setFollowUpAction(null);
                 }
               }}
-              className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${(isLocked && !isAdminOverride && !isSubmissionMode) || (isSubmissionMode && isLockedForSubmission) || shouldDisableForDateLock ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : ''
+              className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${(isLocked && !isAdminOverride && !isSubmissionMode) || (isSubmissionMode && isLockedForSubmission) || shouldDisableForDateLock ? 'bg-gray-100 text-gray-600 cursor-not-allowed' : ''
                 }`}
               disabled={(isLocked && !isAdminOverride && !isSubmissionMode) || (isSubmissionMode && isLockedForSubmission) || shouldDisableForDateLock}
             >
@@ -2591,7 +2591,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
             <textarea
               value={formData.remark || ''}
               onChange={(e) => setFormData({ ...formData, remark: e.target.value })}
-              className={`w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 leading-relaxed ${((isLocked && !isAdminOverride && !isSubmissionMode) || (isSubmissionMode && isLockedForSubmission) || shouldDisableForDateLock) ? 'bg-gray-100 text-gray-500 cursor-not-allowed' : ''
+              className={`w-full px-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 leading-relaxed ${((isLocked && !isAdminOverride && !isSubmissionMode) || (isSubmissionMode && isLockedForSubmission) || shouldDisableForDateLock) ? 'bg-gray-100 text-gray-600 cursor-not-allowed' : ''
                 }`}
               rows={3}
               placeholder="Enter your notes, analysis, or additional comments..."
@@ -2631,7 +2631,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <button
                         type="button"
                         onClick={clearAllMonths}
-                        className="text-xs text-gray-500 hover:text-gray-700 font-medium"
+                        className="text-xs text-gray-600 hover:text-gray-900 font-medium"
                       >
                         Clear
                       </button>

@@ -95,7 +95,7 @@ function SortDropdown({ value, onChange }) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Sort order"
-        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-500 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500"
+        className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-600 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500"
       >
         <option value="high-low">↓ Highest</option>
         <option value="low-high">↑ Lowest</option>
@@ -2449,7 +2449,7 @@ export default function AdminDashboard({ onNavigate }) {
                         {getDeptName(dept.code)}
                         {/* Units retired mid-year are ranked on the months they actually worked. */}
                         {dept.activePeriod && dept.activePeriod !== 'Jan–Dec' && (
-                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-xs font-medium align-middle">
+                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-xs font-medium align-middle">
                             {dept.activePeriod}
                           </span>
                         )}

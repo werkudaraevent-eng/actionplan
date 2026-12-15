@@ -134,7 +134,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
         <button
           type="button"
           onClick={onSkip}
-          className="absolute top-3 right-3 p-1 text-gray-500 hover:text-gray-700 rounded"
+          className="absolute top-3 right-3 p-1 text-gray-600 hover:text-gray-900 rounded"
           aria-label="Lewati panduan"
         >
           <X className="w-4 h-4" />

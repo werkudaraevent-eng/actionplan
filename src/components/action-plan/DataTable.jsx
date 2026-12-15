@@ -480,7 +480,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* PENDING DROP REQUEST indicator - Shows for non-admins to explain lock */}
             {!isAdmin && isDropPending && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 bg-amber-50 rounded-md cursor-default border border-amber-200 mb-1">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 rounded-md cursor-default border border-amber-200 mb-1">
                 <LockKeyhole className="w-4 h-4 animate-pulse hidden" />
                 <Lock className="w-4 h-4" />
                 <div className="flex flex-col">
@@ -492,7 +492,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* Pending Unlock Request indicator - Shows for non-admins when pending */}
             {!isAdmin && isPendingUnlock && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 bg-amber-50 rounded-md cursor-default">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-amber-700 bg-amber-50 rounded-md cursor-default">
                 <Clock className="w-4 h-4 animate-pulse" />
                 <span className="font-medium">Awaiting Approval</span>
               </div>
@@ -500,7 +500,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* Approved Unlock indicator - Shows when unlock is approved */}
             {isApprovedUnlock && !isAdmin && (
-              <div className="flex items-center gap-2 px-3 py-2 text-sm text-green-600 bg-green-50 rounded-md cursor-default">
+              <div className="flex items-center gap-2 px-3 py-2 text-sm text-green-700 bg-green-50 rounded-md cursor-default">
                 <Unlock className="w-4 h-4" />
                 <div className="flex flex-col">
                   <span className="font-medium">Unlocked</span>
@@ -515,7 +515,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
 
             {/* REJECTED Unlock indicator - Shows when unlock was rejected */}
             {isRejectedUnlock && !isAdmin && (
-              <div className="group relative flex items-center gap-2 px-3 py-2 text-sm text-red-600 bg-red-50 rounded-md cursor-help">
+              <div className="group relative flex items-center gap-2 px-3 py-2 text-sm text-red-700 bg-red-50 rounded-md cursor-help">
                 <X className="w-4 h-4" />
                 <span className="font-medium">Rejected</span>
                 {/* Tooltip with rejection reason */}

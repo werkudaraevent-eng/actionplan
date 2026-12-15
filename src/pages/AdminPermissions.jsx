@@ -295,7 +295,7 @@ export default function AdminPermissions() {
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold ${role.color}`}>
                           {role.label}
                         </span>
-                        <span className="text-[10px] text-gray-400 font-normal">
+                        <span className="text-xs text-gray-500 font-normal">
                           {role.description}
                         </span>
                       </div>
@@ -324,7 +324,7 @@ export default function AdminPermissions() {
                           <td className="px-6 py-3">
                             <div className="flex flex-col">
                               <span className="text-sm font-medium text-gray-800">{action.label}</span>
-                              <span className="text-xs text-gray-400">{action.description}</span>
+                              <span className="text-xs text-gray-500">{action.description}</span>
                             </div>
                           </td>
                           {ROLES.map(role => {
@@ -366,7 +366,7 @@ export default function AdminPermissions() {
                                       {isAllowed ? (
                                         <Check className="w-3 h-3 text-green-600 absolute top-1 left-1" />
                                       ) : (
-                                        <X className="w-3 h-3 text-gray-400 absolute top-1 left-1" />
+                                        <X className="w-3 h-3 text-gray-500 absolute top-1 left-1" />
                                       )}
                                     </span>
                                   </button>

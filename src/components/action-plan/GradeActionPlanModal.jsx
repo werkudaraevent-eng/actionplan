@@ -9,6 +9,7 @@ import CarryOverHistorySection from './CarryOverHistorySection';
 import { fetchCarryOverSettings } from '../../utils/resolutionWizardUtils';
 import { checkCarryOverDuplicate, getNextMonthYear } from '../../utils/carryOverDuplicateCheck';
 import { useAiAssessments } from '../../hooks/useAiAssessments';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 // Helper function for priority badge styling
 const getPriorityStyle = (priority) => {
@@ -212,6 +213,13 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
     }
   }, [isOpen, plan?.id, resetAiAssessment]);
 
+  const dialogRef = useDialogA11y({ isOpen: isOpen && Boolean(plan), onClose, disabled: loading });
+  const rejectDialogRef = useDialogA11y({ isOpen: isOpen && showConfirmReject, onClose: () => setShowConfirmReject(false) });
+  const verdictDialogRef = useDialogA11y({ isOpen: isOpen && showConfirmVerdict, onClose: () => setShowConfirmVerdict(false) });
+  const duplicateDialogRef = useDialogA11y({
+    isOpen: isOpen && showDuplicateConfirm && Boolean(duplicateWarning),
+    onClose: () => setShowDuplicateConfirm(false),
+  });
   if (!isOpen || !plan) return null;
 
   // Effective max score — capped for carry-over items
@@ -422,7 +430,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
       {/* Main Container - Fixed height with flex column */}
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
 
         {/* Determine mode */}
         {(() => {
@@ -454,8 +462,8 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                       </p>
                     </div>
                   </div>
-                  <button onClick={onClose} className="p-2 hover:bg-white/50 rounded-lg transition-colors">
-                    <X className="w-5 h-5 text-gray-500" />
+                  <button aria-label="Close" onClick={onClose} className="p-2 hover:bg-white/50 rounded-lg transition-colors">
+                    <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -611,9 +619,9 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                               {item.name || item.title || item.url}
                             </span>
                             {item.type === 'file' && item.size && (
-                              <span className="text-xs text-gray-400 flex-shrink-0">{formatFileSize(item.size)}</span>
+                              <span className="text-xs text-gray-500 flex-shrink-0">{formatFileSize(item.size)}</span>
                             )}
-                            <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
                               }`}>
                               {item.type}
                             </span>
@@ -664,7 +672,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                       <div>
                         <h3 className="font-bold text-gray-800 flex items-center gap-2">
                           AI Evidence Assessment
-                          {aiCached && <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Cached</span>}
+                          {aiCached && <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Cached</span>}
                         </h3>
                         <p className="text-xs text-gray-500 mt-0.5">AI compares target evidence with submitted proof. Advisory only.</p>
                       </div>
@@ -694,19 +702,19 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
 
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
                     <div className="bg-white rounded-lg border border-indigo-100 px-3 py-2">
-                      <p className="text-gray-400">Pre-call estimate</p>
+                      <p className="text-gray-500">Pre-call estimate</p>
                       <p className="font-bold text-gray-800">~{formatTokenCount(estimatedPromptTokens)}</p>
                     </div>
                     <div className="bg-white rounded-lg border border-indigo-100 px-3 py-2">
-                      <p className="text-gray-400">Input tokens</p>
+                      <p className="text-gray-500">Input tokens</p>
                       <p className="font-bold text-gray-800">{latestAssessment?.is_estimate ? '~' : ''}{formatTokenCount(latestAssessment?.input_tokens)}</p>
                     </div>
                     <div className="bg-white rounded-lg border border-indigo-100 px-3 py-2">
-                      <p className="text-gray-400">Output tokens</p>
+                      <p className="text-gray-500">Output tokens</p>
                       <p className="font-bold text-gray-800">{latestAssessment?.is_estimate ? '~' : ''}{formatTokenCount(latestAssessment?.output_tokens)}</p>
                     </div>
                     <div className="bg-white rounded-lg border border-indigo-100 px-3 py-2">
-                      <p className="text-gray-400">Total tokens</p>
+                      <p className="text-gray-500">Total tokens</p>
                       <p className="font-bold text-gray-800">{latestAssessment?.is_estimate ? '~' : ''}{formatTokenCount(latestAssessment?.total_tokens)}</p>
                     </div>
                   </div>
@@ -722,11 +730,11 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     <div className="space-y-3">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                         <div className="bg-white rounded-lg border border-gray-100 p-3">
-                          <p className="text-xs text-gray-400 mb-1">Evidence Match</p>
+                          <p className="text-xs text-gray-500 mb-1">Evidence Match</p>
                           <p className="text-2xl font-bold text-indigo-700">{aiResult.evidence_match_score ?? '—'}%</p>
                         </div>
                         <div className="bg-white rounded-lg border border-gray-100 p-3">
-                          <p className="text-xs text-gray-400 mb-1">Suggested Score</p>
+                          <p className="text-xs text-gray-500 mb-1">Suggested Score</p>
                           <p className="text-2xl font-bold text-gray-800">
                             {aiResult.recommended_score_min != null && aiResult.recommended_score_max != null
                               ? `${aiResult.recommended_score_min}–${aiResult.recommended_score_max}`
@@ -734,7 +742,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                           </p>
                         </div>
                         <div className="bg-white rounded-lg border border-gray-100 p-3">
-                          <p className="text-xs text-gray-400 mb-1">Suggested Verdict</p>
+                          <p className="text-xs text-gray-500 mb-1">Suggested Verdict</p>
                           <p className="text-sm font-bold text-gray-800">{verdictLabel[aiResult.recommended_verdict] || '—'}</p>
                           <p className="text-xs text-gray-500 mt-1">Confidence: {aiResult.confidence || 'low'}</p>
                         </div>
@@ -812,7 +820,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                       </label>
                       <div className="flex items-center gap-2">
                         <span className={`text-3xl font-bold ${getScoreColor(score)}`}>{score}</span>
-                        {isCapped && <span className="text-lg text-gray-400 font-medium">/ {scoreLimit}</span>}
+                        {isCapped && <span className="text-lg text-gray-500 font-medium">/ {scoreLimit}</span>}
                         <span className={`text-sm px-2 py-0.5 rounded-full ${score >= 90 ? 'bg-green-100 text-green-700' :
                           score >= 70 ? 'bg-amber-100 text-amber-700' :
                             'bg-red-100 text-red-700'
@@ -875,7 +883,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                         {[0, Math.round(scoreLimit * 0.25), Math.round(scoreLimit * 0.5), Math.round(scoreLimit * 0.7), Math.round(scoreLimit * 0.9), scoreLimit].map((mark, idx) => (
                           <div
                             key={idx}
-                            className="absolute text-xs text-gray-400 font-medium"
+                            className="absolute text-xs text-gray-500 font-medium"
                             style={{
                               left: `${(mark / scoreLimit) * 100}%`,
                               transform: 'translateX(-50%)'
@@ -1078,7 +1086,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                   <div>
                     <label className="block font-semibold text-gray-800 mb-2">
                       Performance Review Note
-                      <span className="text-gray-400 font-normal text-sm ml-2">(Required for revision)</span>
+                      <span className="text-gray-500 font-normal text-sm ml-2">(Required for revision)</span>
                     </label>
                     <textarea
                       value={feedback}
@@ -1183,7 +1191,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
       {/* Confirmation Modal for Rejection */}
       {showConfirmReject && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[10000] p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
+          <div ref={rejectDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
                 <RotateCcw className="w-6 h-6 text-amber-600" />
@@ -1233,7 +1241,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
       {/* Carry-over duplicate confirmation modal */}
       {showDuplicateConfirm && duplicateWarning && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
+          <div ref={duplicateDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
             <div className="flex items-start gap-3">
               <div className="p-2 bg-amber-100 rounded-full shrink-0">
                 <AlertTriangle className="w-5 h-5 text-amber-600" />
@@ -1284,7 +1292,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
       {/* Confirmation Modal for Verdict (Not Achieved) */}
       {showConfirmVerdict && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[10000] p-4">
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
+          <div ref={verdictDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-md p-6 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3 mb-4">
               <div className={`w-12 h-12 rounded-full flex items-center justify-center ${verdict === 'revision' ? 'bg-amber-100' :
                 verdict === 'carry_over' ? 'bg-blue-100' : 'bg-rose-100'

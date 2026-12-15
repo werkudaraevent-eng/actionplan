@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { X, Trash2, RotateCcw, Loader2, AlertCircle } from 'lucide-react';
 import { useToast } from '../common/Toast';
 import ConfirmDialog from '../common/ConfirmDialog';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 export default function RecycleBinModal({ 
   isOpen, 
@@ -92,11 +93,12 @@ export default function RecycleBinModal({
     return reason;
   };
 
+  const dialogRef = useDialogA11y({ isOpen, onClose });
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="p-5 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3">
@@ -110,11 +112,11 @@ export default function RecycleBinModal({
               </p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
           </button>
         </div>
 
@@ -128,10 +130,10 @@ export default function RecycleBinModal({
           ) : deletedPlans.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
-                <Trash2 className="w-8 h-8 text-gray-400" />
+                <Trash2 className="w-8 h-8 text-gray-500" />
               </div>
               <p className="text-gray-600 font-medium">Recycle Bin is Empty</p>
-              <p className="text-gray-400 text-sm mt-1">Deleted items will appear here</p>
+              <p className="text-gray-500 text-sm mt-1">Deleted items will appear here</p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -152,7 +154,7 @@ export default function RecycleBinModal({
                         <span className="px-2 py-0.5 bg-gray-100 rounded text-xs font-medium text-gray-600">
                           {plan.month}
                         </span>
-                        <span className="text-xs text-gray-400">•</span>
+                        <span className="text-xs text-gray-500">•</span>
                         <span className="text-xs text-gray-500">
                           {plan.deleted_by ? (
                             <>Deleted by <span className="font-medium text-gray-700">{plan.deleted_by}</span></>
@@ -177,7 +179,7 @@ export default function RecycleBinModal({
                       )}
                       
                       {plan.indicator && (
-                        <p className="text-sm text-gray-400 mt-2 truncate">
+                        <p className="text-sm text-gray-500 mt-2 truncate">
                           KPI: {plan.indicator}
                         </p>
                       )}

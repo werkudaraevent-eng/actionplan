@@ -14,7 +14,7 @@ export default defineConfig({
         name: 'Werkudara Action Plan',
         short_name: 'Werkudara',
         description: 'Corporate Action Plan Tracking System',
-        theme_color: '#15803d',
+        theme_color: '#02378D',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',

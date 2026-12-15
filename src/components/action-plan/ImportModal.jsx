@@ -7,6 +7,7 @@ import { useCompanyContext } from '../../context/CompanyContext';
 import { useToast } from '../common/Toast';
 import SubsidiaryBanner from '../common/SubsidiaryBanner';
 import { validateDivisionImportValue, resolveDivisionCode } from '../../utils/divisionManagementUtils';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 const TEMPLATE_HEADERS = [
   'Department Code',
@@ -137,6 +138,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
   const [results, setResults] = useState({ success: 0, failed: 0, errors: [] });
   const fileInputRef = useRef(null);
 
+  const dialogRef = useDialogA11y({ isOpen, onClose: () => handleClose(), disabled: processing });
   if (!isOpen) return null;
 
   const downloadTemplate = () => {
@@ -458,7 +460,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl max-h-[85vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-2xl shadow-xl w-full max-w-xl max-h-[85vh] flex flex-col">
         {/* STICKY HEADER */}
         <div className="p-6 border-b border-gray-100 shrink-0 bg-white rounded-t-2xl">
           <div className="flex items-center justify-between">
@@ -471,8 +473,8 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                 <p className="text-sm text-gray-500">Bulk upload from Excel file</p>
               </div>
             </div>
-            <button onClick={handleClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-              <X className="w-5 h-5 text-gray-500" />
+            <button aria-label="Close" onClick={handleClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -543,7 +545,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                     onChange={handleFileInput}
                     className="hidden"
                   />
-                  <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
+                  <Upload className="w-8 h-8 text-gray-500 mx-auto mb-2" />
                   {file ? (
                     <div>
                       <p className="text-sm text-blue-700 font-medium">{file.name}</p>
@@ -552,7 +554,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                   ) : (
                     <>
                       <p className="text-sm text-gray-600">Drag & drop your Excel file here</p>
-                      <p className="text-xs text-gray-400 mt-1">or click to browse (.xlsx, .xls)</p>
+                      <p className="text-xs text-gray-500 mt-1">or click to browse (.xlsx, .xls)</p>
                     </>
                   )}
                 </div>
@@ -564,7 +566,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
             <div className="text-center py-8">
               <Loader2 className="w-12 h-12 text-blue-600 animate-spin mx-auto mb-4" />
               <p className="text-gray-600">Importing to {selectedYear}...</p>
-              <p className="text-sm text-gray-400 mt-1">This may take a moment</p>
+              <p className="text-sm text-gray-500 mt-1">This may take a moment</p>
             </div>
           )}
 

@@ -157,21 +157,21 @@ export default function GlobalStatsGrid({
                   style={{ width: `${Math.min(stats.completionRate, 100)}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
                 {stats.assessablePending > 0 ? (
                   <span
-                    className="text-[8px] uppercase text-white/70 font-bold"
+                    className="text-xs text-white/90 font-bold whitespace-nowrap"
                     title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans awaiting verification are approved`}
                   >
                     {stats.claimedCompletionRate}% incl. {stats.assessablePending} pending
                   </span>
                 ) : (
-                  <span className="text-[8px] uppercase text-white/50">Target: {TARGET}%</span>
+                  <span className="text-xs text-white/80 whitespace-nowrap">Target: {TARGET}%</span>
                 )}
                 <div className={`flex items-center gap-0.5 font-bold ${isCompletionPositive ? 'text-emerald-100' : 'text-rose-100'}`}>
                   {isCompletionPositive ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                   <span>{isCompletionPositive ? '+' : ''}{completionGap.toFixed(1)}%</span>
-                  <span className="text-[8px] uppercase text-white/50 ml-0.5">Gap</span>
+                  <span className="text-xs text-white/80 whitespace-nowrap ml-0.5">Gap</span>
                 </div>
               </div>
             </div>
@@ -246,19 +246,19 @@ export default function GlobalStatsGrid({
               <div className="flex items-center gap-1">
                 <CheckCircle2 className="w-2.5 h-2.5 text-emerald-200" />
                 <span className="font-bold text-white/90">{stats.achieved + stats.notAchieved}</span>
-                <span className="text-[8px] uppercase text-white/50">Done</span>
+                <span className="text-xs text-white/80 whitespace-nowrap">Done</span>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5 text-amber-200" />
                 <span className="font-bold text-white/90">{stats.inProgress + stats.open}</span>
-                <span className="text-[8px] uppercase text-white/50">Open</span>
+                <span className="text-xs text-white/80 whitespace-nowrap">Open</span>
               </div>
             </div>
             {stats.uniqueInitiatives < stats.total && (
               <div className="flex items-center gap-1 text-xs border-t border-white/15 pt-1">
                 <Layers className="w-2.5 h-2.5 text-blue-200" />
                 <span className="font-bold text-white/90">{stats.uniqueInitiatives}</span>
-                <span className="text-[8px] uppercase text-white/50">unique plans</span>
+                <span className="text-xs text-white/80 whitespace-nowrap">unique plans</span>
               </div>
             )}
           </div>
@@ -299,9 +299,9 @@ export default function GlobalStatsGrid({
               <span className="font-bold text-white/90">
                 {stats.total > 0 ? ((stats.achieved / stats.total) * 100).toFixed(1) : '0'}%
               </span>
-              <span className="text-[8px] uppercase text-white/50">of Total</span>
+              <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wide">
+            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
               <span className="text-emerald-100">{stats.verifiedAchieved} verified</span>
               {stats.pendingVerification > 0 && (
                 <span className="text-amber-100">{stats.pendingVerification} pending</span>
@@ -342,7 +342,7 @@ export default function GlobalStatsGrid({
             <span className="font-bold text-white/90">
               {stats.total > 0 ? ((stats.inProgress / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-[8px] uppercase text-white/50">of Total</span>
+            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={
@@ -377,7 +377,7 @@ export default function GlobalStatsGrid({
             <span className="font-bold text-white/90">
               {stats.total > 0 ? ((stats.notAchieved / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-[8px] uppercase text-white/50">of Total</span>
+            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={
@@ -411,7 +411,7 @@ export default function GlobalStatsGrid({
             <span className="font-bold text-white/90">
               {stats.total > 0 ? ((stats.open / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-[8px] uppercase text-white/50">of Total</span>
+            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={
@@ -442,7 +442,7 @@ export default function GlobalStatsGrid({
     <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col">
       <div className="flex items-center justify-between mb-3">
         <p className="text-sm font-bold text-gray-700">Status Distribution</p>
-        <span className="text-xs text-gray-400">{distTotal} {scope === 'personal' ? 'tasks' : 'plans'}</span>
+        <span className="text-xs text-gray-500">{distTotal} {scope === 'personal' ? 'tasks' : 'plans'}</span>
       </div>
       <div className="flex h-3 w-full rounded-full overflow-hidden bg-gray-100 mb-3">
         {distTotal > 0 && distSegments.map(seg => (
@@ -470,7 +470,7 @@ export default function GlobalStatsGrid({
             </span>
             <span className="text-xs font-semibold text-gray-800">
               {seg.count}
-              <span className="text-gray-400 font-normal ml-1">
+              <span className="text-gray-500 font-normal ml-1">
                 {distTotal > 0 ? `${((seg.count / distTotal) * 100).toFixed(0)}%` : '0%'}
               </span>
             </span>

@@ -249,7 +249,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             type="button"
             onClick={() => updateForm('enabled', !form.enabled)}
             aria-label={form.enabled ? 'Disable AI analysis' : 'Enable AI analysis'}
-            className={`p-1 rounded-lg transition-colors ${form.enabled ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-400 hover:bg-gray-100'}`}
+            className={`p-1 rounded-lg transition-colors ${form.enabled ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-500 hover:bg-gray-100'}`}
           >
             {form.enabled ? <ToggleRight className="w-9 h-9" /> : <ToggleLeft className="w-9 h-9" />}
           </button>
@@ -433,7 +433,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
                 type="button"
                 onClick={() => updateForm('vision', !form.vision)}
                 aria-label={form.vision ? 'Turn vision mode off' : 'Turn vision mode on'}
-                className={`p-1 rounded-lg transition-colors ${form.vision ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-400 hover:bg-gray-100'}`}
+                className={`p-1 rounded-lg transition-colors ${form.vision ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-500 hover:bg-gray-100'}`}
               >
                 {form.vision ? <ToggleRight className="w-9 h-9" /> : <ToggleLeft className="w-9 h-9" />}
               </button>
@@ -446,7 +446,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             {testRuns.map((run) => (
               <div key={run.role} className="flex items-start gap-2 text-sm">
                 {run.pending ? (
-                  <Loader2 className="w-4 h-4 mt-0.5 text-gray-400 animate-spin flex-shrink-0" />
+                  <Loader2 className="w-4 h-4 mt-0.5 text-gray-500 animate-spin flex-shrink-0" />
                 ) : run.ok ? (
                   <CircleCheck className="w-4 h-4 mt-0.5 text-emerald-600 flex-shrink-0" />
                 ) : (

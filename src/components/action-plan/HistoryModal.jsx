@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { X, Clock, Loader2, History } from 'lucide-react';
 import { supabase, withTimeout } from '../../lib/supabase';
 import SharedHistoryTimeline from './SharedHistoryTimeline';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 export default function HistoryModal({ isOpen, onClose, actionPlanId, actionPlanTitle }) {
   const [logs, setLogs] = useState([]);
@@ -81,11 +82,12 @@ export default function HistoryModal({ isOpen, onClose, actionPlanId, actionPlan
     }
   };
 
+  const dialogRef = useDialogA11y({ isOpen, onClose });
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[80vh] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100">
           <div className="flex items-center gap-3">
@@ -99,11 +101,11 @@ export default function HistoryModal({ isOpen, onClose, actionPlanId, actionPlan
               </p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

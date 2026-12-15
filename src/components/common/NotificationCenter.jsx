@@ -370,7 +370,7 @@ export default function NotificationCenter({ onNotificationClick }) {
               <p className={`text-sm leading-snug ${tier.titleColor}`}>
                 {notification.title || config.label}
               </p>
-              <span className="text-[10px] text-gray-400 flex-shrink-0 mt-0.5">
+              <span className="text-xs text-gray-500 flex-shrink-0 mt-0.5">
                 {formatRelativeTime(notification.created_at)}
               </span>
             </div>
@@ -407,7 +407,7 @@ export default function NotificationCenter({ onNotificationClick }) {
           
           {/* Unread badge */}
           {unreadCount > 0 && (
-            <span className={`absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center px-1 text-[10px] font-bold text-white bg-red-500 rounded-full ${hasNewNotification ? 'animate-pulse' : ''}`}>
+            <span className={`absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] flex items-center justify-center px-1 text-xs font-bold text-white bg-red-500 rounded-full ${hasNewNotification ? 'animate-pulse' : ''}`}>
               {unreadCount > 99 ? '99+' : unreadCount}
             </span>
           )}
@@ -479,10 +479,10 @@ export default function NotificationCenter({ onNotificationClick }) {
               /* Empty State */
               <div className="flex flex-col items-center justify-center py-16 px-4">
                 <div className="w-14 h-14 bg-gray-100 rounded-full flex items-center justify-center mb-3">
-                  <Inbox className="w-7 h-7 text-gray-400" />
+                  <Inbox className="w-7 h-7 text-gray-500" />
                 </div>
                 <p className="text-gray-600 font-medium text-sm">You're all caught up!</p>
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   {activeTab === 'mentions' ? 'No mentions yet' : 'No notifications'}
                 </p>
               </div>
@@ -496,7 +496,7 @@ export default function NotificationCenter({ onNotificationClick }) {
           {/* Footer */}
           {filteredNotifications.length > 0 && (
             <div className="px-4 py-2.5 border-t border-gray-100 bg-gray-50/50">
-              <p className="text-xs text-gray-400 text-center">
+              <p className="text-xs text-gray-500 text-center">
                 {filteredNotifications.length} notification{filteredNotifications.length !== 1 ? 's' : ''}
               </p>
             </div>

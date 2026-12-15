@@ -43,11 +43,11 @@ export default function ConfirmDialog({
       {/* Dialog */}
       <div className="relative bg-white rounded-xl shadow-2xl max-w-md w-full mx-4 animate-scale-in">
         {/* Close button */}
-        <button
+        <button aria-label="Close"
           onClick={onClose}
-          className="absolute top-4 right-4 p-1 text-gray-400 hover:text-gray-600 transition-colors"
+          className="absolute top-4 right-4 p-1 text-gray-500 hover:text-gray-600 transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="p-6">

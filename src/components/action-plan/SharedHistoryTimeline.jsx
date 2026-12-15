@@ -224,7 +224,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
               </>
             )}
           </div>
-          <span className="text-xs text-gray-400 whitespace-nowrap">
+          <span className="text-xs text-gray-500 whitespace-nowrap">
             {formatDate(item.created_at)}
           </span>
         </div>
@@ -278,7 +278,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                 <span className="px-2 py-0.5 bg-gray-200 text-gray-600 rounded">
                   {item.previous_value.status || item.previous_value.submission_status || 'Unknown'}
                 </span>
-                <span className="text-gray-400">→</span>
+                <span className="text-gray-500">→</span>
                 <span className={`px-2 py-0.5 rounded ${item.change_type === 'REVISION_REQUESTED'
                   ? 'bg-amber-100 text-amber-700'
                   : item.change_type === 'APPROVED'
@@ -307,7 +307,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                   item.previous_value.attention_level === 'Leader' ? 'Leader' :
                     item.previous_value.attention_level || 'Standard'}
               </span>
-              <span className="text-gray-400">→</span>
+              <span className="text-gray-500">→</span>
               <span className={`px-2 py-0.5 rounded ${item.new_value.attention_level === 'Management_BOD' ? 'bg-red-100 text-red-700' :
                 item.new_value.attention_level === 'Leader' ? 'bg-amber-100 text-amber-700' :
                   'bg-gray-200 text-gray-600'
@@ -387,7 +387,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                   <span className="px-2 py-0.5 bg-gray-200 text-gray-600 rounded">
                     {item.previous_value.status}
                   </span>
-                  <span className="text-gray-400">→</span>
+                  <span className="text-gray-500">→</span>
                   <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded font-medium">
                     🚨 Escalated
                   </span>
@@ -465,7 +465,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
               <span className="px-2 py-0.5 bg-gray-200 text-gray-600 rounded">
                 {item.previous_value.month}{item.previous_value.year !== item.new_value.year ? ` ${item.previous_value.year}` : ''}
               </span>
-              <span className="text-gray-400">→</span>
+              <span className="text-gray-500">→</span>
               <span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 rounded font-medium">
                 {item.new_value.month} {item.new_value.year}
               </span>
@@ -483,7 +483,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
                   item.previous_value.resolution_type === 'dropped' ? 'Drop/Cancel' :
                     'None'}
               </span>
-              <span className="text-gray-400">→</span>
+              <span className="text-gray-500">→</span>
               <span className={`px-2 py-0.5 rounded font-medium ${item.new_value.resolution_type === 'carried_over' ? 'bg-blue-100 text-blue-700' :
                 item.new_value.resolution_type === 'dropped' ? 'bg-red-100 text-red-700' :
                   'bg-gray-200 text-gray-600'
@@ -500,7 +500,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
             <>
               <div className="flex items-center gap-2 text-xs">
                 <span className="px-2 py-0.5 bg-gray-200 text-gray-600 rounded">Locked</span>
-                <span className="text-gray-400">→</span>
+                <span className="text-gray-500">→</span>
                 <span className="px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Pending Approval</span>
               </div>
               {item.new_value.unlock_reason && (
@@ -517,7 +517,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
             <>
               <div className="flex items-center gap-2 text-xs">
                 <span className="px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Pending</span>
-                <span className="text-gray-400">→</span>
+                <span className="text-gray-500">→</span>
                 <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded">Approved</span>
               </div>
               {item.new_value.approved_until && (
@@ -533,7 +533,7 @@ function TimelineItem({ item, index, isFirst, accentColor = 'blue' }) {
           {item.change_type === 'UNLOCK_REJECTED' && (
             <div className="flex items-center gap-2 text-xs">
               <span className="px-2 py-0.5 bg-amber-100 text-amber-700 rounded">Pending</span>
-              <span className="text-gray-400">→</span>
+              <span className="text-gray-500">→</span>
               <span className="px-2 py-0.5 bg-red-100 text-red-700 rounded">Rejected</span>
             </div>
           )}
@@ -574,7 +574,7 @@ export default function SharedHistoryTimeline({
       <div className="text-center py-12">
         <EmptyIcon className="w-12 h-12 text-gray-300 mx-auto mb-3" />
         <p className="text-gray-500">{emptyMessage}</p>
-        <p className="text-sm text-gray-400 mt-1">{emptySubMessage}</p>
+        <p className="text-sm text-gray-500 mt-1">{emptySubMessage}</p>
       </div>
     );
   }

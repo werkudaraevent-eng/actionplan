@@ -1,9 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  --blue-primary: #02378D;
-  --blue-dark: #012a6b;
-  --blue-light: #1e40af;
+/* Brand colours. Use them as Tailwind classes: bg-brand, text-brand, ring-brand/20. */
+@theme {
+  --color-brand: #02378D;
+  --color-brand-dark: #012a6b;
+}
+
+/* Every enabled control shows the pointer; disabled ones show that they are off.
+   Tailwind's preflight resets buttons to the default arrow. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="menuitem"],
+  [role="option"],
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 /* Prevent horizontal overflow on body */

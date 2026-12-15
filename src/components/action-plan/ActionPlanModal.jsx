@@ -17,6 +17,7 @@ import { fetchDropPolicySettings, isDropApprovalRequired } from '../../utils/res
 import EvidenceManager from './EvidenceManager';
 import CompletionRequirementsHint from './CompletionRequirementsHint';
 import SubsidiaryBanner from '../common/SubsidiaryBanner';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, editData, departmentCode, staffMode = false, onRecall }) {
   const { profile, isAdmin, isExecutive, isLeader, departmentCode: userDeptCode } = useAuth();
@@ -905,19 +906,17 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
     onClose();
   }, [cleanupStagedFiles, onClose]);
 
-  // ESC key handler — intercepts browser default to prevent unguarded closure
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        e.stopPropagation();
-        handleModalClose();
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, handleModalClose]);
+  // Escape goes through handleModalClose, so unsaved changes still ask first.
+  // The two confirm dialogs sit on top and take Escape while they are open.
+  const dialogRef = useDialogA11y({ isOpen, onClose: handleModalClose });
+  const duplicateDialogRef = useDialogA11y({
+    isOpen: isOpen && showDuplicateConfirm && Boolean(duplicateWarning),
+    onClose: () => setShowDuplicateConfirm(false),
+  });
+  const discardDialogRef = useDialogA11y({
+    isOpen: isOpen && showDiscardWarning,
+    onClose: () => setShowDiscardWarning(false),
+  });
 
   if (!isOpen) return null;
 
@@ -1263,7 +1262,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
 
   return (
     <div className="fixed inset-0 bg-black/30 flex items-center justify-center z-[10002] p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col ring-1 ring-black/10">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col ring-1 ring-black/10">
         {/* STICKY HEADER */}
         <div className="p-6 border-b border-gray-100 shrink-0">
           <div className="flex items-center justify-between">
@@ -1272,8 +1271,8 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                 ? (isSubmissionMode ? 'Update Status & Evidence' : 'Edit Action Plan')
                 : 'Add New Action Plan'}
             </h2>
-            <button onClick={handleModalClose} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-              <X className="w-5 h-5 text-gray-500" />
+            <button aria-label="Close" onClick={handleModalClose} className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+              <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
             </button>
           </div>
           {/* Submission Mode Indicator */}
@@ -1640,7 +1639,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               {/* Optional child scope */}
               {divisionSettings.division_hierarchy_enabled && (
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Division <span className="text-xs text-gray-400 font-normal">(Optional)</span></label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Division <span className="text-xs text-gray-500 font-normal">(Optional)</span></label>
                   <select
                     value={formData.division_id || ''}
                     onChange={(event) => setFormData({ ...formData, division_id: event.target.value })}
@@ -1875,19 +1874,19 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     /* Multi-select mode: Checkbox list */
                     <div className={`w-full border border-gray-300 rounded-lg overflow-hidden ${!formData.department_code ? 'bg-gray-50' : ''}`}>
                       {!formData.department_code ? (
-                        <p className="px-3 py-2 text-sm text-gray-400">Select department first</p>
+                        <p className="px-3 py-2 text-sm text-gray-500">Select department first</p>
                       ) : loadingStaff ? (
-                        <p className="px-3 py-2 text-sm text-gray-400 flex items-center gap-2">
+                        <p className="px-3 py-2 text-sm text-gray-500 flex items-center gap-2">
                           <Loader2 className="w-4 h-4 animate-spin" /> Loading...
                         </p>
                       ) : filteredStaff.length === 0 ? (
-                        <p className="px-3 py-2 text-sm text-gray-400">No staff in this dept</p>
+                        <p className="px-3 py-2 text-sm text-gray-500">No staff in this dept</p>
                       ) : (
                         <div className="max-h-40 overflow-y-auto">
                           {filteredStaff.map((staff) => (
                             <label
                               key={staff.id}
-                              className={`flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-blue-50 text-sm transition-colors ${(formData.pic_ids || []).includes(staff.id) ? 'bg-blue-50 text-[#02378D]' : 'text-gray-700'
+                              className={`flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-blue-50 text-sm transition-colors ${(formData.pic_ids || []).includes(staff.id) ? 'bg-blue-50 text-brand' : 'text-gray-700'
                                 }`}
                             >
                               <input
@@ -1905,9 +1904,9 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                               <span>{staff.full_name}</span>
                               {staff.role === 'leader' && <span className="text-xs text-blue-700">(Leader)</span>}
                               {staff.isPrimary ? (
-                                <span className="text-xs text-gray-400">Primary</span>
+                                <span className="text-xs text-gray-500">Primary</span>
                               ) : staff.isSecondary ? (
-                                <span className="text-xs text-gray-400">Access Rights</span>
+                                <span className="text-xs text-gray-500">Access Rights</span>
                               ) : null}
                             </label>
                           ))}
@@ -1925,7 +1924,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <select
                         value={(formData.pic_ids || [])[0] || ''}
                         onChange={(e) => setFormData({ ...formData, pic_ids: e.target.value ? [e.target.value] : [] })}
-                        className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${!formData.department_code ? 'bg-gray-50 text-gray-400' : ''}`}
+                        className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${!formData.department_code ? 'bg-gray-50 text-gray-500' : ''}`}
                         required
                         disabled={!formData.department_code || loadingStaff}
                       >
@@ -1947,7 +1946,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                         ))}
                       </select>
                       {loadingStaff && (
-                        <Loader2 className="absolute right-8 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 animate-spin" />
+                        <Loader2 className="absolute right-8 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 animate-spin" />
                       )}
                     </>
                   )}
@@ -1963,17 +1962,17 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               {/* Row 5c: Support / Contributors (Optional Multi-select) */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Contributors / Support <span className="text-xs text-gray-400 font-normal">(Optional)</span>
+                  Contributors / Support <span className="text-xs text-gray-500 font-normal">(Optional)</span>
                 </label>
                 <div className={`w-full border border-gray-300 rounded-lg overflow-hidden ${!formData.department_code ? 'bg-gray-50' : ''}`}>
                   {!formData.department_code ? (
-                    <p className="px-3 py-2 text-sm text-gray-400">Select department first</p>
+                    <p className="px-3 py-2 text-sm text-gray-500">Select department first</p>
                   ) : loadingStaff ? (
-                    <p className="px-3 py-2 text-sm text-gray-400 flex items-center gap-2">
+                    <p className="px-3 py-2 text-sm text-gray-500 flex items-center gap-2">
                       <Loader2 className="w-4 h-4 animate-spin" /> Loading...
                     </p>
                   ) : filteredStaff.length === 0 ? (
-                    <p className="px-3 py-2 text-sm text-gray-400">No staff available</p>
+                    <p className="px-3 py-2 text-sm text-gray-500">No staff available</p>
                   ) : (
                     <div className="max-h-32 overflow-y-auto">
                       {filteredStaff
@@ -2312,10 +2311,10 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                             <div className="flex items-center gap-2 text-xs text-gray-500 mb-1">
                               {/* Type badge */}
                               {isBlockerReport && (
-                                <span className="px-1.5 py-0.5 bg-red-100 text-red-700 rounded text-[10px] font-semibold">BLOCKER</span>
+                                <span className="px-1.5 py-0.5 bg-red-100 text-red-700 rounded text-xs font-semibold">BLOCKER</span>
                               )}
                               {isBlockerResolved && (
-                                <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded text-[10px] font-semibold">RESOLVED</span>
+                                <span className="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 rounded text-xs font-semibold">RESOLVED</span>
                               )}
                               <span className="font-medium text-gray-700">
                                 {log.profiles?.full_name || (log.user_id ? 'Unknown User' : 'System Auto-Process')}
@@ -2755,7 +2754,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
       {showDuplicateConfirm && duplicateWarning && (
         <div className="fixed inset-0 z-[10003] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => setShowDuplicateConfirm(false)} />
-          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md ring-1 ring-black/10 animate-in fade-in zoom-in-95 duration-200">
+          <div ref={duplicateDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none relative bg-white rounded-2xl shadow-2xl w-full max-w-md ring-1 ring-black/10 animate-in fade-in zoom-in-95 duration-200">
             <div className="p-6 pb-2">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0">
@@ -2811,7 +2810,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
           <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => setShowDiscardWarning(false)} />
 
           {/* Dialog */}
-          <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md ring-1 ring-black/10 animate-in fade-in zoom-in-95 duration-200">
+          <div ref={discardDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none relative bg-white rounded-2xl shadow-2xl w-full max-w-md ring-1 ring-black/10 animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="p-6 pb-2">
               <div className="flex items-center gap-3">

@@ -29,7 +29,7 @@ const CustomTooltip = ({ active, payload, label, mode = 'score' }) => {
         {/* Volume context - always show X of Y */}
         {data.total != null && (
           <div className="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
-            <span className="text-xs text-gray-400">Volume:</span>
+            <span className="text-xs text-gray-500">Volume:</span>
             <span className="text-xs font-semibold text-gray-700">
               {isScoreMode 
                 ? `${data.graded || 0} of ${data.total} graded`
@@ -107,7 +107,7 @@ export default function PerformanceChart({ data, title, subtitle, xKey = 'name',
             {subtitle && <p className="text-xs font-medium text-gray-500 mt-1 mb-4">{subtitle}</p>}
           </>
         )}
-        <div className="h-64 flex items-center justify-center text-gray-400">
+        <div className="h-64 flex items-center justify-center text-gray-500">
           No data available
         </div>
       </div>
@@ -187,7 +187,7 @@ export default function PerformanceChart({ data, title, subtitle, xKey = 'name',
       )}
       
       {needsScroll && (
-        <p className="text-xs text-gray-400 mb-2 flex items-center gap-1">
+        <p className="text-xs text-gray-500 mb-2 flex items-center gap-1">
           <span>←</span> Scroll to see all {data.length} items <span>→</span>
         </p>
       )}

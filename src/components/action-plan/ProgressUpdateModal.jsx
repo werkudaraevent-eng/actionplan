@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, ArrowRight, Loader2, MessageSquare } from 'lucide-react';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 /**
  * ProgressUpdateModal - Requires progress note when changing status to "On Progress"
@@ -18,6 +19,7 @@ export default function ProgressUpdateModal({
   const [progressNote, setProgressNote] = useState('');
   const [error, setError] = useState('');
 
+  const dialogRef = useDialogA11y({ isOpen: isOpen && Boolean(plan), onClose: () => handleClose(), disabled: isLoading });
   if (!isOpen || !plan) return null;
 
   const handleConfirm = () => {
@@ -46,19 +48,19 @@ export default function ProgressUpdateModal({
       />
       
       {/* Modal */}
-      <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none relative bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden">
         {/* Header */}
         <div className="bg-blue-600 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <MessageSquare className="w-5 h-5 text-white" />
             <h2 className="text-lg font-semibold text-white">Progress Update Required</h2>
           </div>
-          <button 
+          <button aria-label="Close" 
             onClick={handleClose} 
             disabled={isLoading}
             className="text-white/80 hover:text-white transition-colors disabled:opacity-50"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -69,7 +71,7 @@ export default function ProgressUpdateModal({
             <span className="px-3 py-1 rounded-full text-xs font-medium bg-gray-200 text-gray-700">
               {plan.status || 'Open'}
             </span>
-            <ArrowRight className="w-4 h-4 text-gray-400" />
+            <ArrowRight className="w-4 h-4 text-gray-500" />
             <span className="px-3 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-700">
               {targetStatus}
             </span>

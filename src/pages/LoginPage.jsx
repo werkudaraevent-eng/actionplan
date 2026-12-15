@@ -156,7 +156,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left Panel — Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-[#02378D] relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-brand relative overflow-hidden">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-20 left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
@@ -221,7 +221,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden text-center mb-8">
-            <div className="w-14 h-14 bg-[#02378D] rounded-xl flex items-center justify-center mx-auto mb-3">
+            <div className="w-14 h-14 bg-brand rounded-xl flex items-center justify-center mx-auto mb-3">
               <Building2 className="w-8 h-8 text-white" />
             </div>
             <h1 className="text-xl font-bold text-gray-900">Werkudara Group</h1>
@@ -282,12 +282,12 @@ export default function LoginPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
                   <div className="relative">
-                    <Mail className={`absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 ${isLocked ? 'text-gray-300' : 'text-gray-400'}`} />
+                    <Mail className={`absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 ${isLocked ? 'text-gray-300' : 'text-gray-500'}`} />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-[#02378D]/20 focus:border-[#02378D] transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-4 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder={isLocked ? 'Login disabled' : 'you@werkudara.com'}
                       required
                       disabled={loading || isLocked}
@@ -301,19 +301,19 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={enterRecoveryMode}
-                      className={`text-xs font-medium ${isLocked ? 'text-gray-400 cursor-not-allowed' : 'text-[#02378D] hover:text-blue-900'}`}
+                      className={`text-xs font-medium ${isLocked ? 'text-gray-500 cursor-not-allowed' : 'text-brand hover:text-blue-900'}`}
                       disabled={isLocked}
                     >
                       Forgot password?
                     </button>
                   </div>
                   <div className="relative">
-                    <Lock className={`absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 ${isLocked ? 'text-gray-300' : 'text-gray-400'}`} />
+                    <Lock className={`absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 ${isLocked ? 'text-gray-300' : 'text-gray-500'}`} />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-[#02378D]/20 focus:border-[#02378D] transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-400 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
+                      className={`w-full pl-10 pr-10 py-2.5 border rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors ${isLocked ? 'bg-gray-100 border-gray-200 text-gray-500 cursor-not-allowed' : error ? 'border-red-300' : 'border-gray-300'}`}
                       placeholder="Enter your password"
                       required
                       disabled={loading || isLocked}
@@ -321,8 +321,9 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                      tabIndex={-1}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-pressed={showPassword}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -334,7 +335,7 @@ export default function LoginPage() {
                   disabled={loading || isLocked}
                   className={`w-full py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center justify-center gap-2 ${isLocked
                     ? 'bg-gray-200 text-gray-500 cursor-not-allowed'
-                    : 'bg-[#02378D] text-white hover:bg-blue-900 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed'
+                    : 'bg-brand text-white hover:bg-blue-900 active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed'
                   }`}
                 >
                   {isLocked ? (
@@ -354,12 +355,12 @@ export default function LoginPage() {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400" />
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-500" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-[#02378D]/20 focus:border-[#02378D] transition-colors"
+                      className="w-full pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-brand/20 focus:border-brand transition-colors"
                       placeholder="you@werkudara.com"
                       required
                       disabled={loading}
@@ -370,7 +371,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 bg-[#02378D] text-white rounded-lg font-semibold text-sm hover:bg-blue-900 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-brand text-white rounded-lg font-semibold text-sm hover:bg-blue-900 active:scale-[0.98] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</>
@@ -395,7 +396,7 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={exitRecoveryMode}
-                className="w-full py-2.5 bg-[#02378D] text-white rounded-lg font-semibold text-sm hover:bg-blue-900 transition-all flex items-center justify-center gap-2"
+                className="w-full py-2.5 bg-brand text-white rounded-lg font-semibold text-sm hover:bg-blue-900 transition-all flex items-center justify-center gap-2"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back to Login
@@ -404,7 +405,7 @@ export default function LoginPage() {
           </div>
 
           {/* Footer info */}
-          <p className="text-center text-xs text-gray-400 mt-6">
+          <p className="text-center text-xs text-gray-500 mt-6">
             Contact your administrator for account access
           </p>
         </div>

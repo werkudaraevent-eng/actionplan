@@ -14,6 +14,7 @@ import {
   resolveAndSubmitReport,
 } from '../../utils/resolutionWizardUtils';
 import { checkCarryOverDuplicate, getNextMonthYear } from '../../utils/carryOverDuplicateCheck';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 /**
  * Resolution Wizard Modal — forces leaders to decide the fate of every
@@ -127,6 +128,11 @@ export default function ResolutionWizardModal({
       .finally(() => setLoadingSettings(false));
   }, [isOpen, items]);
 
+  const dialogRef = useDialogA11y({ isOpen, onClose, disabled: submitting });
+  const duplicateDialogRef = useDialogA11y({
+    isOpen: isOpen && showDuplicateConfirm,
+    onClose: () => setShowDuplicateConfirm(false),
+  });
   if (!isOpen) return null;
 
   const allDecided = visibleItems.length > 0 && visibleItems.every(item => !!decisions[item.id]);
@@ -349,7 +355,7 @@ export default function ResolutionWizardModal({
   if (step === 'CONFIRM') {
     return (
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-        <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+        <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden animate-in fade-in zoom-in-95 duration-300">
           <div className="p-8 text-center">
             {/* Success Icon */}
             <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center shadow-lg">
@@ -359,7 +365,7 @@ export default function ResolutionWizardModal({
             <h2 className="text-2xl font-bold text-gray-800 mb-2">Ready to Submit {month} Report?</h2>
 
             <div className="bg-blue-50 border border-blue-100 rounded-xl p-4 mb-6">
-              <p className="text-[#02378D] font-medium mb-1">Great work!</p>
+              <p className="text-brand font-medium mb-1">Great work!</p>
               <p className="text-blue-800 text-sm">All outstanding items have been resolved.</p>
             </div>
 
@@ -400,7 +406,7 @@ export default function ResolutionWizardModal({
   return (
     <>
       <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-        <div className="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
+        <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col">
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-amber-200 bg-amber-50 rounded-t-xl">
             <div className="flex items-center gap-3">
@@ -415,8 +421,8 @@ export default function ResolutionWizardModal({
               </div>
             </div>
             {/* Close only allowed in Standalone mode or via explicit Cancel button */}
-            <button onClick={onClose} disabled={submitting} className="p-2 hover:bg-amber-100 rounded-lg transition-colors">
-              <X className="w-5 h-5 text-gray-500" />
+            <button aria-label="Close" onClick={onClose} disabled={submitting} className="p-2 hover:bg-amber-100 rounded-lg transition-colors">
+              <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
             </button>
           </div>
 
@@ -465,7 +471,7 @@ export default function ResolutionWizardModal({
                             {coLabel && (
                               <span className="px-2 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-700">{coLabel}</span>
                             )}
-                            {(item.legacy_pic_text || item.pic) && <span className="text-xs text-gray-400">PIC: {item.legacy_pic_text || item.pic}</span>}
+                            {(item.legacy_pic_text || item.pic) && <span className="text-xs text-gray-500">PIC: {item.legacy_pic_text || item.pic}</span>}
                           </div>
                         </div>
                       </div>
@@ -541,7 +547,7 @@ export default function ResolutionWizardModal({
                                 </span>
                               </button>
                             ) : (
-                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-400 border border-gray-200">
+                              <div className="flex-1 flex items-center gap-2 px-3 py-2 rounded-lg text-sm bg-gray-100 text-gray-500 border border-gray-200">
                                 <Ban className="w-4 h-4" />
                                 Carry-over limit reached
                               </div>
@@ -650,7 +656,7 @@ export default function ResolutionWizardModal({
       {/* Carry-over duplicate confirmation modal */}
       {showDuplicateConfirm && (
         <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
+          <div ref={duplicateDialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl max-w-md w-full mx-4 p-6">
             <div className="flex items-start gap-3">
               <div className="p-2 bg-amber-100 rounded-full shrink-0">
                 <AlertTriangle className="w-5 h-5 text-amber-600" />
@@ -746,7 +752,7 @@ export default function ResolutionWizardModal({
                   rows={3}
                   className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-rose-500 focus:border-rose-500 resize-none"
                 />
-                <p className="text-xs text-gray-400 mt-1">{dropReason.trim().length}/5 characters minimum</p>
+                <p className="text-xs text-gray-500 mt-1">{dropReason.trim().length}/5 characters minimum</p>
               </div>
 
               <div className="p-3 bg-amber-50 rounded-lg border border-amber-200 text-xs text-amber-700">

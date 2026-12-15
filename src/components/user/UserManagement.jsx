@@ -52,16 +52,16 @@ function AdditionalDeptsBadge({ departments, getDeptName }) {
   return (
     <span
       ref={badgeRef}
-      className="relative inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-800 border border-blue-200 cursor-help"
+      className="relative inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-200 cursor-help"
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
     >
       +{departments.length}
       <PortalTooltip triggerRef={badgeRef} visible={showTooltip}>
-        <span className="font-semibold text-gray-300 text-[10px] uppercase tracking-wider mb-1">Additional Access</span>
+        <span className="font-semibold text-gray-300 text-xs uppercase tracking-wider mb-1">Additional Access</span>
         {departments.map(code => (
           <span key={code} className="flex items-center gap-1.5 py-0.5">
-            <span className="font-mono text-[10px] text-blue-300">{code}</span>
+            <span className="font-mono text-xs text-blue-300">{code}</span>
             <span className="text-gray-300">{getDeptName(code)}</span>
           </span>
         ))}
@@ -625,7 +625,7 @@ export default function UserManagement({ initialFilter = '' }) {
       <td className="px-6 py-4">
         {showCompany ? (
           <div className="flex items-center gap-1.5">
-            <Building2 className="w-3.5 h-3.5 text-gray-400" />
+            <Building2 className="w-3.5 h-3.5 text-gray-500" />
             <span className="text-sm text-gray-600">{user.company?.name || 'Unassigned'}</span>
           </div>
         ) : (
@@ -639,7 +639,7 @@ export default function UserManagement({ initialFilter = '' }) {
             {/* The profile still points at a retired department; it moves on next sign-in. */}
             {user.department_code && archivedDeptCodes.has(user.department_code) && (
               <span
-                className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-medium"
+                className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium"
                 title="This department was archived. The profile moves to its new scope the next time this user signs in."
               >
                 Archived
@@ -663,13 +663,13 @@ export default function UserManagement({ initialFilter = '' }) {
                 {divisionByUser.get(user.id).code}
               </span>
               {divisionByUser.get(user.id).membership_role === 'division_leader' && (
-                <span className="text-[10px] font-medium text-indigo-700">Leader</span>
+                <span className="text-xs font-medium text-indigo-700">Leader</span>
               )}
               {/* A restricted leader looks identical to an unrestricted one otherwise,
                   and the difference decides what they can see. */}
               {user.division_scoped_access === true && (
                 <span
-                  className="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-medium"
+                  className="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 text-xs font-medium"
                   title="Dibatasi ke divisi ini — tidak melihat divisi lain di departemennya."
                 >
                   Divisi saja
@@ -677,7 +677,7 @@ export default function UserManagement({ initialFilter = '' }) {
               )}
             </span>
           ) : (
-            <span className="text-sm text-gray-400">Department level</span>
+            <span className="text-sm text-gray-500">Department level</span>
           )}
         </td>
       )}
@@ -761,7 +761,7 @@ export default function UserManagement({ initialFilter = '' }) {
               <div className="flex flex-col sm:flex-row gap-3">
                 {/* Text Search */}
                 <div className="relative flex-1 max-w-md">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -777,6 +777,7 @@ export default function UserManagement({ initialFilter = '' }) {
                   <select
                     value={selectedDept}
                     onChange={(e) => setSelectedDept(e.target.value)}
+                    aria-label="Department"
                     className={`px-3 py-2.5 border rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${selectedDept !== 'All'
                       ? 'border-blue-600 bg-blue-50 text-blue-800'
                       : 'border-gray-200 text-gray-700'
@@ -792,7 +793,7 @@ export default function UserManagement({ initialFilter = '' }) {
                   {selectedDept !== 'All' && (
                     <button
                       onClick={() => setSelectedDept('All')}
-                      className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
+                      className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
                       title="Clear filter"
                     >
                       <X className="w-4 h-4" />
@@ -807,6 +808,7 @@ export default function UserManagement({ initialFilter = '' }) {
                     <select
                       value={selectedDivision}
                       onChange={(e) => setSelectedDivision(e.target.value)}
+                      aria-label="Division"
                       className={`px-3 py-2.5 border rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${selectedDivision !== 'All'
                         ? 'border-blue-600 bg-blue-50 text-blue-800'
                         : 'border-gray-200 text-gray-700'
@@ -825,7 +827,7 @@ export default function UserManagement({ initialFilter = '' }) {
                     {selectedDivision !== 'All' && (
                       <button
                         onClick={() => setSelectedDivision('All')}
-                        className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
+                        className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
                         title="Clear filter"
                       >
                         <X className="w-4 h-4" />
@@ -840,6 +842,7 @@ export default function UserManagement({ initialFilter = '' }) {
                   <select
                     value={selectedRole}
                     onChange={(e) => setSelectedRole(e.target.value)}
+                    aria-label="Role"
                     className={`px-3 py-2.5 border rounded-lg text-sm font-medium focus:ring-2 focus:ring-blue-600 focus:border-blue-600 ${selectedRole !== 'All Roles'
                       ? 'border-blue-600 bg-blue-50 text-blue-800'
                       : 'border-gray-200 text-gray-700'
@@ -854,7 +857,7 @@ export default function UserManagement({ initialFilter = '' }) {
                   {selectedRole !== 'All Roles' && (
                     <button
                       onClick={() => setSelectedRole('All Roles')}
-                      className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
+                      className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg"
                       title="Clear filter"
                     >
                       <X className="w-4 h-4" />
@@ -862,7 +865,7 @@ export default function UserManagement({ initialFilter = '' }) {
                   )}
                 </div>
               </div>
-              <p className="text-xs text-gray-400 mt-2">
+              <p className="text-xs text-gray-500 mt-2">
                 {filteredUsers.length} of {users.length} users
                 {selectedDept !== 'All' && (
                   <span className="ml-2 px-2 py-0.5 bg-blue-100 text-blue-800 rounded-full">

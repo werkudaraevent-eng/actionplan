@@ -4,6 +4,7 @@ import * as XLSX from 'xlsx';
 import { supabase } from '../../lib/supabase';
 import { useToast } from '../common/Toast';
 import { useCompanyContext } from '../../context/CompanyContext';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 const BATCH_SIZE = 20; // Process 20 rows at a time
 
@@ -22,6 +23,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
   const [progress, setProgress] = useState(0);
   const [results, setResults] = useState({ success: 0, failed: 0, errors: [] });
 
+  const dialogRef = useDialogA11y({ isOpen, onClose: () => handleClose(), disabled: processing });
   if (!isOpen) return null;
 
   // Handle drag events
@@ -273,7 +275,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-xl max-h-[85vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-2xl shadow-xl w-full max-w-xl max-h-[85vh] flex flex-col">
         {/* Header */}
         <div className="p-6 border-b border-gray-100 shrink-0 bg-white rounded-t-2xl">
           <div className="flex items-center justify-between">
@@ -286,8 +288,8 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                 <p className="text-sm text-gray-500">Update any column via Excel/CSV</p>
               </div>
             </div>
-            <button onClick={handleClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-              <X className="w-5 h-5 text-gray-500" />
+            <button aria-label="Close" onClick={handleClose} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+              <X className="w-5 h-5 text-gray-500" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -340,7 +342,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                     onChange={handleFileInput}
                     className="hidden"
                   />
-                  <Upload className="w-10 h-10 text-gray-400 mx-auto mb-3" />
+                  <Upload className="w-10 h-10 text-gray-500 mx-auto mb-3" />
                   {file ? (
                     <div>
                       <p className="text-sm text-purple-600 font-medium">{file.name}</p>
@@ -349,7 +351,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                   ) : (
                     <>
                       <p className="text-sm text-gray-600">Drag & drop your file here</p>
-                      <p className="text-xs text-gray-400 mt-1">Supports .xlsx, .xls, .csv</p>
+                      <p className="text-xs text-gray-500 mt-1">Supports .xlsx, .xls, .csv</p>
                     </>
                   )}
                 </div>
@@ -394,7 +396,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                             <th key={col} className="px-3 py-2 text-left font-semibold text-gray-600">{col}</th>
                           ))}
                           {columnsToUpdate.length > 3 && (
-                            <th className="px-3 py-2 text-left font-semibold text-gray-400">+{columnsToUpdate.length - 3} more</th>
+                            <th className="px-3 py-2 text-left font-semibold text-gray-500">+{columnsToUpdate.length - 3} more</th>
                           )}
                         </tr>
                       </thead>
@@ -410,7 +412,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                               </td>
                             ))}
                             {columnsToUpdate.length > 3 && (
-                              <td className="px-3 py-2 text-gray-400">...</td>
+                              <td className="px-3 py-2 text-gray-500">...</td>
                             )}
                           </tr>
                         ))}
@@ -499,7 +501,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
         {/* Footer */}
         <div className="p-4 border-t border-gray-100 bg-gray-50/80 rounded-b-2xl shrink-0">
           {step === 1 && (
-            <p className="text-xs text-center text-gray-400">
+            <p className="text-xs text-center text-gray-500">
               Upload a file to continue
             </p>
           )}

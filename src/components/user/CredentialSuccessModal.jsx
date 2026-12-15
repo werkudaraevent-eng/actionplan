@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { CheckCircle2, Copy, Check, Mail, Key, ShieldCheck } from 'lucide-react';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 export default function CredentialSuccessModal({ isOpen, onClose, credentials }) {
   const [copiedField, setCopiedField] = useState(null);
 
+  const dialogRef = useDialogA11y({ isOpen: isOpen && Boolean(credentials), onClose });
   if (!isOpen || !credentials) return null;
 
   const handleCopy = async (text, field) => {
@@ -25,7 +27,7 @@ export default function CredentialSuccessModal({ isOpen, onClose, credentials })
       />
       
       {/* Modal */}
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         {/* Success Header */}
         <div className="bg-gradient-to-br from-emerald-500 to-blue-700 px-6 py-8 text-center">
           <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4 animate-bounce">
@@ -62,7 +64,7 @@ export default function CredentialSuccessModal({ isOpen, onClose, credentials })
                 </div>
                 <button
                   onClick={() => handleCopy(credentials.email, 'email')}
-                  className="p-2 text-slate-400 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+                  className="p-2 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
                   title="Copy email"
                 >
                   {copiedField === 'email' ? (
@@ -113,7 +115,7 @@ export default function CredentialSuccessModal({ isOpen, onClose, credentials })
           </div>
 
           {/* Security Note */}
-          <p className="text-xs text-gray-400 mt-4 text-center">
+          <p className="text-xs text-gray-500 mt-4 text-center">
             The user should change their password after first login.
           </p>
         </div>

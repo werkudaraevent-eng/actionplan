@@ -88,7 +88,7 @@ export default function ChangelogPage() {
       </div>
 
       {/* Footer */}
-      <div className="mt-12 text-center text-sm text-gray-400">
+      <div className="mt-12 text-center text-sm text-gray-500">
         Werkudara Group Action Plan Tracker
       </div>
       </div>

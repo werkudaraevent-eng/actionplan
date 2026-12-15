@@ -10,13 +10,14 @@ function SortDropdown({ value, onChange }) {
       <select 
         value={value} 
         onChange={(e) => onChange(e.target.value)}
+        aria-label="Sort order"
         className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-500 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-600"
       >
         <option value="high-low">↓ Highest</option>
         <option value="low-high">↑ Lowest</option>
         <option value="a-z">A → Z</option>
       </select>
-      <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-400 pointer-events-none" />
+      <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
     </div>
   );
 }
@@ -118,11 +119,11 @@ export default function StrategyComboChart({ plans, isCompletionView = true, sor
               </span>
             </p>
             {isCompletionView ? (
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {data.achieved} of {data.count} plans achieved
               </p>
             ) : (
-              <p className="text-xs text-gray-400 mt-1">
+              <p className="text-xs text-gray-500 mt-1">
                 {data.submitted} graded of {data.count} total
               </p>
             )}
@@ -218,7 +219,7 @@ export default function StrategyComboChart({ plans, isCompletionView = true, sor
         </div>
       </div>
 
-      <p className="text-xs text-gray-400 mt-2 text-center">
+      <p className="text-xs text-gray-500 mt-2 text-center">
         {isCompletionView 
           ? 'Bars show completion rate (achieved ÷ total × 100)'
           : 'Bars show average verification score of graded items'

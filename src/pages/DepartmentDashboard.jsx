@@ -54,19 +54,20 @@ const getBarColor = (value) => {
 };
 
 // Dropdown component for chart dimension switching
-function ChartDropdown({ value, onChange, options, children }) {
+function ChartDropdown({ value, onChange, options, children, label = 'Chart grouping' }) {
   return (
     <div className="relative">
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        aria-label={label}
         className="appearance-none bg-white border border-gray-200 rounded-lg px-3 py-1.5 pr-8 text-xs text-gray-600 font-medium cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
       >
         {children || options.map((opt) => (
           <option key={opt.value} value={opt.value}>{opt.label}</option>
         ))}
       </select>
-      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
+      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500 pointer-events-none" />
     </div>
   );
 }
@@ -92,10 +93,10 @@ const BenchmarkTooltip = ({ active, payload, label, currentYear, comparisonLabel
           {currentYear} {metricLabel}: <span className="font-bold">{currentValue !== null ? `${currentValue}%` : 'No data'}</span>
         </p>
         {metricType === 'score' && data?.graded != null && (
-          <p className="text-xs text-gray-400">{data.graded} graded of {data.total} total</p>
+          <p className="text-xs text-gray-500">{data.graded} graded of {data.total} total</p>
         )}
         {metricType === 'completion' && data?.achieved != null && (
-          <p className="text-xs text-gray-400">{data.achieved} of {data.total} achieved</p>
+          <p className="text-xs text-gray-500">{data.achieved} of {data.total} achieved</p>
         )}
         {compValue !== null && compValue !== undefined && (
           <p className="text-sm text-gray-500 mt-1">
@@ -1130,8 +1131,8 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                 value={selectedYear.toString()}
                 onValueChange={(val) => { setSelectedYear(parseInt(val)); clearDateFilters(); }}
               >
-                <SelectTrigger className="w-[100px] h-9 text-sm bg-white">
-                  <Calendar className="w-3.5 h-3.5 mr-1 text-gray-400" />
+                <SelectTrigger aria-label="Year" className="w-[100px] h-9 text-sm bg-white">
+                  <Calendar className="w-3.5 h-3.5 mr-1 text-gray-500" />
                   <SelectValue placeholder="Year" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1145,7 +1146,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
               {/* Priority Selector (NEW) */}
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-[130px] h-9 text-sm bg-white">
+                <SelectTrigger aria-label="Filter by priority" className="w-[130px] h-9 text-sm bg-white">
                   <SelectValue placeholder="All Priorities" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1195,7 +1196,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
 
               {/* Period Selector */}
               <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
-                <SelectTrigger className="w-[120px] h-9 text-sm bg-white">
+                <SelectTrigger aria-label="Period" className="w-[120px] h-9 text-sm bg-white">
                   <SelectValue placeholder="Period" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1212,7 +1213,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               {selectedPeriod === 'Custom' && (
                 <div className="flex items-center gap-1">
                   <Select value={startMonth} onValueChange={setStartMonth}>
-                    <SelectTrigger className="w-[70px] h-9 text-sm bg-white">
+                    <SelectTrigger aria-label="Start month" className="w-[70px] h-9 text-sm bg-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1221,9 +1222,9 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                       ))}
                     </SelectContent>
                   </Select>
-                  <span className="text-gray-400 text-sm">–</span>
+                  <span className="text-gray-500 text-sm">–</span>
                   <Select value={endMonth} onValueChange={setEndMonth}>
-                    <SelectTrigger className="w-[70px] h-9 text-sm bg-white">
+                    <SelectTrigger aria-label="End month" className="w-[70px] h-9 text-sm bg-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1280,22 +1281,22 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               {selectedCategory !== 'All' && (
                 <span className="px-2 py-1 bg-rose-50 text-rose-700 rounded-full flex items-center gap-1">
                   Priority: {selectedCategory === 'UH' ? 'Ultra High' : selectedCategory === 'H' ? 'High' : selectedCategory === 'M' ? 'Medium' : 'Low'}
-                  <button onClick={clearCategoryFilter} className="hover:text-rose-900"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove priority filter" onClick={clearCategoryFilter} className="hover:text-rose-900"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
               {showDivisionView && selectedDivision !== 'All' && (
                 <span className="px-2 py-1 bg-teal-50 text-teal-700 rounded-full flex items-center gap-1">
                   Division: {selectedDivisionLabel}
-                  <button onClick={() => setSelectedDivision('All')} className="hover:text-teal-900"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove division filter" onClick={() => setSelectedDivision('All')} className="hover:text-teal-900"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
               {selectedPeriod !== 'FY' && (
                 <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full flex items-center gap-1">
                   {selectedPeriod === 'Custom' ? getFilterRangeLabel() : selectedPeriod}
-                  <button onClick={clearDateFilters} className="hover:text-blue-900"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove date filter" onClick={clearDateFilters} className="hover:text-blue-900"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
-              <span className="text-gray-400 ml-auto">{yearFilteredPlans.length} plans</span>
+              <span className="text-gray-500 ml-auto">{yearFilteredPlans.length} plans</span>
             </div>
           )}
         </div>
@@ -1388,7 +1389,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                     <p className="text-gray-500 text-sm font-medium">
                       {breakdownMetric === 'goal_strategy' ? 'Strategy' : 'PIC'} breakdown not available
                     </p>
-                    <p className="text-gray-400 text-xs mt-1">Historical data is stored at department level only</p>
+                    <p className="text-gray-500 text-xs mt-1">Historical data is stored at department level only</p>
                   </div>
                 </div>
               ) : (
@@ -1419,6 +1420,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               <div className="flex items-center gap-2 flex-shrink-0">
                 <span className="text-xs font-medium text-gray-500 hidden sm:block">Compare:</span>
                 <ChartDropdown
+                  label="Compare with year"
                   value={comparisonYear}
                   onChange={setComparisonYear}
                 >
@@ -1429,6 +1431,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                   ))}
                 </ChartDropdown>
                 <ChartDropdown
+                  label="Time period"
                   value={timeMetric}
                   onChange={setTimeMetric}
                   options={[
@@ -1578,7 +1581,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                           <CheckCircle2 className="w-6 h-6 text-green-600" />
                         </div>
                         <p className="text-green-700 font-medium">All caught up!</p>
-                        <p className="text-gray-400 text-sm mt-1">No overdue items</p>
+                        <p className="text-gray-500 text-sm mt-1">No overdue items</p>
                       </div>
                     );
                   }

@@ -97,7 +97,7 @@ export default function GlobalFilterBar({
         {/* LEFT: Search Bar (Compact width) */}
         <div className="w-64 flex-shrink-0">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
             <input
               type="text"
               value={searchQuery}
@@ -108,7 +108,8 @@ export default function GlobalFilterBar({
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery?.('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -144,7 +145,7 @@ export default function GlobalFilterBar({
                 className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-blue-700 transition-colors"
               >
                 <span>{startMonth}</span>
-                <ChevronDown className={`w-3 h-3 text-gray-400 transition-transform ${isStartMonthOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform ${isStartMonthOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isStartMonthOpen && (
@@ -178,7 +179,7 @@ export default function GlobalFilterBar({
               )}
             </div>
 
-            <span className="text-gray-400 text-sm">—</span>
+            <span className="text-gray-500 text-sm">—</span>
 
             {/* End Month Dropdown */}
             <div className="relative">
@@ -190,7 +191,7 @@ export default function GlobalFilterBar({
                 className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-blue-700 transition-colors"
               >
                 <span>{endMonth}</span>
-                <ChevronDown className={`w-3 h-3 text-gray-400 transition-transform ${isEndMonthOpen ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform ${isEndMonthOpen ? 'rotate-180' : ''}`} />
               </button>
 
               {isEndMonthOpen && (
@@ -226,11 +227,11 @@ export default function GlobalFilterBar({
 
             {/* Clear month filter button */}
             {(startMonth !== 'Jan' || endMonth !== 'Dec') && (
-              <button
+              <button aria-label="Remove month filter"
                 onClick={clearMonthFilter}
-                className="ml-1 text-gray-400 hover:text-gray-600"
+                className="ml-1 text-gray-500 hover:text-gray-600"
               >
-                <X className="w-3.5 h-3.5" />
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
             )}
           </div>

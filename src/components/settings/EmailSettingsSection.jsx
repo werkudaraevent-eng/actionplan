@@ -596,7 +596,7 @@ export default function EmailSettingsSection() {
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1.5">
                   <p className="text-sm font-semibold text-emerald-800">Secure Server-Side SMTP</p>
-                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-[10px] font-bold rounded-full tracking-wide">ACTIVE</span>
+                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full tracking-wide">ACTIVE</span>
                 </div>
                 <p className="text-xs text-emerald-700 leading-relaxed">
                   Emails are sent via <strong>Nodemailer</strong> through a Supabase Edge Function.
@@ -605,7 +605,7 @@ export default function EmailSettingsSection() {
                 <div className="flex items-center gap-4 mt-3">
                   <div className="flex items-center gap-1.5 text-xs text-emerald-600">
                     <Server className="w-3.5 h-3.5" />
-                    <span>Edge Function: <code className="font-mono bg-emerald-100 px-1 py-0.5 rounded text-[10px]">send-email</code></span>
+                    <span>Edge Function: <code className="font-mono bg-emerald-100 px-1 py-0.5 rounded text-xs">send-email</code></span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-emerald-600">
                     <Lock className="w-3.5 h-3.5" />
@@ -760,11 +760,11 @@ function TemplateEditorModal({ templateKey, meta, draft, onDraftChange, onSave, 
               <p className="text-sm text-gray-500">Customize the email template</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -928,7 +928,7 @@ function ScheduleTabContent({ schedule, onChange }) {
         </p>
         <div className="flex items-center gap-3">
           <div className="relative">
-            <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Clock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
             <input
               type="time"
               value={schedule.time}

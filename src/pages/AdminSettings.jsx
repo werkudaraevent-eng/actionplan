@@ -432,14 +432,14 @@ function DepartmentsTab({ onNavigateToUsers }) {
                 className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
               />
             </div>
-            <div className="col-span-3 text-gray-400 text-sm italic">—</div>
-            <div className="col-span-2 text-gray-400 text-sm italic">—</div>
+            <div className="col-span-3 text-gray-500 text-sm italic">—</div>
+            <div className="col-span-2 text-gray-500 text-sm italic">—</div>
             <div className="col-span-2 flex justify-end gap-2">
               <button onClick={handleSaveNew} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               </button>
-              <button onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
-                <X className="w-4 h-4" />
+              <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
+                <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -476,13 +476,13 @@ function DepartmentsTab({ onNavigateToUsers }) {
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
                     />
                   </div>
-                  <div className="col-span-2 text-gray-400 text-sm">—</div>
+                  <div className="col-span-2 text-gray-500 text-sm">—</div>
                   <div className="col-span-2 flex justify-end gap-2">
                     <button onClick={() => handleSaveEdit(dept.code)} disabled={saving} className="p-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800">
                       {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                     </button>
-                    <button onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
-                      <X className="w-4 h-4" />
+                    <button aria-label="Cancel edit" onClick={cancelEdit} className="p-2 bg-gray-200 text-gray-600 rounded-lg hover:bg-gray-300">
+                      <X className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </div>
                 </>
@@ -523,7 +523,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                       </button>
                       {additionalCount > 0 && (
                         <span
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-50 text-blue-700 border border-blue-200"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-200"
                           title={`${additionalCount} user${additionalCount > 1 ? 's' : ''} with additional access to this department`}
                         >
                           +{additionalCount} Extended
@@ -535,21 +535,21 @@ function DepartmentsTab({ onNavigateToUsers }) {
                     {dept.is_active === false ? (
                       <span className="self-center px-2 py-1 rounded-full bg-gray-100 text-gray-600 text-xs whitespace-nowrap">Archived</span>
                     ) : (
-                      <button onClick={() => setSwitchTarget({ mode: 'to_division', source: dept })} title={`Move ${dept.code} under another department`} className="p-2 text-gray-400 hover:text-blue-700 hover:bg-blue-50 rounded-lg">
+                      <button onClick={() => setSwitchTarget({ mode: 'to_division', source: dept })} title={`Move ${dept.code} under another department`} className="p-2 text-gray-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg">
                         <ArrowRightLeft className="w-4 h-4" />
                       </button>
                     )}
                     <button
                       onClick={() => toggleDepartmentArchived(dept)}
                       title={dept.is_active === false ? `Restore ${dept.code}` : `Archive ${dept.code} — keeps history, hides it from new plans`}
-                      className="p-2 text-gray-400 hover:text-amber-700 hover:bg-amber-50 rounded-lg"
+                      className="p-2 text-gray-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg"
                     >
                       {dept.is_active === false ? <ToggleLeft className="w-4 h-4" /> : <ToggleRight className="w-4 h-4" />}
                     </button>
-                    <button onClick={() => startEdit(dept)} className="p-2 text-gray-400 hover:text-blue-700 hover:bg-blue-50 rounded-lg">
+                    <button onClick={() => startEdit(dept)} aria-label={`Edit ${dept.code}`} title="Edit" className="p-2 text-gray-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg">
                       <Pencil className="w-4 h-4" />
                     </button>
-                    <button onClick={() => setConfirmDelete(dept.code)} className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">
+                    <button onClick={() => setConfirmDelete(dept.code)} aria-label={`Delete ${dept.code}`} title="Delete" className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg">
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
@@ -1013,7 +1013,7 @@ function HistoricalTab() {
               disabled={saving || !hasChanges}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${hasChanges
                 ? 'bg-blue-700 text-white hover:bg-blue-800'
-                : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                : 'bg-gray-100 text-gray-500 cursor-not-allowed'
                 }`}
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
@@ -1044,7 +1044,7 @@ function HistoricalTab() {
               disabled={importing}
             />
           </label>
-          <span className="text-xs text-gray-400 ml-2">
+          <span className="text-xs text-gray-500 ml-2">
             CSV format: department_code, year, jan, feb, mar, ... dec
           </span>
         </div>
@@ -2107,7 +2107,7 @@ function SystemSettingsTab() {
             {/* Info Icon with Tooltip */}
             <button
               onClick={() => setShowInfoDetails(!showInfoDetails)}
-              className="p-2 text-gray-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
               title="How unlock requests work"
             >
               <AlertTriangle className="w-5 h-5" />
@@ -2142,12 +2142,12 @@ function SystemSettingsTab() {
                 disabled={saving}
                 className={`p-1 rounded-lg transition-all flex-shrink-0 ${settings.is_lock_enabled
                   ? 'text-blue-700 hover:bg-blue-50'
-                  : 'text-gray-400 hover:bg-gray-100'
+                  : 'text-gray-500 hover:bg-gray-100'
                   }`}
                 title={settings.is_lock_enabled ? 'Click to disable' : 'Click to enable'}
               >
                 {saving ? (
-                  <Loader2 className="w-9 h-9 animate-spin text-gray-400" />
+                  <Loader2 className="w-9 h-9 animate-spin text-gray-500" />
                 ) : settings.is_lock_enabled ? (
                   <ToggleRight className="w-9 h-9" />
                 ) : (
@@ -2240,13 +2240,13 @@ function SystemSettingsTab() {
                         onClick={() => handleToggleMonth(month.index)}
                         disabled={isSaving}
                         className={`p-0.5 rounded transition-all ${isForceOpen
-                          ? 'text-gray-400 hover:text-gray-600'
+                          ? 'text-gray-500 hover:text-gray-600'
                           : 'text-blue-700 hover:text-blue-800'
                           }`}
                         title={isForceOpen ? 'Enable auto-lock' : 'Disable auto-lock'}
                       >
                         {isSaving ? (
-                          <Loader2 className="w-7 h-7 animate-spin text-gray-400" />
+                          <Loader2 className="w-7 h-7 animate-spin text-gray-500" />
                         ) : isForceOpen ? (
                           <ToggleLeft className="w-7 h-7" />
                         ) : (
@@ -2263,12 +2263,12 @@ function SystemSettingsTab() {
                               onChange={(e) => setEditDate(e.target.value)}
                               className="px-2 py-1 text-xs border border-blue-300 rounded focus:ring-1 focus:ring-blue-600"
                             />
-                            <button
+                            <button aria-label="Save date"
                               onClick={() => handleSaveDate(month.index)}
                               disabled={isSaving || !editDate}
                               className="p-1 bg-blue-700 text-white rounded hover:bg-blue-800 disabled:opacity-50"
                             >
-                              <Save className="w-3.5 h-3.5" />
+                              <Save className="w-3.5 h-3.5" aria-hidden="true" />
                             </button>
                             <button
                               onClick={() => { setEditingMonth(null); setEditDate(''); }}
@@ -2298,7 +2298,7 @@ function SystemSettingsTab() {
                         <button
                           onClick={() => startEditDate(month.index)}
                           disabled={isSaving}
-                          className="p-1.5 text-gray-400 hover:text-blue-700 hover:bg-blue-100 rounded-lg transition-colors"
+                          className="p-1.5 text-gray-500 hover:text-blue-700 hover:bg-blue-100 rounded-lg transition-colors"
                           title="Edit deadline"
                         >
                           <Pencil className="w-4 h-4" />
@@ -2307,7 +2307,7 @@ function SystemSettingsTab() {
                           <button
                             onClick={() => handleResetMonth(month.index)}
                             disabled={isSaving}
-                            className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                             title="Reset to default"
                           >
                             <RefreshCw className="w-4 h-4" />
@@ -2398,7 +2398,7 @@ function SystemSettingsTab() {
                   {(penaltySettings.carry_over_penalties || []).length > 1 && (
                     <button
                       onClick={() => handleRemovePenaltyLevel(index)}
-                      className="p-1 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
+                      className="p-1 text-gray-500 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
                       title={`Remove Level ${levelNum}`}
                     >
                       <X className="w-3.5 h-3.5" />
@@ -2420,7 +2420,7 @@ function SystemSettingsTab() {
 
           {/* Validation hint + Save */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Each level must be strictly lower than the previous. Min value: 1%.
             </p>
             <button
@@ -2474,7 +2474,7 @@ function SystemSettingsTab() {
               onClick={() => setGradingSettings(prev => ({ ...prev, is_strict_grading_enabled: !prev.is_strict_grading_enabled }))}
               className={`p-1 rounded-lg transition-all flex-shrink-0 ${gradingSettings.is_strict_grading_enabled
                 ? 'text-purple-600 hover:bg-purple-100'
-                : 'text-gray-400 hover:bg-gray-100'
+                : 'text-gray-500 hover:bg-gray-100'
                 }`}
             >
               {gradingSettings.is_strict_grading_enabled
@@ -2547,13 +2547,13 @@ function SystemSettingsTab() {
                   <span className="text-gray-700">Low → Must score <span className="font-semibold">≥ {gradingSettings.threshold_l}%</span></span>
                 </div>
               </div>
-              <p className="text-xs text-gray-400 mt-2">Carry-over items: threshold is capped at the plan's max possible score.</p>
+              <p className="text-xs text-gray-500 mt-2">Carry-over items: threshold is capped at the plan's max possible score.</p>
             </div>
           )}
 
           {/* Save */}
           <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-            <p className="text-xs text-gray-400">
+            <p className="text-xs text-gray-500">
               Changes apply immediately to all future gradings.
             </p>
             <button
@@ -2616,12 +2616,12 @@ function SystemSettingsTab() {
                   disabled={savingDropPolicy === key}
                   className={`p-1 rounded-lg transition-all flex-shrink-0 ${dropPolicy[key]
                     ? `text-${color}-600 hover:bg-${color}-100`
-                    : 'text-gray-400 hover:bg-gray-100'
+                    : 'text-gray-500 hover:bg-gray-100'
                     }`}
                   title={dropPolicy[key] ? 'Approval required — click to disable' : 'No approval needed — click to enable'}
                 >
                   {savingDropPolicy === key ? (
-                    <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+                    <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
                   ) : dropPolicy[key] ? (
                     <ToggleRight className="w-8 h-8" />
                   ) : (
@@ -2696,12 +2696,12 @@ function SystemSettingsTab() {
               disabled={!!savingScoringPolicy}
               className={`p-1 rounded-lg transition-all flex-shrink-0 ml-3 ${scoringPolicies.allow_multiple_pics
                 ? 'text-indigo-600 hover:bg-indigo-100'
-                : 'text-gray-400 hover:bg-gray-100'
+                : 'text-gray-500 hover:bg-gray-100'
                 }`}
               title={scoringPolicies.allow_multiple_pics ? 'Multi-select enabled — click to force single PIC' : 'Single-select only — click to allow multiple PICs'}
             >
               {savingScoringPolicy === 'allow_multiple_pics' ? (
-                <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+                <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
               ) : scoringPolicies.allow_multiple_pics ? (
                 <ToggleRight className="w-8 h-8" />
               ) : (
@@ -2746,12 +2746,12 @@ function SystemSettingsTab() {
               disabled={!!savingScoringPolicy}
               className={`p-1 rounded-lg transition-all flex-shrink-0 ml-3 ${scoringPolicies.require_evidence_not_achieved
                 ? 'text-indigo-600 hover:bg-indigo-100'
-                : 'text-gray-400 hover:bg-gray-100'
+                : 'text-gray-500 hover:bg-gray-100'
                 }`}
               title={scoringPolicies.require_evidence_not_achieved ? 'Evidence required — click to make it optional' : 'Evidence optional — click to require it'}
             >
               {savingScoringPolicy === 'require_evidence_not_achieved' ? (
-                <Loader2 className="w-8 h-8 animate-spin text-gray-400" />
+                <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
               ) : scoringPolicies.require_evidence_not_achieved ? (
                 <ToggleRight className="w-8 h-8" />
               ) : (
@@ -2882,7 +2882,7 @@ function MaintenanceControlPanel() {
   if (loading) {
     return (
       <div className="mt-6 bg-white rounded-xl shadow-sm border border-gray-100 p-8">
-        <div className="flex items-center justify-center gap-3 text-gray-400">
+        <div className="flex items-center justify-center gap-3 text-gray-500">
           <Loader2 className="w-5 h-5 animate-spin" />
           <span className="text-sm">Loading system controls...</span>
         </div>
@@ -2929,7 +2929,7 @@ function MaintenanceControlPanel() {
             }`}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Lock className={`w-5 h-5 ${maintenanceMode ? 'text-red-500' : 'text-gray-400'}`} />
+                <Lock className={`w-5 h-5 ${maintenanceMode ? 'text-red-500' : 'text-gray-500'}`} />
                 <div>
                   <p className="font-medium text-gray-800">Maintenance Mode</p>
                   <p className="text-xs text-gray-500 mt-0.5">
@@ -3002,7 +3002,7 @@ function MaintenanceControlPanel() {
                   <span className="truncate max-w-[250px]">{announcementText}</span>
                 </div>
               ) : (
-                <span className="text-xs text-gray-400 italic">No announcement set</span>
+                <span className="text-xs text-gray-500 italic">No announcement set</span>
               )}
               <button
                 onClick={handleSaveAnnouncement}
@@ -3151,7 +3151,7 @@ function DeveloperZone() {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <h4 className="font-bold text-amber-700">Safe Reset: Factory Reset (No Deletion)</h4>
-                <span className="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded-full">RECOMMENDED</span>
+                <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-bold rounded-full">RECOMMENDED</span>
               </div>
               <p className="text-sm text-amber-600 mt-1 mb-3">
                 Resets all statuses, scores, carry-over flags, and blocker data back to <code className="bg-amber-100 px-1 rounded">Open</code>.
@@ -3184,7 +3184,7 @@ function DeveloperZone() {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-1">
                 <h4 className="font-bold text-red-700">Hard Reset: Mark & Sweep</h4>
-                <span className="px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-bold rounded-full">DESTRUCTIVE</span>
+                <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-bold rounded-full">DESTRUCTIVE</span>
               </div>
               <p className="text-sm text-red-600 mt-1 mb-3">
                 Deletes all carry-over child plans, resets parent plans to <code className="bg-red-100 px-1 rounded">Blocked</code>,

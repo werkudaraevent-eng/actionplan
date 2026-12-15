@@ -293,11 +293,11 @@ export default function UserProfile() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {/* Full Name */}
               <div>
-                <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
-                  <User className="w-3.5 h-3.5 text-gray-400" />
+                <label htmlFor="profile-full-name" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
+                  <User className="w-3.5 h-3.5 text-gray-500" />
                   Full Name
                 </label>
-                <input
+                <input id="profile-full-name"
                   type="text"
                   value={profile?.full_name || ''}
                   disabled
@@ -307,11 +307,11 @@ export default function UserProfile() {
 
               {/* Email */}
               <div>
-                <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
-                  <Mail className="w-3.5 h-3.5 text-gray-400" />
+                <label htmlFor="profile-email" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
+                  <Mail className="w-3.5 h-3.5 text-gray-500" />
                   Email Address
                 </label>
-                <input
+                <input id="profile-email"
                   type="email"
                   value={profile?.email || ''}
                   disabled
@@ -321,28 +321,28 @@ export default function UserProfile() {
 
               {/* Role */}
               <div>
-                <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
-                  <Shield className="w-3.5 h-3.5 text-gray-400" />
+                <label htmlFor="profile-role" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
+                  <Shield className="w-3.5 h-3.5 text-gray-500" />
                   Role
                 </label>
-                <input
+                <input id="profile-role"
                   type="text"
                   value={getRoleDisplay()}
                   disabled
                   className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-gray-700 text-sm cursor-not-allowed"
                 />
-                <p className="text-xs text-gray-400 mt-1">
+                <p className="text-xs text-gray-500 mt-1">
                   {isAdmin ? 'Full system access' : isLeader ? 'Department management & team oversight' : 'Personal workspace'}
                 </p>
               </div>
 
               {/* Department */}
               <div>
-                <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-gray-400" />
+                <label htmlFor="profile-department" className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-gray-500" />
                   Department
                 </label>
-                <input
+                <input id="profile-department"
                   type="text"
                   value={`${getDepartmentName()}${departmentCode ? ` (${departmentCode})` : ''}`}
                   disabled
@@ -351,7 +351,7 @@ export default function UserProfile() {
                 {/* Additional Access */}
                 {profile?.additional_departments && profile.additional_departments.length > 0 && (
                   <div className="mt-2">
-                    <p className="text-xs text-gray-400 mb-1.5">Additional access:</p>
+                    <p className="text-xs text-gray-500 mb-1.5">Additional access:</p>
                     <div className="flex flex-wrap gap-1.5">
                       {profile.additional_departments.map(code => {
                         const dept = departments.find(d => d.code === code);
@@ -374,7 +374,7 @@ export default function UserProfile() {
 
           {/* Card Footer */}
           <div className="bg-gray-50/70 border-t border-gray-100 px-6 py-3 flex items-center justify-between">
-            <p className="text-xs text-gray-400">Profile details are managed by your administrator.</p>
+            <p className="text-xs text-gray-500">Profile details are managed by your administrator.</p>
             <button
               type="button"
               disabled
@@ -392,7 +392,7 @@ export default function UserProfile() {
           {/* Card Header */}
           <div className="px-6 py-5 border-b border-gray-100">
             <div className="flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-gray-400" />
+              <KeyRound className="w-4 h-4 text-gray-500" />
               <h2 className="text-base font-semibold text-gray-900">Password & Security</h2>
             </div>
             <p className="text-sm text-gray-500 mt-0.5">Update your password to keep your account secure.</p>
@@ -412,45 +412,46 @@ export default function UserProfile() {
 
               {/* New Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="profile-new-password" className="block text-sm font-medium text-gray-700 mb-1.5">
                   New Password
                 </label>
                 <div className="relative">
-                  <input
+                  <input id="profile-new-password"
                     type={showPassword ? 'text' : 'password'}
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Enter new password"
-                    className="w-full px-3 py-2.5 pr-10 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition-shadow placeholder:text-gray-400"
+                    className="w-full px-3 py-2.5 pr-10 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-gray-900 focus:border-gray-900 transition-shadow placeholder:text-gray-500"
                     minLength={6}
                     autoComplete="new-password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                    tabIndex={-1}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 transition-colors"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                <p className={`text-xs mt-1.5 transition-colors ${passwordLongEnough ? 'text-green-600' : 'text-gray-400'}`}>
+                <p className={`text-xs mt-1.5 transition-colors ${passwordLongEnough ? 'text-green-600' : 'text-gray-500'}`}>
                   {passwordLongEnough ? '✓' : '•'} Minimum 6 characters
                 </p>
               </div>
 
               {/* Confirm Password */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                <label htmlFor="profile-confirm-password" className="block text-sm font-medium text-gray-700 mb-1.5">
                   Confirm New Password
                 </label>
                 <div className="relative">
-                  <input
+                  <input id="profile-confirm-password"
                     type={showConfirmPassword ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="Confirm new password"
-                    className={`w-full px-3 py-2.5 pr-10 border rounded-lg text-sm focus:ring-2 transition-all placeholder:text-gray-400 ${confirmPassword && !passwordsMatch
+                    className={`w-full px-3 py-2.5 pr-10 border rounded-lg text-sm focus:ring-2 transition-all placeholder:text-gray-500 ${confirmPassword && !passwordsMatch
                       ? 'border-red-300 bg-red-50/50 focus:ring-red-400 focus:border-red-400'
                       : confirmPassword && passwordsMatch
                         ? 'border-green-300 bg-green-50/30 focus:ring-green-500 focus:border-green-500'
@@ -462,8 +463,9 @@ export default function UserProfile() {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                    tabIndex={-1}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600 transition-colors"
+                    aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showConfirmPassword}
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>

@@ -273,7 +273,7 @@ export default function MonthlyLockSchedule({ defaultCutoffDay = 6 }) {
                               <button
                                 onClick={() => handleReset(month.index)}
                                 disabled={isSaving}
-                                className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                                 title="Reset to default"
                               >
                                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}

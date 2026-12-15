@@ -75,14 +75,14 @@ function formatFullDate(date) {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function ChartDropdown({ value, onChange, options }) {
+function ChartDropdown({ value, onChange, options, label = 'Chart grouping' }) {
   return (
     <div className="relative">
-      <select value={value} onChange={(e) => onChange(e.target.value)}
+      <select value={value} onChange={(e) => onChange(e.target.value)} aria-label={label}
         className="appearance-none bg-white border border-gray-200 rounded-lg px-3 py-1.5 pr-8 text-xs text-gray-600 font-medium cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
         {options.map((opt) => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
       </select>
-      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
+      <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500 pointer-events-none" />
     </div>
   );
 }
@@ -94,13 +94,14 @@ function SortDropdown({ value, onChange }) {
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        aria-label="Sort order"
         className="appearance-none bg-gray-50 border border-gray-200 rounded-lg px-2 py-1 pr-6 text-xs text-gray-500 cursor-pointer hover:border-gray-300 focus:outline-none focus:ring-1 focus:ring-blue-500"
       >
         <option value="high-low">↓ Highest</option>
         <option value="low-high">↑ Lowest</option>
         <option value="a-z">A → Z</option>
       </select>
-      <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-400 pointer-events-none" />
+      <ChevronDown className="absolute right-1.5 top-1/2 -translate-y-1/2 w-3 h-3 text-gray-500 pointer-events-none" />
     </div>
   );
 }
@@ -1318,9 +1319,9 @@ export default function AdminDashboard({ onNavigate }) {
   }
   const getRankIcon = (index) => {
     if (index === 0) return <Trophy className="w-5 h-5 text-yellow-500" />;
-    if (index === 1) return <Medal className="w-5 h-5 text-gray-400" />;
+    if (index === 1) return <Medal className="w-5 h-5 text-gray-500" />;
     if (index === 2) return <Award className="w-5 h-5 text-amber-600" />;
-    return <span className="w-5 h-5 flex items-center justify-center text-gray-400 font-medium">{index + 1}</span>;
+    return <span className="w-5 h-5 flex items-center justify-center text-gray-500 font-medium">{index + 1}</span>;
   };
 
   const hasActiveFilters = (startMonth !== 'Jan' || endMonth !== 'Dec') || selectedDept !== 'All' || selectedCategory !== 'All' || selectedYear !== CURRENT_YEAR || selectedPeriod !== 'FY';
@@ -1541,8 +1542,8 @@ export default function AdminDashboard({ onNavigate }) {
                 value={selectedYear.toString()}
                 onValueChange={(val) => { setSelectedYear(parseInt(val)); clearDateFilters(); }}
               >
-                <SelectTrigger className="w-[100px] h-9 text-sm bg-white">
-                  <Calendar className="w-3.5 h-3.5 mr-1 text-gray-400" />
+                <SelectTrigger aria-label="Year" className="w-[100px] h-9 text-sm bg-white">
+                  <Calendar className="w-3.5 h-3.5 mr-1 text-gray-500" />
                   <SelectValue placeholder="Year" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1556,7 +1557,7 @@ export default function AdminDashboard({ onNavigate }) {
 
               {/* Department Selector */}
               <Select value={selectedDept} onValueChange={setSelectedDept}>
-                <SelectTrigger className="w-[145px] h-9 text-sm bg-white">
+                <SelectTrigger aria-label="Filter by department" className="w-[145px] h-9 text-sm bg-white">
                   <SelectValue placeholder="All Depts" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1571,7 +1572,7 @@ export default function AdminDashboard({ onNavigate }) {
 
               {/* Category/Priority Selector */}
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-[130px] h-9 text-sm bg-white">
+                <SelectTrigger aria-label="Filter by priority" className="w-[130px] h-9 text-sm bg-white">
                   <SelectValue placeholder="All Priorities" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1605,7 +1606,7 @@ export default function AdminDashboard({ onNavigate }) {
 
               {/* Period Selector */}
               <Select value={selectedPeriod} onValueChange={handlePeriodChange}>
-                <SelectTrigger className="w-[120px] h-9 text-sm bg-white">
+                <SelectTrigger aria-label="Period" className="w-[120px] h-9 text-sm bg-white">
                   <SelectValue placeholder="Period" />
                 </SelectTrigger>
                 <SelectContent>
@@ -1622,7 +1623,7 @@ export default function AdminDashboard({ onNavigate }) {
               {selectedPeriod === 'Custom' && (
                 <div className="flex items-center gap-1">
                   <Select value={startMonth} onValueChange={setStartMonth}>
-                    <SelectTrigger className="w-[70px] h-9 text-sm bg-white">
+                    <SelectTrigger aria-label="Start month" className="w-[70px] h-9 text-sm bg-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1631,9 +1632,9 @@ export default function AdminDashboard({ onNavigate }) {
                       ))}
                     </SelectContent>
                   </Select>
-                  <span className="text-gray-400 text-sm">–</span>
+                  <span className="text-gray-500 text-sm">–</span>
                   <Select value={endMonth} onValueChange={setEndMonth}>
-                    <SelectTrigger className="w-[70px] h-9 text-sm bg-white">
+                    <SelectTrigger aria-label="End month" className="w-[70px] h-9 text-sm bg-white">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1690,22 +1691,22 @@ export default function AdminDashboard({ onNavigate }) {
               {selectedDept !== 'All' && (
                 <span className="px-2 py-1 bg-blue-50 text-blue-800 rounded-full flex items-center gap-1">
                   {getDeptName(selectedDept)} ({selectedDept})
-                  <button onClick={clearDeptFilter} className="hover:text-blue-950"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove department filter" onClick={clearDeptFilter} className="hover:text-blue-950"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
               {selectedCategory !== 'All' && (
                 <span className="px-2 py-1 bg-rose-50 text-rose-700 rounded-full flex items-center gap-1">
                   Priority: {selectedCategory === 'UH' ? 'Ultra High' : selectedCategory === 'H' ? 'High' : selectedCategory === 'M' ? 'Medium' : 'Low'}
-                  <button onClick={clearCategoryFilter} className="hover:text-rose-900"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove priority filter" onClick={clearCategoryFilter} className="hover:text-rose-900"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
               {selectedPeriod !== 'FY' && (
                 <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded-full flex items-center gap-1">
                   {selectedPeriod === 'Custom' ? getDateRangeLabel() : selectedPeriod}
-                  <button onClick={clearDateFilters} className="hover:text-blue-900"><X className="w-3 h-3" /></button>
+                  <button aria-label="Remove date filter" onClick={clearDateFilters} className="hover:text-blue-900"><X className="w-3 h-3" aria-hidden="true" /></button>
                 </span>
               )}
-              <span className="text-gray-400 ml-auto">{filteredPlans.length} plans</span>
+              <span className="text-gray-500 ml-auto">{filteredPlans.length} plans</span>
             </div>
           )}
         </div>
@@ -1770,11 +1771,11 @@ export default function AdminDashboard({ onNavigate }) {
                 </div>
                 {/* WEEK NAVIGATOR */}
                 <div className="flex items-center gap-1">
-                  <button onClick={handlePrevWeek} className="p-1 hover:bg-gray-200 rounded">
+                  <button onClick={handlePrevWeek} className="p-1 hover:bg-gray-200 rounded" aria-label="Previous week">
                     <ChevronLeft size={16} className="text-gray-600" />
                   </button>
                   <span className="text-xs font-bold w-16 text-center text-gray-700">Week {getWeekNumber(currentDate)}</span>
-                  <button onClick={handleNextWeek} className="p-1 hover:bg-gray-200 rounded">
+                  <button onClick={handleNextWeek} className="p-1 hover:bg-gray-200 rounded" aria-label="Next week">
                     <ChevronRight size={16} className="text-gray-600" />
                   </button>
                 </div>
@@ -1841,7 +1842,7 @@ export default function AdminDashboard({ onNavigate }) {
                 <div className="text-center">
                   <Activity className="w-10 h-10 text-gray-300 mx-auto mb-2" />
                   <p className="text-gray-500 text-sm font-medium">No activity recorded</p>
-                  <p className="text-gray-400 text-xs mt-1">No plan updates for this week</p>
+                  <p className="text-gray-500 text-xs mt-1">No plan updates for this week</p>
                 </div>
               </div>
             )}
@@ -1880,10 +1881,10 @@ export default function AdminDashboard({ onNavigate }) {
                         <span className="font-semibold text-gray-900 text-sm truncate max-w-[120px]">
                           {update.actor || 'System'}
                         </span>
-                        <span className="text-[10px] px-1.5 py-0.5 bg-blue-50 text-blue-800 rounded font-medium shrink-0">
+                        <span className="text-xs px-1.5 py-0.5 bg-blue-50 text-blue-800 rounded font-medium shrink-0">
                           {update.departmentCode}
                         </span>
-                        <span className="text-[10px] text-gray-400 ml-auto shrink-0">
+                        <span className="text-xs text-gray-500 ml-auto shrink-0">
                           {formatRelativeTime(update.timestamp)}
                         </span>
                       </div>
@@ -1895,7 +1896,7 @@ export default function AdminDashboard({ onNavigate }) {
 
                       {/* Event Type Badge */}
                       <div className="flex items-center gap-1 mt-0.5">
-                        <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded ${update.changeType?.includes('SUBMIT') ? 'bg-emerald-50 text-emerald-700' :
+                        <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${update.changeType?.includes('SUBMIT') ? 'bg-emerald-50 text-emerald-700' :
                           update.changeType?.includes('STATUS') ? 'bg-blue-50 text-blue-700' :
                             update.changeType?.includes('CREATE') ? 'bg-purple-50 text-purple-700' :
                               update.changeType?.includes('UPDATE') ? 'bg-amber-50 text-amber-700' :
@@ -1910,14 +1911,14 @@ export default function AdminDashboard({ onNavigate }) {
               ) : (
                 <div className="flex flex-col items-center justify-center py-6 text-center">
                   <Clock className="w-10 h-10 text-gray-300 mb-2 opacity-50" />
-                  <p className="text-sm text-gray-400 font-medium">No activity recorded this week</p>
+                  <p className="text-sm text-gray-500 font-medium">No activity recorded this week</p>
                 </div>
               )}
             </div>
 
             {/* Footer Message */}
             <div className="mt-4 pt-3 border-t border-gray-100 text-center">
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-gray-500">
                 Showing the last 20 activities
                 {weeklyActivityData.recentUpdates.length > 0 && weeklyActivityData.activeDepts > 0 && (
                   <span className="mx-2">•</span>
@@ -1942,7 +1943,7 @@ export default function AdminDashboard({ onNavigate }) {
               {/* LEFT: Standardized Title & Subtitle */}
               <div>
                 <h3 className="text-lg font-bold text-gray-800">Performance Trend (YoY)</h3>
-                <p className="text-xs font-medium text-gray-400 mt-1">
+                <p className="text-xs font-medium text-gray-500 mt-1">
                   {dateContextLabel}
                 </p>
               </div>
@@ -1955,6 +1956,7 @@ export default function AdminDashboard({ onNavigate }) {
                   <select
                     value={comparisonYear}
                     onChange={(e) => setComparisonYear(e.target.value)}
+                    aria-label="Compare with year"
                     className="h-7 w-20 px-2 text-sm text-gray-700 bg-white border border-gray-200 rounded focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all cursor-pointer"
                   >
                     <option value="none">None</option>
@@ -2149,7 +2151,7 @@ export default function AdminDashboard({ onNavigate }) {
                 </div>
                 <SortDropdown value={focusAreaSort} onChange={setFocusAreaSort} />
               </div>
-              <p className="text-xs font-medium text-gray-400 mb-4">{dateContextLabel}</p>
+              <p className="text-xs font-medium text-gray-500 mb-4">{dateContextLabel}</p>
               {sortedFocusAreaStats.length > 0 ? (
                 <div className="h-[280px] w-full">
                   <ResponsiveContainer>
@@ -2190,7 +2192,7 @@ export default function AdminDashboard({ onNavigate }) {
                                   </p>
                                   {isCompletionView && (
                                     <p className="flex justify-between text-xs">
-                                      <span className="text-gray-400">Achieved:</span>
+                                      <span className="text-gray-500">Achieved:</span>
                                       <span className="text-gray-600">{data.achieved} of {data.volume}</span>
                                     </p>
                                   )}
@@ -2229,12 +2231,12 @@ export default function AdminDashboard({ onNavigate }) {
                   <AlertTriangle className="w-8 h-8 text-gray-300 mb-2" />
                   <p className="text-gray-500 text-sm font-medium">No focus area data available</p>
                   {selectedDept !== 'All' && (
-                    <p className="text-gray-400 text-xs mt-1">
+                    <p className="text-gray-500 text-xs mt-1">
                       Department "{selectedDept}" has no plans in this period
                     </p>
                   )}
                   {filteredPlans.length === 0 && selectedDept === 'All' && (
-                    <p className="text-gray-400 text-xs mt-1">
+                    <p className="text-gray-500 text-xs mt-1">
                       Try adjusting your date range or filters
                     </p>
                   )}
@@ -2251,7 +2253,7 @@ export default function AdminDashboard({ onNavigate }) {
                 </div>
                 <SortDropdown value={categorySort} onChange={setCategorySort} />
               </div>
-              <p className="text-xs font-medium text-gray-400 mb-4">{dateContextLabel}</p>
+              <p className="text-xs font-medium text-gray-500 mb-4">{dateContextLabel}</p>
               {sortedCategoryStats.length > 0 ? (
                 <div className="h-[280px] w-full">
                   <ResponsiveContainer>
@@ -2292,7 +2294,7 @@ export default function AdminDashboard({ onNavigate }) {
                                   </p>
                                   {isCompletionView && (
                                     <p className="flex justify-between text-xs">
-                                      <span className="text-gray-400">Achieved:</span>
+                                      <span className="text-gray-500">Achieved:</span>
                                       <span className="text-gray-600">{data.achieved} of {data.volume}</span>
                                     </p>
                                   )}
@@ -2328,12 +2330,12 @@ export default function AdminDashboard({ onNavigate }) {
                   <AlertTriangle className="w-8 h-8 text-gray-300 mb-2" />
                   <p className="text-gray-500 text-sm font-medium">No priority data available</p>
                   {selectedDept !== 'All' && (
-                    <p className="text-gray-400 text-xs mt-1">
+                    <p className="text-gray-500 text-xs mt-1">
                       Department "{selectedDept}" has no plans in this period
                     </p>
                   )}
                   {filteredPlans.length === 0 && selectedDept === 'All' && (
-                    <p className="text-gray-400 text-xs mt-1">
+                    <p className="text-gray-500 text-xs mt-1">
                       Try adjusting your date range or filters
                     </p>
                   )}
@@ -2361,7 +2363,7 @@ export default function AdminDashboard({ onNavigate }) {
           <div className="flex items-start justify-between mb-2">
             <div>
               <h3 className="text-lg font-bold text-gray-800">{orgTitle}</h3>
-              <p className="text-xs font-medium text-gray-400 mt-1">
+              <p className="text-xs font-medium text-gray-500 mt-1">
                 {dateContextLabel} — {sortedOrgChartData.length} items
                 {isHistoricalView && orgMetric === 'department_code' && (
                   <span className="ml-2 text-amber-600 italic">(Historical avg.)</span>
@@ -2388,7 +2390,7 @@ export default function AdminDashboard({ onNavigate }) {
                 <p className="text-gray-500 text-sm font-medium">
                   {orgMetric === 'division' ? 'Division' : 'PIC'} breakdown not available
                 </p>
-                <p className="text-gray-400 text-xs mt-1">Historical data is stored at department level only</p>
+                <p className="text-gray-500 text-xs mt-1">Historical data is stored at department level only</p>
               </div>
             </div>
           ) : (
@@ -2403,7 +2405,7 @@ export default function AdminDashboard({ onNavigate }) {
               <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-yellow-500" />Department Leaderboard
               </h2>
-              <p className="text-xs font-medium text-gray-400 mt-1">{dateContextLabel} — Ranked by {isCompletionView ? 'completion rate' : 'verification score'}</p>
+              <p className="text-xs font-medium text-gray-500 mt-1">{dateContextLabel} — Ranked by {isCompletionView ? 'completion rate' : 'verification score'}</p>
             </div>
             <div className="flex items-center gap-2 text-xs">
               {isCompletionView ? (
@@ -2447,7 +2449,7 @@ export default function AdminDashboard({ onNavigate }) {
                         {getDeptName(dept.code)}
                         {/* Units retired mid-year are ranked on the months they actually worked. */}
                         {dept.activePeriod && dept.activePeriod !== 'Jan–Dec' && (
-                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-[10px] font-medium align-middle">
+                          <span className="ml-2 px-1.5 py-0.5 rounded bg-gray-100 text-gray-500 text-xs font-medium align-middle">
                             {dept.activePeriod}
                           </span>
                         )}

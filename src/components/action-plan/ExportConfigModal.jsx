@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, FileText, Download, Info, Layers } from 'lucide-react';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 /**
  * Simplified Export Modal - Just confirms export with current table state
@@ -24,6 +25,7 @@ export default function ExportConfigModal({
   const displayCount = isConsolidated ? consolidatedCount : recordCount;
   const savedRows = recordCount - consolidatedCount;
 
+  const dialogRef = useDialogA11y({ isOpen, onClose });
   if (!isOpen) return null;
 
   const handleExport = () => {
@@ -34,15 +36,15 @@ export default function ExportConfigModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
       
-      <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none relative bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 overflow-hidden">
         {/* Header */}
         <div className="bg-blue-700 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <FileText className="w-5 h-5 text-white" />
             <h2 className="text-lg font-semibold text-white">Export to PDF</h2>
           </div>
-          <button onClick={onClose} className="text-white/80 hover:text-white transition-colors">
-            <X className="w-5 h-5" />
+          <button aria-label="Close" onClick={onClose} className="text-white/80 hover:text-white transition-colors">
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

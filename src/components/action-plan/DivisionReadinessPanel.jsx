@@ -235,9 +235,9 @@ export default function DivisionReadinessPanel({
                     {plan.action_plan || plan.indicator || 'Tanpa judul'}
                   </span>
                   {plan.division?.code && (
-                    <span className="shrink-0 font-mono text-[10px] text-amber-700">{plan.division.code}</span>
+                    <span className="shrink-0 font-mono text-xs text-amber-700">{plan.division.code}</span>
                   )}
-                  <span className="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">
+                  <span className="shrink-0 text-xs font-semibold px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900">
                     {plan.status || 'Open'}
                   </span>
                 </button>

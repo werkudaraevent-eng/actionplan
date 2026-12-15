@@ -1,9 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Building2, Mail, Lock, Loader2, AlertCircle, ArrowLeft, CheckCircle, KeyRound, Eye, EyeOff, ShieldAlert, BarChart3, ClipboardList, TrendingUp } from 'lucide-react';
+import { Mail, Lock, Loader2, AlertCircle, ArrowLeft, CheckCircle, KeyRound, Eye, EyeOff, ShieldAlert, BarChart3, ClipboardList, TrendingUp } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/common/Toast';
 import { supabase } from '../lib/supabase';
 import { passwordResetRedirectUrl } from '../utils/passwordRecovery';
+import logoCircleBlue from '../assets/brand/logo-circle-blue.svg';
+import logoCircleWhite from '../assets/brand/logo-circle-white.svg';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -169,9 +171,7 @@ export default function LoginPage() {
           {/* Logo & Company */}
           <div>
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
-                <Building2 className="w-7 h-7 text-white" />
-              </div>
+              <img src={logoCircleWhite} alt="" width="48" height="48" className="w-12 h-12 shrink-0" />
               <div>
                 <h1 className="text-white text-xl font-bold">Werkudara Group</h1>
                 <p className="text-blue-200 text-sm">Action Plan Tracker</p>
@@ -221,9 +221,7 @@ export default function LoginPage() {
         <div className="w-full max-w-md">
           {/* Mobile logo */}
           <div className="lg:hidden text-center mb-8">
-            <div className="w-14 h-14 bg-brand rounded-xl flex items-center justify-center mx-auto mb-3">
-              <Building2 className="w-8 h-8 text-white" />
-            </div>
+            <img src={logoCircleBlue} alt="" width="56" height="56" className="w-14 h-14 mx-auto mb-3" />
             <h1 className="text-xl font-bold text-gray-900">Werkudara Group</h1>
             <p className="text-gray-500 text-sm">Action Plan Tracker</p>
           </div>

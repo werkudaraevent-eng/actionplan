@@ -316,7 +316,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
                       >
                         <div className="flex items-center justify-between text-sm">
                           <span className={`font-medium text-gray-700 truncate flex-1 mr-2 ${onReasonClick ? 'group-hover:text-blue-700' : ''}`}>
-                            {isTop && <span className="text-red-500 mr-1">⚠️</span>}
+                            {isTop && <AlertTriangle className="inline w-3.5 h-3.5 text-red-600 mr-1 -mt-0.5" aria-label="Most frequent" />}
                             {item.reason}
                           </span>
                           <span className="text-gray-500 text-xs whitespace-nowrap">

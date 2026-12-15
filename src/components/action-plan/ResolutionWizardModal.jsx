@@ -392,7 +392,7 @@ export default function ResolutionWizardModal({
                 {submitting ? (
                   <><Loader2 className="w-5 h-5 animate-spin" /> Submitting...</>
                 ) : (
-                  <><Rocket className="w-5 h-5" /> Submit Report 🚀</>
+                  <><Rocket className="w-5 h-5" /> Submit Report </>
                 )}
               </button>
             </div>

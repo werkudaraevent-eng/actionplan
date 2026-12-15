@@ -1492,7 +1492,7 @@ export default function AdminDashboard({ onNavigate }) {
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
                 <span>Executive Performance Overview — FY {selectedYear}</span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
-                  📅 {periodLabel}
+                  {periodLabel}
                 </span>
               </div>
             </div>
@@ -1993,14 +1993,14 @@ export default function AdminDashboard({ onNavigate }) {
             {/* No comparison data warning */}
             {comparisonYear !== 'none' && !hasComparisonData && (
               <div className="mb-3 px-3 py-2 bg-amber-50 border border-amber-200 rounded-lg text-sm text-amber-700">
-                ⚠️ No data available for {comparisonLabel}
+                No data available for {comparisonLabel}
               </div>
             )}
 
             {/* Verification Score not available for historical years warning */}
             {!isCompletionView && selectedYear < 2026 && (
               <div className="mb-3 px-3 py-2 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-700">
-                ℹ️ Verification Score system was introduced in 2026. No score data available for {selectedYear}.
+                Verification Score system was introduced in 2026. No score data available for {selectedYear}.
               </div>
             )}
 

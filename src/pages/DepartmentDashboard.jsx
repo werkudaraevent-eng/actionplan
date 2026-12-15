@@ -1445,7 +1445,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
             {/* Warning if no comparison data */}
             {comparisonYear !== 'none' && !hasComparisonData && (
               <div className="mb-2 px-3 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-700">
-                ⚠️ No data for {comparisonLabel}
+                No data for {comparisonLabel}
               </div>
             )}
 
@@ -1612,7 +1612,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                               ? 'bg-red-200 text-red-800'
                               : 'bg-amber-200 text-amber-800'
                               }`}>
-                              {item.isOverdue ? '⚠️ ' : '⏰ '}{item.month}
+                              {item.isOverdue ? 'Overdue: ' : 'Due: '}{item.month}
                             </span>
                             <span className="text-xs text-gray-500">{item.status}</span>
                           </div>
@@ -1657,7 +1657,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                           <div key={item.reason} className="space-y-1.5">
                             <div className="flex items-center justify-between text-sm">
                               <span className={`${isTop ? 'font-semibold text-red-700' : 'text-gray-700'}`} title={item.reason}>
-                                {isTop && '🔥 '}{item.reason}
+                                {item.reason}
                               </span>
                               <span className={`font-medium ${isTop ? 'text-red-600' : 'text-gray-600'}`}>
                                 {item.count} ({item.percentage}%)
@@ -1697,7 +1697,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
         {isHistoricalView && (
           <div className="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
             <p className="text-blue-700 text-sm">
-              📊 Showing historical data for {selectedYear}. Strategy/PIC breakdown is not available for historical years.
+              Showing historical data for {selectedYear}. Strategy/PIC breakdown is not available for historical years.
             </p>
           </div>
         )}

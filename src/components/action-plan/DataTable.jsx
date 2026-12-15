@@ -506,7 +506,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                   <span className="font-medium">Unlocked</span>
                   {item.approved_until && new Date(item.approved_until) > new Date() && (
                     <span className="text-xs text-green-500">
-                      Until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
+                      Unlocked until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
                     </span>
                   )}
                 </div>
@@ -1214,7 +1214,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       if (serverLockStatus.isLocked) {
         // A. Show error toast immediately (with longer duration)
         toast({
-          title: '⛔ Modification Denied',
+          title: 'Modification Denied',
           description: 'This reporting period is LOCKED. Refreshing data...',
           variant: 'error',
           duration: 4000 // 4 seconds to ensure user reads it
@@ -1412,7 +1412,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✋ Blocker Reported',
+        title: 'Blocker Reported',
         description: data?.leader_notified
           ? 'Your Leader has been notified about this issue.'
           : 'Blocker recorded. No leader found for this department.',
@@ -1482,7 +1482,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✅ Blocker Resolved',
+        title: 'Blocker Resolved',
         description: 'The blocker has been cleared. Task remains in progress.',
         variant: 'success'
       });
@@ -1562,7 +1562,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       }
 
       toast({
-        title: '✅ Task Completed',
+        title: 'Task Completed',
         description: 'Blocker resolved and status updated to Achieved.',
         variant: 'success'
       });
@@ -1771,7 +1771,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
 
                           // Status display text — revision mode overrides, then blocked appends age
                           const statusDisplayText = isRevisionMode
-                            ? `⏳ Revision: ${revisionDaysLeft}d`
+                            ? `Revision: ${revisionDaysLeft}d`
                             : isBlocked ? `Blocked (${blockedLabel})` : item.status;
 
                           // Severity-based badge colors for Blocked status
@@ -1797,7 +1797,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                             if (isStatusLocked && !isAdmin) {
                               // Show lock message for non-admins
                               toast({
-                                title: '🔒 Period Locked',
+                                title: 'Period Locked',
                                 description: lockMessage || 'This reporting period is locked.',
                                 variant: 'warning',
                                 duration: 3000
@@ -2106,7 +2106,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                     title="Admin granted temporary access. Please update status and submit before this time."
                                   >
                                     <Unlock className="w-3 h-3" />
-                                    🔓 Until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
+                                    Unlocked until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
                                   </span>
                                 )}
                                 {/* Revision Grace Period Countdown — shows when admin requested revision */}
@@ -2124,7 +2124,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                     className="text-xs text-gray-500 mt-0.5 cursor-help"
                                     title="This item was dropped via the monthly resolution wizard."
                                   >
-                                    ❌ Closed / Dropped
+                                    Closed / Dropped
                                   </span>
                                 )}
                               </div>
@@ -2462,7 +2462,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   <AlertTriangle className="w-5 h-5 text-amber-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-amber-900">✋ Report Issue to Leader</h3>
+                  <h3 className="text-lg font-bold text-amber-900">Report Issue to Leader</h3>
                   <p className="text-sm text-amber-700">
                     {blockerModal.plan?.action_plan?.substring(0, 50)}...
                   </p>
@@ -2530,7 +2530,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   </>
                 ) : (
                   <>
-                    ✋ Report Blocker
+                    Report Blocker
                   </>
                 )}
               </button>
@@ -2552,7 +2552,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                   <Check className="w-5 h-5 text-emerald-600" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-emerald-900">✅ Blocker Resolution Required</h3>
+                  <h3 className="text-lg font-bold text-emerald-900">Blocker Resolution Required</h3>
                   <p className="text-sm text-emerald-700">
                     {blockerResolutionModal.plan?.action_plan?.substring(0, 50)}...
                   </p>

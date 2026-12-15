@@ -1566,7 +1566,7 @@ export default function ExecutiveActionCenter() {
                         </div>
                         <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
                             <p className="text-sm text-amber-800">
-                                <strong>⚠️ Warning:</strong> Rejecting will force the user to Carry Over or Drop these {unlockRejectingGroup.items.length} item(s) via the Resolution Wizard.
+                                <strong>Warning:</strong> Rejecting will force the user to Carry Over or Drop these {unlockRejectingGroup.items.length} item(s) via the Resolution Wizard.
                             </p>
                         </div>
                         <div className="mb-4">

@@ -2836,7 +2836,7 @@ function MaintenanceControlPanel() {
 
       setMaintenanceMode(newValue);
       toast({
-        title: newValue ? '🔒 Maintenance Mode Enabled' : '✅ Maintenance Mode Disabled',
+        title: newValue ? 'Maintenance Mode Enabled' : 'Maintenance Mode Disabled',
         description: newValue
           ? 'All users are now locked out. The maintenance screen is active.'
           : 'The system is back online. Users can access the platform.',
@@ -3090,7 +3090,7 @@ function DeveloperZone() {
       setLastResult({ type: 'hard', ...data });
       setShowHardResetConfirm(false);
       toast({
-        title: '✅ Hard Reset Complete',
+        title: 'Hard Reset Complete',
         description: `Deleted ${data?.deleted_carry_over ?? 0} carry-over plans, reset ${data?.reset_parents ?? 0} parents, removed ${data?.deleted_duplicates ?? 0} duplicates.`,
         variant: 'success'
       });
@@ -3113,7 +3113,7 @@ function DeveloperZone() {
       setLastResult({ type: 'safe', ...data });
       setShowSafeResetConfirm(false);
       toast({
-        title: '✅ Safe Reset Complete',
+        title: 'Safe Reset Complete',
         description: `Reset ${data?.reset_count ?? 0} action plans to Open. No records deleted.`,
         variant: 'success'
       });

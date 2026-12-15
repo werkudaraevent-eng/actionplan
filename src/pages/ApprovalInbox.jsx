@@ -600,7 +600,7 @@ export default function ApprovalInbox() {
             </div>
             <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 mb-4">
               <p className="text-sm text-amber-800">
-                <strong>⚠️ Warning:</strong> Rejecting will force the user to Carry Over or Drop these {rejectingGroup.items.length} item(s) via the Resolution Wizard. Penalty scoring may apply. This cannot be undone.
+                <strong>Warning:</strong> Rejecting will force the user to Carry Over or Drop these {rejectingGroup.items.length} item(s) via the Resolution Wizard. Penalty scoring may apply. This cannot be undone.
               </p>
             </div>
             <div className="mb-4">

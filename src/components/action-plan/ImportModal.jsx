@@ -482,7 +482,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
         {/* SCROLLABLE CONTENT */}
         <div className="flex-1 overflow-y-auto p-6">
           {/* Subsidiary context badge — always visible across all steps */}
-          <SubsidiaryBanner icon="📤" prefix="Importing data into" variant="import" />
+          <SubsidiaryBanner icon="" prefix="Importing data into" variant="import" />
 
           {step === 1 && (
             <div className="space-y-5 mt-4">

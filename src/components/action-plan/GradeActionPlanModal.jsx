@@ -650,7 +650,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     </div>
                   ) : (
                     <div className="bg-amber-50 rounded-lg p-4 text-amber-700 text-sm border border-amber-100">
-                      ⚠️ No proof of evidence provided
+                      No proof of evidence provided
                     </div>
                   )}
 
@@ -840,7 +840,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                           : 'bg-rose-50 border border-rose-200 text-rose-700'
                           }`}>
                           <Target className="w-4 h-4" />
-                          <span>🎯 Target ({priorityLabel}): {targetScore}{targetScore < selectedThreshold ? ` (capped from ${selectedThreshold})` : ''}</span>
+                          <span>Target ({priorityLabel}): {targetScore}{targetScore < selectedThreshold ? ` (capped from ${selectedThreshold})` : ''}</span>
                           <span className="ml-auto text-xs font-bold">
                             {meetsTarget ? '✓ PASS' : '✗ BELOW TARGET'}
                           </span>

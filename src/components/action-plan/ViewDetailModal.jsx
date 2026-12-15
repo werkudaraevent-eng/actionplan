@@ -183,7 +183,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
       bg: 'from-rose-100 to-red-50 border-2 border-rose-500',
       iconBg: 'bg-rose-600 animate-pulse',
       Icon: Megaphone,
-      heading: '📢 CRITICAL — MANAGEMENT ATTENTION',
+      heading: 'CRITICAL — MANAGEMENT ATTENTION',
       headingColor: 'text-rose-900',
       subtext: 'This issue requires immediate intervention from Top Management.',
       subtextColor: 'text-rose-700',
@@ -197,7 +197,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
       bg: 'from-red-50 to-orange-50 border-2 border-red-300',
       iconBg: 'bg-red-500',
       Icon: ShieldAlert,
-      heading: '🚨 ESCALATED TO LEADER',
+      heading: 'ESCALATED TO LEADER',
       headingColor: 'text-red-800',
       subtext: 'Support requested from Department Leader.',
       subtextColor: 'text-red-600',
@@ -211,7 +211,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
       bg: 'from-amber-50 to-yellow-50 border-2 border-amber-200',
       iconBg: 'bg-amber-400',
       Icon: Hourglass,
-      heading: '⏳ BLOCKED — HANDLING INTERNALLY',
+      heading: 'BLOCKED — HANDLING INTERNALLY',
       headingColor: 'text-amber-800',
       subtext: 'The PIC is resolving this obstacle independently.',
       subtextColor: 'text-amber-600',
@@ -314,7 +314,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
     ? Math.max(0, Math.ceil((new Date(plan.temporary_unlock_expiry) - new Date()) / (1000 * 60 * 60 * 24)))
     : 0;
 
-  const displayStatus = isRevisionMode ? `⏳ Revision: ${revisionDaysLeft}d` : (plan.status || 'Open');
+  const displayStatus = isRevisionMode ? `Revision: ${revisionDaysLeft}d` : (plan.status || 'Open');
   const statusColor = isRevisionMode ? 'bg-amber-100 text-amber-800 border-amber-200' : (STATUS_COLORS[plan.status] || 'bg-gray-100 text-gray-700');
 
   const handleCopy = async () => {
@@ -366,7 +366,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                 resource_id: plan.id,
                 resource_type: 'ACTION_PLAN',
                 type: 'MENTION',
-                title: '💬 You were mentioned',
+                title: 'You were mentioned',
                 message: `${senderName} mentioned you in "${planLabel}"`,
               });
             });
@@ -386,7 +386,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                 resource_id: plan.id,
                 resource_type: 'ACTION_PLAN',
                 type: 'NEW_COMMENT',
-                title: isExecOrAdmin ? '📢 New Feedback from Management' : '💬 New Comment',
+                title: isExecOrAdmin ? 'New Feedback from Management' : 'New Comment',
                 message: `${senderName} commented on "${planLabel}"`,
               });
             });
@@ -488,7 +488,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
               resource_id: plan.id,
               resource_type: 'ACTION_PLAN',
               type: 'MANAGEMENT_INSTRUCTION',
-              title: '📢 Executive Directive',
+              title: 'Executive Directive',
               message: `Top Management has issued an instruction on "${planLabel}". Action required immediately.`,
             }));
 
@@ -649,11 +649,11 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                       return (
                         <div className="mt-3 space-y-1">
                           <p className={`text-sm font-medium ${severity === 'critical' ? 'text-rose-700' : severity === 'warning' ? 'text-red-600' : 'text-gray-600'}`}>
-                            ⏳ This item has been stalled for {days} {days === 1 ? 'day' : 'days'}.
+                            This item has been stalled for {days} {days === 1 ? 'day' : 'days'}.
                           </p>
                           {severity === 'critical' && (
                             <p className="text-sm font-bold text-rose-800 bg-rose-100 rounded px-2 py-1 inline-block">
-                              ⚠️ SLA BREACH: Immediate Action Required.
+                              SLA BREACH: Immediate Action Required.
                             </p>
                           )}
                         </div>
@@ -665,7 +665,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                       if (isExecOnBOD) {
                         return (
                           <p className="text-xs text-rose-600 font-medium italic">
-                            ℹ️ Use the instruction panel below to provide your direction.
+                            Use the instruction panel below to provide your direction.
                           </p>
                         );
                       }

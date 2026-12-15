@@ -1151,7 +1151,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
 
         await onSave(payloads, true); // Pass true to indicate bulk insert
         toast({
-          title: '✅ Plans Created',
+          title: 'Plans Created',
           description: `Successfully created ${payloads.length} action plans.`,
           variant: 'success'
         });
@@ -1199,7 +1199,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
             const coResult = await onCarryOver(editData.id);
             console.log('✅ [ActionPlanModal] Carry-over success:', coResult);
             toast({
-              title: '⏭️ Carried Over Successfully',
+              title: 'Carried Over Successfully',
               description: `Plan saved and carried over to ${coResult?.next_month || 'next month'} ${coResult?.next_year || ''} (max score: ${coResult?.max_possible_score ?? '—'}%).`,
               variant: 'success'
             });
@@ -1211,7 +1211,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
             // HARD ERROR: Save succeeded but carry-over INSERT failed (likely company_id NOT NULL violation)
             // Do NOT tell the user "it will work later" — it won't without the fix.
             toast({
-              title: '❌ Carry Over Failed',
+              title: 'Carry Over Failed',
               description: `Changes were saved, but the carry-over clone could NOT be created: ${coError.message}. Please contact your administrator.`,
               variant: 'error'
             });
@@ -1224,13 +1224,13 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
         if (finalFormData.is_drop_pending === true) {
           // Drop request requires management approval
           toast({
-            title: '⏳ Drop Request Submitted',
+            title: 'Drop Request Submitted',
             description: 'Your request has been sent to Management for approval. The plan is locked until a decision is made.',
             variant: 'warning'
           });
         } else {
           toast({
-            title: editData ? '✅ Changes Saved' : '✅ Action Plan Created',
+            title: editData ? 'Changes Saved' : 'Action Plan Created',
             description: editData
               ? `"${finalFormData.action_plan?.substring(0, 50) || 'Action plan'}${(finalFormData.action_plan?.length || 0) > 50 ? '...' : ''}" updated successfully.`
               : `New action plan created successfully.`,
@@ -1298,7 +1298,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   <ShieldAlert className="w-5 h-5 text-red-600" />
                 </div>
                 <div className="flex-1">
-                  <p className="font-bold text-red-800 text-base">⛔ Unlock Request Rejected</p>
+                  <p className="font-bold text-red-800 text-base">Unlock Request Rejected</p>
                   <p className="text-sm text-red-700 mt-1">
                     Your unlock request was rejected by Management. You <strong>cannot edit</strong> this plan.
                     You must permanently resolve this item to proceed.
@@ -1393,7 +1393,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     <AlertCircle className="w-5 h-5 text-amber-600" />
                   </div>
                   <div className="flex-1">
-                    <p className="font-bold text-amber-800 text-lg">⚠️ Revision Requested by Management</p>
+                    <p className="font-bold text-amber-800 text-lg">Revision Requested by Management</p>
                     <p className="text-sm text-amber-700 mt-1">Please address the following feedback before resubmitting:</p>
                     <div className="mt-3 p-3 bg-white border border-amber-300 rounded-lg">
                       <p className="text-amber-900 font-medium">"{editData.admin_feedback}"</p>
@@ -1453,7 +1453,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   {showRecallConfirm && (
                     <div className="mt-3 p-3 bg-amber-100 border border-amber-300 rounded-lg">
                       <p className="text-sm text-amber-800 font-medium mb-2">
-                        ⚠️ Are you sure you want to recall this submission?
+                        Are you sure you want to recall this submission?
                       </p>
                       <p className="text-xs text-amber-700 mb-3">
                         This will remove the plan from the Management Grading Queue and allow editing again.
@@ -1509,7 +1509,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
             <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-4 flex items-center gap-3">
               <Lock className="w-5 h-5 text-red-600 flex-shrink-0" />
               <div>
-                <p className="font-medium text-red-800">⚠ ADMIN OVERRIDE ACTIVE</p>
+                <p className="font-medium text-red-800">ADMIN OVERRIDE ACTIVE</p>
                 <p className="text-sm text-red-700">This plan is finalized/locked. Edits will modify the official record.</p>
               </div>
             </div>
@@ -1547,7 +1547,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   }`} />
                 <div className="flex-1">
                   <p className={`font-medium ${isDateOverrideEnabled ? 'text-amber-800' : 'text-gray-700'}`}>
-                    🔒 Modification period has ended ({editData.month} {editData.year})
+                    Modification period has ended ({editData.month} {editData.year})
                   </p>
                   <p className={`text-sm mt-1 ${isDateOverrideEnabled ? 'text-amber-700' : 'text-gray-600'}`}>
                     {dateLockMessage}
@@ -1578,7 +1578,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       </button>
                       {isDateOverrideEnabled && (
                         <span className="text-xs text-amber-600 font-medium">
-                          ⚠️ Changes will bypass the lock deadline
+                          Changes will bypass the lock deadline
                         </span>
                       )}
                     </div>
@@ -1674,7 +1674,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <option key={opt.id} value={opt.label}>{opt.label}</option>
                     ))}
                     {formData.category && !categoryOptions.some(o => o.label === formData.category) && (
-                      <option value="__CUSTOM__">📝 {formData.category}</option>
+                      <option value="__CUSTOM__">{formData.category}</option>
                     )}
                   </select>
                 </div>
@@ -1724,7 +1724,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                         <option key={opt.id} value={opt.label}>{opt.label}</option>
                       ))}
                       {formData.area_focus && !areaFocusOptions.some(o => o.label === formData.area_focus) && (
-                        <option value="__CUSTOM__">📝 {formData.area_focus}</option>
+                        <option value="__CUSTOM__">{formData.area_focus}</option>
                       )}
                       {areaFocusOptions.some(o => o.label === 'Other' || (o.value || '').toUpperCase() === 'OTHER') && (
                         <option value="__CUSTOM_ENTRY__" className="text-blue-700">+ Type Custom Focus Area...</option>
@@ -1784,7 +1784,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <option key={opt.id} value={opt.label}>{opt.label}</option>
                     ))}
                     {formData.goal_strategy && !goalOptions.some(o => o.label === formData.goal_strategy) && (
-                      <option value="__CUSTOM__">📝 {formData.goal_strategy}</option>
+                      <option value="__CUSTOM__">{formData.goal_strategy}</option>
                     )}
                     <option value="__CUSTOM_ENTRY__" className="text-blue-700">+ Type Custom Strategy...</option>
                   </select>
@@ -1841,7 +1841,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       <option key={opt.id} value={opt.label}>{opt.label}</option>
                     ))}
                     {formData.action_plan && !actionPlanOptions.some(o => o.label === formData.action_plan) && (
-                      <option value="__CUSTOM__">📝 {formData.action_plan}</option>
+                      <option value="__CUSTOM__">{formData.action_plan}</option>
                     )}
                     <option value="__CUSTOM_ENTRY__" className="text-blue-700">+ Type Custom Action Plan...</option>
                   </select>
@@ -2147,7 +2147,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   ))}
                 </select>
                 {!formData.blocker_category && (
-                  <p className="text-amber-600 text-xs mt-1">⚠️ Please select a blocker category</p>
+                  <p className="text-amber-600 text-xs mt-1">Please select a blocker category</p>
                 )}
               </div>
 
@@ -2203,7 +2203,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                 />
                 {!validateBlockerReason(blockerReason, formData.attention_level) && (
                   <p className="text-red-600 text-xs mt-1">
-                    ⚠️ Please provide at least {getMinReasonLength(formData.attention_level)} characters describing the blocker
+                    Please provide at least {getMinReasonLength(formData.attention_level)} characters describing the blocker
                     {formData.attention_level === 'Management_BOD' && ' (Management escalation requires more detail)'}
                   </p>
                 )}
@@ -2241,7 +2241,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   required
                 />
                 {(!resolutionNote || resolutionNote.trim().length < 5) && (
-                  <p className="text-amber-600 text-xs mt-1">⚠️ Please provide at least 5 characters explaining the resolution</p>
+                  <p className="text-amber-600 text-xs mt-1">Please provide at least 5 characters explaining the resolution</p>
                 )}
               </div>
             </div>
@@ -2271,7 +2271,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     required
                   />
                   {(!progressUpdate || progressUpdate.trim().length < 5) && (
-                    <p className="text-amber-600 text-xs mt-1">⚠️ Please provide at least 5 characters describing the progress</p>
+                    <p className="text-amber-600 text-xs mt-1">Please provide at least 5 characters describing the progress</p>
                   )}
                 </div>
               )}
@@ -2369,7 +2369,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               onFileUnstaged={handleFileUnstaged}
             />
             {evidenceRequired && attachments.length === 0 && (
-              <p className="text-amber-600 text-xs mt-2">⚠️ At least one evidence attachment is required for {formData.status} status.</p>
+              <p className="text-amber-600 text-xs mt-2">At least one evidence attachment is required for {formData.status} status.</p>
             )}
           </div>
 
@@ -2406,7 +2406,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   </div>
                 ) : failureReasons.length === 0 ? (
                   <div className="text-amber-600 text-sm py-2">
-                    ⚠️ No failure reasons configured. Please contact admin to add options in Settings.
+                    No failure reasons configured. Please contact admin to add options in Settings.
                   </div>
                 ) : (
                   <>
@@ -2444,7 +2444,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                           required
                         />
                         {otherReason.trim().length < 3 && (
-                          <p className="text-amber-600 text-xs mt-1">⚠️ Please provide at least 3 characters</p>
+                          <p className="text-amber-600 text-xs mt-1">Please provide at least 3 characters</p>
                         )}
                       </div>
                     )}
@@ -2488,7 +2488,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     />
                     {isTooShort && (
                       <p className="text-amber-600 text-xs mt-1">
-                        ⚠️ {isStrictDrop
+                        {isStrictDrop
                           ? `Justification is too short. Please provide at least ${minChars} characters (${gapAnalysis ? gapAnalysis.trim().length : 0}/${minChars}).`
                           : `Please provide at least ${minChars} characters of detail`
                         }
@@ -2545,7 +2545,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                       {/* Priority Check: Show different text based on admin drop policy */}
                       {isDropApprovalRequired(editData || formData, dropPolicy) ? (
                         <span className="text-amber-600 font-medium">
-                          ⚠️ Requires Management Approval. A detailed justification must be provided.
+                          Requires Management Approval. A detailed justification must be provided.
                         </span>
                       ) : (
                         "Mark as not achieved without carrying over."
@@ -2829,27 +2829,27 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-sm text-amber-800 space-y-1.5">
                 {stagedPaths.length > 0 && (
                   <p className="flex items-center gap-2">
-                    <span className="font-medium">📎 {stagedPaths.length} uploaded file{stagedPaths.length !== 1 ? 's' : ''}</span>
+                    <span className="font-medium">{stagedPaths.length} uploaded file{stagedPaths.length !== 1 ? 's' : ''}</span>
                     <span className="text-amber-600">will be permanently deleted</span>
                   </p>
                 )}
                 {hasNewAttachments && stagedPaths.length === 0 && (
-                  <p>🔗 {newAttachmentCount} added link{newAttachmentCount !== 1 ? 's' : ''} will be discarded.</p>
+                  <p>{newAttachmentCount} added link{newAttachmentCount !== 1 ? 's' : ''} will be discarded.</p>
                 )}
                 {hasNewAttachments && stagedPaths.length > 0 && newAttachmentCount > stagedPaths.length && (
-                  <p>🔗 {newAttachmentCount - stagedPaths.length} added link{(newAttachmentCount - stagedPaths.length) !== 1 ? 's' : ''} will also be discarded.</p>
+                  <p>{newAttachmentCount - stagedPaths.length} added link{(newAttachmentCount - stagedPaths.length) !== 1 ? 's' : ''} will also be discarded.</p>
                 )}
                 {(hasTextChanges || hasGapChanges) && (
-                  <p>📝 Your notes and text entries will be discarded.</p>
+                  <p>Your notes and text entries will be discarded.</p>
                 )}
                 {hasStatusChange && (
-                  <p>🔄 Status change from <strong>{editData.status}</strong> → <strong>{formData.status}</strong> will be reverted.</p>
+                  <p>Status change from <strong>{editData.status}</strong> → <strong>{formData.status}</strong> will be reverted.</p>
                 )}
                 {hasRemarkChange && (
-                  <p>✏️ Your remark edits will be discarded.</p>
+                  <p>Your remark edits will be discarded.</p>
                 )}
                 {hasNewPlanFields && (
-                  <p>📄 Your filled-in plan details will be discarded.</p>
+                  <p>Your filled-in plan details will be discarded.</p>
                 )}
                 {/* Fallback: safety net if isDirty is true but no specific condition renders */}
                 {!stagedPaths.length && !hasNewAttachments && !hasTextChanges && !hasGapChanges && !hasStatusChange && !hasRemarkChange && !hasNewPlanFields && (

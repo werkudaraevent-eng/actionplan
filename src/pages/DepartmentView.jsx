@@ -856,7 +856,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-800 truncate">{plan.action_plan || plan.indicator || 'Untitled Plan'}</p>
                     </div>
-                    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${vs.color}`}>
+                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full whitespace-nowrap ${vs.color}`}>
                       {vs.label}
                     </span>
                   </div>
@@ -864,7 +864,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
               })}
             </div>
             {remainingCount > 0 && (
-              <p className="text-xs text-gray-400 mt-1">...and {remainingCount} more item{remainingCount > 1 ? 's' : ''}</p>
+              <p className="text-xs text-gray-500 mt-1">...and {remainingCount} more item{remainingCount > 1 ? 's' : ''}</p>
             )}
           </div>
         ),
@@ -2444,7 +2444,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                   <p className="text-xs text-gray-500 uppercase tracking-wider">Items Recalled</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-3xl font-bold text-gray-400">0</p>
+                  <p className="text-3xl font-bold text-gray-500">0</p>
                   <p className="text-xs text-gray-500 uppercase tracking-wider">In Grading Queue</p>
                 </div>
               </div>

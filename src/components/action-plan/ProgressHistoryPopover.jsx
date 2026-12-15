@@ -203,13 +203,13 @@ export default function ProgressHistoryPopover({ actionPlanId, hasLogs = false }
                 <div className={index === 0 ? '' : 'opacity-70'}>
                   {/* Date & User */}
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] text-gray-500 font-medium">
+                    <span className="text-xs text-gray-500 font-medium">
                       {formatDate(log.created_at)}
                     </span>
                     {log.profiles?.full_name && (
                       <>
                         <span className="text-gray-300">•</span>
-                        <span className="text-[10px] text-gray-500 flex items-center gap-1">
+                        <span className="text-xs text-gray-500 flex items-center gap-1">
                           <User className="w-2.5 h-2.5" />
                           {log.profiles.full_name}
                         </span>
@@ -235,7 +235,7 @@ export default function ProgressHistoryPopover({ actionPlanId, hasLogs = false }
       {/* Footer */}
       {logs.length > 0 && (
         <div className="px-3 py-2 bg-gray-50 border-t border-gray-100">
-          <p className="text-[10px] text-gray-400 text-center">
+          <p className="text-xs text-gray-500 text-center">
             Showing {logs.length} most recent • Click row for full history
           </p>
         </div>

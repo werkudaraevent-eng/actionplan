@@ -111,12 +111,12 @@ export default function KPICard({
                 {yoyGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                 <span>{yoyGap > 0 ? '+' : ''}{yoyGap}%</span>
               </div>
-              <span className="text-[8px] uppercase tracking-wider text-white/50 font-medium">vs Last Year</span>
+              <span className="text-xs text-white/80 font-medium whitespace-nowrap">vs Last Year</span>
             </div>
           ) : (
             <div className="flex flex-col items-center">
               <span className="text-xs font-bold text-white/30">—</span>
-              <span className="text-[8px] uppercase tracking-wider text-white/30 font-medium">vs Last Year</span>
+              <span className="text-xs text-white/70 font-medium whitespace-nowrap">vs Last Year</span>
             </div>
           )}
           
@@ -127,12 +127,12 @@ export default function KPICard({
                 {targetGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                 <span>{targetGap > 0 ? '+' : ''}{targetGap}%</span>
               </div>
-              <span className="text-[8px] uppercase tracking-wider text-white/50 font-medium">vs Target</span>
+              <span className="text-xs text-white/80 font-medium whitespace-nowrap">vs Target</span>
             </div>
           ) : (
             <div className="flex flex-col items-center">
               <span className="text-xs font-bold text-white/30">—</span>
-              <span className="text-[8px] uppercase tracking-wider text-white/30 font-medium">vs Target</span>
+              <span className="text-xs text-white/70 font-medium whitespace-nowrap">vs Target</span>
             </div>
           )}
         </div>
@@ -158,7 +158,7 @@ export default function KPICard({
       {/* Date Context Badge - positioned top-right of card */}
       {/* YTD badges get amber highlight to indicate performance context vs inventory */}
       {badge && (
-        <span className={`absolute top-2 right-2 text-[10px] font-medium px-2 py-0.5 rounded-full ${
+        <span className={`absolute top-2 right-2 text-[11px] font-medium px-2 py-0.5 rounded-full ${
           badge === 'YTD' 
             ? 'bg-amber-500/30 text-amber-100 border border-amber-400/40' 
             : 'bg-white/20 text-white/90'

@@ -74,7 +74,7 @@ export default function PriorityFocusWidget({ plans }) {
             <CheckCircle2 className="w-5 h-5 text-green-600" />
           </div>
           <p className="text-green-700 font-medium text-sm">All caught up!</p>
-          <p className="text-gray-400 text-xs mt-1">No overdue items</p>
+          <p className="text-gray-500 text-xs mt-1">No overdue items</p>
         </div>
       ) : (
         <div className="flex-1 overflow-y-auto pr-1 space-y-2">
@@ -93,11 +93,11 @@ export default function PriorityFocusWidget({ plans }) {
                     {item.action_plan || item.goal_strategy || 'Untitled'}
                   </p>
                   {(item.legacy_pic_text || item.pic) && (
-                    <p className="text-[10px] text-gray-500 mt-0.5">PIC: {item.legacy_pic_text || item.pic}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">PIC: {item.legacy_pic_text || item.pic}</p>
                   )}
                 </div>
                 <div className="flex flex-col items-end gap-0.5 flex-shrink-0">
-                  <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${item.isOverdue
+                  <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${item.isOverdue
                       ? 'bg-red-200 text-red-800'
                       : 'bg-amber-200 text-amber-800'
                     }`}>

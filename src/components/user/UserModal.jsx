@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { passwordResetRedirectUrl } from '../../utils/passwordRecovery';
 import { useAuth } from '../../context/AuthContext';
 import SubsidiaryBanner from '../common/SubsidiaryBanner';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 const ROLES = [
   { value: 'holding_admin', label: 'Holding Admin', icon: Crown, description: 'Absolute access to all subsidiaries and holding-level settings', color: 'amber', restricted: true },
@@ -213,22 +214,23 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
     }
   };
 
+  const dialogRef = useDialogA11y({ isOpen, onClose, disabled: saving });
   if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md max-h-[85vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl w-full max-w-md max-h-[85vh] flex flex-col">
         {/* Header - Sticky */}
         <div className="flex items-center justify-between p-5 border-b border-gray-100 shrink-0">
           <h2 className="text-lg font-semibold text-gray-800">
             {isEdit ? 'Edit User' : 'Add New User'}
           </h2>
-          <button
+          <button aria-label="Close"
             onClick={onClose}
             disabled={saving}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+            className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -259,7 +261,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                   }`}
               />
               {isEdit && (
-                <p className="text-xs text-gray-400 mt-1">Email cannot be changed</p>
+                <p className="text-xs text-gray-500 mt-1">Email cannot be changed</p>
               )}
             </div>
 
@@ -294,11 +296,11 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                     gray: isSelected ? 'border-gray-500 bg-gray-50 ring-2 ring-gray-500' : 'border-gray-200 hover:border-gray-300',
                   };
                   const iconColorClasses = {
-                    amber: isSelected ? 'text-amber-600' : 'text-gray-400',
-                    purple: isSelected ? 'text-purple-600' : 'text-gray-400',
-                    indigo: isSelected ? 'text-indigo-600' : 'text-gray-400',
-                    blue: isSelected ? 'text-blue-700' : 'text-gray-400',
-                    gray: isSelected ? 'text-gray-600' : 'text-gray-400',
+                    amber: isSelected ? 'text-amber-600' : 'text-gray-500',
+                    purple: isSelected ? 'text-purple-600' : 'text-gray-500',
+                    indigo: isSelected ? 'text-indigo-600' : 'text-gray-500',
+                    blue: isSelected ? 'text-blue-700' : 'text-gray-500',
+                    gray: isSelected ? 'text-gray-600' : 'text-gray-500',
                   };
                   const textColorClasses = {
                     amber: isSelected ? 'text-amber-700' : 'text-gray-700',
@@ -320,7 +322,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                           {role.label}
                         </span>
                       </div>
-                      <p className="text-[10px] text-gray-500 leading-tight">{role.description}</p>
+                      <p className="text-xs text-gray-500 leading-tight">{role.description}</p>
                     </button>
                   );
                 })}
@@ -450,14 +452,14 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                             {dept.code} - {dept.name}
                           </span>
                           {archivedCodes.has(dept.code) && (
-                            <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-medium" title="Archived department. Access here only keeps its past plans visible.">
+                            <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 text-xs font-medium" title="Archived department. Access here only keeps its past plans visible.">
                               Archived
                             </span>
                           )}
                         </label>
                       ))}
                     {additionalOptions.length === 0 && (
-                      <p className="text-xs text-gray-400 text-center py-2">
+                      <p className="text-xs text-gray-500 text-center py-2">
                         {formData.department_code ? 'No other departments available' : 'Select primary department first'}
                       </p>
                     )}
@@ -527,7 +529,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                   {/* Divider */}
                   <div className="flex items-center gap-3 mb-4">
                     <div className="flex-1 h-px bg-gray-200"></div>
-                    <span className="text-xs text-gray-400 font-medium">OR</span>
+                    <span className="text-xs text-gray-500 font-medium">OR</span>
                     <div className="flex-1 h-px bg-gray-200"></div>
                   </div>
 
@@ -547,7 +549,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-400 hover:text-gray-600 transition-colors"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-gray-500 hover:text-gray-600 transition-colors"
                       >
                         {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>

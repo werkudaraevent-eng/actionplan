@@ -416,11 +416,11 @@ function AppRoutes() {
            announcementType === 'warning' ? <AlertTriangle className="w-4 h-4 shrink-0" /> :
            <Info className="w-4 h-4 shrink-0" />}
           <p className="flex-1 truncate">{announcementText}</p>
-          <button
+          <button aria-label="Dismiss announcement"
             onClick={dismissAnnouncement}
             className="p-1 rounded hover:bg-black/10 transition-colors shrink-0"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </div>
       )}

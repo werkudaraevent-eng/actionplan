@@ -406,7 +406,7 @@ export default function ApprovalInbox() {
           ) : groupedRequests.length === 0 ? (
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Check className="w-8 h-8 text-gray-400" />
+                <Check className="w-8 h-8 text-gray-500" />
               </div>
               <h3 className="text-lg font-medium text-gray-800 mb-2">All caught up!</h3>
               <p className="text-gray-500">No pending unlock requests for this subsidiary.</p>
@@ -434,7 +434,7 @@ export default function ApprovalInbox() {
                             <FileStack className="w-4 h-4 text-blue-600" />
                             <span className="text-sm font-semibold text-blue-700">{group.items.length} Item{group.items.length !== 1 ? 's' : ''}</span>
                           </div>
-                          <div className="flex items-center gap-1 text-xs text-gray-400">
+                          <div className="flex items-center gap-1 text-xs text-gray-500">
                             <Clock className="w-3.5 h-3.5" />
                             Requested {formatRelativeTime(group.unlock_requested_at)}
                           </div>
@@ -496,7 +496,7 @@ export default function ApprovalInbox() {
           ) : groupedActiveUnlocks.length === 0 ? (
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center">
               <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Lock className="w-8 h-8 text-gray-400" />
+                <Lock className="w-8 h-8 text-gray-500" />
               </div>
               <h3 className="text-lg font-medium text-gray-800 mb-2">No active unlocks</h3>
               <p className="text-gray-500">All plans in this subsidiary are currently locked or have expired.</p>
@@ -546,7 +546,7 @@ export default function ApprovalInbox() {
                               <Timer className="w-4 h-4" />
                               <span className="text-sm font-semibold">{timeRemaining}</span>
                             </div>
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-gray-500">
                               Expires {formatExpiryDisplay(group.approved_until)}
                             </span>
                           </div>
@@ -650,7 +650,7 @@ export default function ApprovalInbox() {
             {customExpiryDate && (
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 flex items-center gap-2">
                 <Unlock className="w-4 h-4 text-blue-700 flex-shrink-0" />
-                <p className="text-sm text-[#02378D]">Will re-lock on <strong>{formatExpiryDisplay(customExpiryDate)}</strong></p>
+                <p className="text-sm text-brand">Will re-lock on <strong>{formatExpiryDisplay(customExpiryDate)}</strong></p>
               </div>
             )}
             <div className="flex gap-3">
@@ -689,7 +689,7 @@ export default function ApprovalInbox() {
             </div>
             <div className="bg-gray-50 rounded-lg px-4 py-3 mb-4 text-sm text-gray-600">
               <span className="font-medium">Current expiry:</span> {formatExpiryDisplay(revokeTarget.approved_until)}
-              <span className="ml-2 text-gray-400">({formatTimeRemaining(revokeTarget.approved_until)})</span>
+              <span className="ml-2 text-gray-500">({formatTimeRemaining(revokeTarget.approved_until)})</span>
             </div>
             <div className="flex gap-3">
               <button onClick={() => { setRevokeConfirmOpen(false); setRevokeTarget(null); }}

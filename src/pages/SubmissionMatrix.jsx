@@ -16,7 +16,7 @@ function pct(value) {
 const CELL_STYLES = {
   finalized: 'bg-emerald-50 text-emerald-700 border-emerald-200',
   partial: 'bg-amber-50 text-amber-700 border-amber-200',
-  none: 'bg-slate-50 text-slate-400 border-slate-200',
+  none: 'bg-slate-50 text-slate-500 border-slate-200',
   na: 'bg-white text-slate-300 border-slate-100',
 };
 
@@ -91,12 +91,12 @@ export default function SubmissionMatrix() {
       <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-6 py-4 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#02378D]">Submission Tracker</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand">Submission Tracker</p>
             <h1 className="text-2xl font-black text-slate-950">Monthly Submission Matrix</h1>
             <p className="mt-1 text-sm text-slate-500">{companyName}</p>
           </div>
           <div className="flex items-center gap-2">
-            <select value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+            <select aria-label="Year" value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
           </div>
@@ -118,7 +118,7 @@ export default function SubmissionMatrix() {
           </div>
         ) : loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-slate-500" />
             <span className="ml-2 text-slate-500">Loading plans...</span>
           </div>
         ) : matrix.rows.length === 0 ? (
@@ -141,13 +141,13 @@ export default function SubmissionMatrix() {
                     <td className="sticky left-0 z-10 bg-white px-4 py-2.5">
                       <p className="font-bold text-slate-800">
                         {row.code}
-                        {row.activePeriod && <span className="ml-1.5 font-medium text-[10px] text-slate-400">{row.activePeriod}</span>}
+                        {row.activePeriod && <span className="ml-1.5 font-medium text-xs text-slate-500">{row.activePeriod}</span>}
                       </p>
-                      <p className="max-w-[180px] truncate text-[11px] text-slate-400">{row.name}</p>
+                      <p className="max-w-[180px] truncate text-xs text-slate-500">{row.name}</p>
                     </td>
                     {row.cells.map((cell) => (
                       <td key={cell.month} className="px-1.5 py-2 text-center">
-                        <div className={`mx-auto flex h-10 w-14 flex-col items-center justify-center rounded-lg border text-[11px] font-bold ${CELL_STYLES[cell.state]}`} title={`${cell.month}: ${cell.submitted}/${cell.total} submitted`}>
+                        <div className={`mx-auto flex h-10 w-14 flex-col items-center justify-center rounded-lg border text-xs font-bold ${CELL_STYLES[cell.state]}`} title={`${cell.month}: ${cell.submitted}/${cell.total} submitted`}>
                           {cell.state === 'finalized' && <CheckCircle2 className="h-3.5 w-3.5" />}
                           {cell.state === 'partial' && <span>{cell.submitted}/{cell.total}</span>}
                           {cell.state === 'none' && <Clock className="h-3.5 w-3.5" />}

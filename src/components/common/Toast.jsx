@@ -48,11 +48,11 @@ function ToastItem({ id, title, description, variant = 'info', onDismiss }) {
         {title && <p className="font-semibold text-sm">{title}</p>}
         {description && <p className="text-sm opacity-90 mt-0.5">{description}</p>}
       </div>
-      <button
+      <button aria-label="Dismiss notification"
         onClick={() => onDismiss(id)}
         className="flex-shrink-0 p-1 hover:bg-white/20 rounded transition-colors"
       >
-        <X className="w-4 h-4" />
+        <X className="w-4 h-4" aria-hidden="true" />
       </button>
     </div>
   );

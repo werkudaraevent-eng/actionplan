@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Lock, Search, Unlock, X, Calendar, FileText, Loader2 } from 'lucide-react';
 import { formatLockDeadline } from '../../utils/lockUtils';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 /**
  * LockContextModal - Decision modal for locked periods
@@ -32,6 +33,7 @@ export default function LockContextModal({
   const [reason, setReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
+  const dialogRef = useDialogA11y({ isOpen, onClose: () => handleClose(), disabled: submitting });
   if (!isOpen) return null;
 
   const handleReviewData = () => {
@@ -71,7 +73,7 @@ export default function LockContextModal({
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden">
         {/* Header */}
         <div className="bg-amber-50 border-b border-amber-100 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -83,11 +85,11 @@ export default function LockContextModal({
               <p className="text-sm text-amber-600">This period requires attention</p>
             </div>
           </div>
-          <button
+          <button aria-label="Close"
             onClick={handleClose}
-            className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-1.5 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 

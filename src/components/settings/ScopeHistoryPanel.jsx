@@ -104,7 +104,7 @@ export default function ScopeHistoryPanel({ companyId, divisions = [], onRolledB
                     {operation.archived_department_code && <span className="block text-xs text-gray-500">{operation.archived_department_code} archived</span>}
                     {operation.is_backdated && <span className="block text-xs text-amber-700">Backdated — {operation.backdate_reason}</span>}
                   </td>
-                  <td className="px-4 py-3 text-gray-700 whitespace-nowrap"><span className="inline-flex items-center gap-1"><CalendarClock className="w-3.5 h-3.5 text-gray-400" />{MONTHS[operation.effective_month - 1]} {operation.effective_year}</span></td>
+                  <td className="px-4 py-3 text-gray-700 whitespace-nowrap"><span className="inline-flex items-center gap-1"><CalendarClock className="w-3.5 h-3.5 text-gray-500" />{MONTHS[operation.effective_month - 1]} {operation.effective_year}</span></td>
                   <td className="px-4 py-3 text-gray-600 whitespace-nowrap">{operation.affected_plan_count} plans · {operation.affected_user_count} people</td>
                   <td className="px-4 py-3">
                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${operation.status === 'applied' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>{operation.status === 'applied' ? 'Applied' : 'Reversed'}</span>

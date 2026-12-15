@@ -199,12 +199,13 @@ export default function UsageAnalytics() {
       <div className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-6 py-4 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#02378D]">Platform Insights</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand">Platform Insights</p>
             <h1 className="text-2xl font-black text-slate-950">Usage Analytics</h1>
             <p className="mt-1 text-sm text-slate-500">{companyName}</p>
           </div>
           <div className="flex items-center gap-2">
             <select
+              aria-label="Date range"
               value={rangeDays}
               onChange={(e) => setRangeDays(Number(e.target.value))}
               className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700"
@@ -223,14 +224,14 @@ export default function UsageAnalytics() {
           </div>
         ) : loading ? (
           <div className="flex items-center justify-center py-20">
-            <Loader2 className="h-6 w-6 animate-spin text-slate-400" />
+            <Loader2 className="h-6 w-6 animate-spin text-slate-500" />
             <span className="ml-2 text-slate-500">Loading usage data...</span>
           </div>
         ) : !hasData ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
             <Activity className="mx-auto h-10 w-10 text-slate-300" />
             <p className="mt-3 text-sm font-semibold text-slate-600">No usage data yet.</p>
-            <p className="mt-1 text-sm text-slate-400">Events start recording from this release. Check back after users open the platform.</p>
+            <p className="mt-1 text-sm text-slate-500">Events start recording from this release. Check back after users open the platform.</p>
           </div>
         ) : (
           <div className="space-y-6">
@@ -251,7 +252,7 @@ export default function UsageAnalytics() {
               <div className="rounded-2xl border border-slate-200 bg-white p-4">
                 <div className="flex items-center gap-2 text-slate-500"><CalendarClock className="h-4 w-4" /><span className="text-xs font-bold uppercase tracking-wide">WAU (latest)</span></div>
                 <p className="mt-2 text-2xl font-black text-slate-900">{activeUsers.latestWau}</p>
-                <p className="text-[11px] text-slate-400">{activeUsers.stickiness}% stickiness (DAU/WAU)</p>
+                <p className="text-xs text-slate-500">{activeUsers.stickiness}% stickiness (DAU/WAU)</p>
               </div>
             </div>
 
@@ -264,12 +265,12 @@ export default function UsageAnalytics() {
                   <div className="flex">
                     <div className="w-10" />
                     {HOURS.map((h) => (
-                      <div key={h} className="flex-1 text-center text-[9px] text-slate-400">{h % 3 === 0 ? h : ''}</div>
+                      <div key={h} className="flex-1 text-center text-xs text-slate-500">{h % 3 === 0 ? h : ''}</div>
                     ))}
                   </div>
                   {heatmap.grid.map((row, dayIdx) => (
                     <div key={dayIdx} className="flex items-center">
-                      <div className="w-10 text-[11px] font-semibold text-slate-500">{DAY_LABELS[dayIdx]}</div>
+                      <div className="w-10 text-xs font-semibold text-slate-500">{DAY_LABELS[dayIdx]}</div>
                       {row.map((count, hour) => (
                         <div
                           key={hour}
@@ -280,7 +281,7 @@ export default function UsageAnalytics() {
                       ))}
                     </div>
                   ))}
-                  <div className="mt-3 flex items-center justify-end gap-1 text-[10px] text-slate-400">
+                  <div className="mt-3 flex items-center justify-end gap-1 text-xs text-slate-500">
                     <span>Less</span>
                     <span className="h-3 w-3 rounded-sm bg-slate-50 border border-slate-200" />
                     <span className="h-3 w-3 rounded-sm bg-blue-200" />
@@ -351,7 +352,7 @@ export default function UsageAnalytics() {
               </div>
               <p className="mb-4 text-sm text-slate-500">Views vs. writes — a high view:write ratio means {groupMode === 'user' ? 'the user browses/tracks' : 'the team browses/tracks'}, not just submits</p>
               {engagement.length === 0 ? (
-                <p className="py-6 text-center text-sm text-slate-400">No {groupMode === 'user' ? 'user' : 'department'}-tagged events in range.</p>
+                <p className="py-6 text-center text-sm text-slate-500">No {groupMode === 'user' ? 'user' : 'department'}-tagged events in range.</p>
               ) : (
                 <div className="space-y-3">
                   {engagement.map((d) => (

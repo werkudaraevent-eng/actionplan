@@ -165,11 +165,11 @@ export default function UnifiedPageHeader({
           <div className="flex items-center gap-3">
             {/* Back Button (optional) */}
             {onBack && (
-              <button
+              <button aria-label="Back"
                 onClick={onBack}
                 className="p-2 -ml-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-5 h-5" aria-hidden="true" />
               </button>
             )}
             <div>
@@ -191,7 +191,7 @@ export default function UnifiedPageHeader({
             {/* LEFT: Search Bar */}
             <div className="w-64 min-w-[200px] flex-shrink-0">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -202,7 +202,8 @@ export default function UnifiedPageHeader({
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery?.('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -235,9 +236,9 @@ export default function UnifiedPageHeader({
                 >
                   <Calendar className="w-4 h-4 text-gray-500" />
                   <span className="text-sm font-medium text-gray-700">{startMonth}</span>
-                  <span className="text-gray-400 text-sm">—</span>
+                  <span className="text-gray-500 text-sm">—</span>
                   <span className="text-sm font-medium text-gray-700">{endMonth}</span>
-                  <ChevronDown className={`w-3 h-3 text-gray-400 transition-transform ${isMonthRangeOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform ${isMonthRangeOpen ? 'rotate-180' : ''}`} />
                   {/* Clear month filter button */}
                   {(startMonth !== 'Jan' || endMonth !== 'Dec') && (
                     <button
@@ -245,7 +246,7 @@ export default function UnifiedPageHeader({
                         e.stopPropagation();
                         clearMonthFilter();
                       }}
-                      className="ml-1 text-gray-400 hover:text-gray-600"
+                      className="ml-1 text-gray-500 hover:text-gray-600"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -258,7 +259,7 @@ export default function UnifiedPageHeader({
                     <div className="absolute top-full left-0 mt-2 w-[260px] bg-white border border-gray-100 rounded-xl shadow-xl z-[60] overflow-hidden">
                       {/* Quick Period Presets */}
                       <div className="p-2 border-b border-gray-100">
-                        <p className="px-2 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Quick Select</p>
+                        <p className="px-2 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Quick Select</p>
                         <div className="grid grid-cols-2 gap-1 mt-1">
                           <button
                             onClick={() => {
@@ -316,11 +317,11 @@ export default function UnifiedPageHeader({
 
                       {/* Manual Month Range Pickers */}
                       <div className="p-2">
-                        <p className="px-2 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Custom Range</p>
+                        <p className="px-2 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Custom Range</p>
                         <div className="flex gap-2 mt-1">
                           {/* Start Month */}
                           <div className="flex-1">
-                            <p className="px-2 py-0.5 text-[10px] font-medium text-gray-400 uppercase">From</p>
+                            <p className="px-2 py-0.5 text-xs font-medium text-gray-500 uppercase">From</p>
                             <div className="max-h-36 overflow-y-auto p-0.5">
                               {MONTHS_ORDER.map((month) => (
                                 <button
@@ -345,7 +346,7 @@ export default function UnifiedPageHeader({
                           </div>
                           {/* End Month */}
                           <div className="flex-1">
-                            <p className="px-2 py-0.5 text-[10px] font-medium text-gray-400 uppercase">To</p>
+                            <p className="px-2 py-0.5 text-xs font-medium text-gray-500 uppercase">To</p>
                             <div className="max-h-36 overflow-y-auto p-0.5">
                               {MONTHS_ORDER.map((month) => (
                                 <button

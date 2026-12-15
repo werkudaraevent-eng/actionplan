@@ -23,12 +23,12 @@ function SearchableUserSelect({ value, onChange, users, placeholder, excludeId }
     <div className="relative">
       <div
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm cursor-pointer flex items-center justify-between focus-within:ring-2 focus-within:ring-[#02378D]/20 focus-within:border-[#02378D]"
+        className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm cursor-pointer flex items-center justify-between focus-within:ring-2 focus-within:ring-brand/20 focus-within:border-brand"
       >
-        <span className={selectedUser ? 'text-gray-900' : 'text-gray-400'}>
+        <span className={selectedUser ? 'text-gray-900' : 'text-gray-500'}>
           {selectedUser ? `${selectedUser.full_name} (${selectedUser.email})` : placeholder || '— Select user —'}
         </span>
-        <ChevronDown className="w-4 h-4 text-gray-400" />
+        <ChevronDown className="w-4 h-4 text-gray-500" />
       </div>
 
       {isOpen && (
@@ -41,13 +41,13 @@ function SearchableUserSelect({ value, onChange, users, placeholder, excludeId }
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name or email..."
-                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#02378D]/20 focus:border-[#02378D]"
+                className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand"
                 autoFocus
               />
             </div>
             <div className="max-h-48 overflow-y-auto">
               {filtered.length === 0 ? (
-                <p className="px-3 py-2 text-sm text-gray-400">No users found</p>
+                <p className="px-3 py-2 text-sm text-gray-500">No users found</p>
               ) : (
                 filtered.map(u => (
                   <button
@@ -57,7 +57,7 @@ function SearchableUserSelect({ value, onChange, users, placeholder, excludeId }
                   >
                     <div>
                       <p className="font-medium">{u.full_name}</p>
-                      <p className="text-xs text-gray-400">{u.email} · {u.department_code}</p>
+                      <p className="text-xs text-gray-500">{u.email} · {u.department_code}</p>
                     </div>
                     {value === u.id && <Check className="w-4 h-4 text-blue-600" />}
                   </button>
@@ -596,7 +596,7 @@ export default function BulkOperationsPage() {
                     <button
                       onClick={() => setTransferMonthFilter('all')}
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
-                        transferMonthFilter === 'all' ? 'bg-[#02378D] text-white border-[#02378D]' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                        transferMonthFilter === 'all' ? 'bg-brand text-white border-brand' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
                       }`}
                     >
                       All Months ({affectedPlans.length})
@@ -604,7 +604,7 @@ export default function BulkOperationsPage() {
                     <button
                       onClick={() => setTransferMonthFilter('future')}
                       className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
-                        transferMonthFilter === 'future' ? 'bg-[#02378D] text-white border-[#02378D]' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
+                        transferMonthFilter === 'future' ? 'bg-brand text-white border-brand' : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50'
                       }`}
                     >
                       This Month & Future Only
@@ -643,13 +643,13 @@ export default function BulkOperationsPage() {
                 <div className="max-h-48 overflow-y-auto border border-gray-100 rounded-lg divide-y divide-gray-100">
                   {filteredAffectedPlans.slice(0, 20).map(plan => (
                     <div key={plan.id} className="px-3 py-2 text-sm flex items-center gap-3">
-                      <span className="text-xs font-mono text-gray-400">{plan.department_code}</span>
+                      <span className="text-xs font-mono text-gray-500">{plan.department_code}</span>
                       <span className="text-xs text-gray-500">{plan.month}</span>
                       <span className="text-gray-700 truncate flex-1">{plan.action_plan}</span>
                     </div>
                   ))}
                   {filteredAffectedPlans.length > 20 && (
-                    <div className="px-3 py-2 text-xs text-gray-400 text-center">
+                    <div className="px-3 py-2 text-xs text-gray-500 text-center">
                       +{filteredAffectedPlans.length - 20} more plans
                     </div>
                   )}
@@ -658,7 +658,7 @@ export default function BulkOperationsPage() {
                 <button
                   onClick={handleTransfer}
                   disabled={transferring}
-                  className="mt-4 w-full py-2.5 bg-[#02378D] text-white rounded-lg font-semibold text-sm hover:bg-blue-900 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="mt-4 w-full py-2.5 bg-brand text-white rounded-lg font-semibold text-sm hover:bg-blue-900 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   {transferring ? (
                     <><Loader2 className="w-4 h-4 animate-spin" /> Transferring...</>
@@ -828,7 +828,7 @@ export default function BulkOperationsPage() {
                     <button
                       onClick={handleBulkApply}
                       disabled={applying}
-                      className="px-4 py-2 bg-[#02378D] text-white rounded-lg text-sm font-medium hover:bg-blue-900 disabled:opacity-50 flex items-center gap-1.5"
+                      className="px-4 py-2 bg-brand text-white rounded-lg text-sm font-medium hover:bg-blue-900 disabled:opacity-50 flex items-center gap-1.5"
                     >
                       {applying ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                       Apply to {selectedIds.size}
@@ -846,7 +846,7 @@ export default function BulkOperationsPage() {
                   Loading plans...
                 </div>
               ) : filteredBulkPlans.length === 0 ? (
-                <div className="p-8 text-center text-gray-400">No plans found</div>
+                <div className="p-8 text-center text-gray-500">No plans found</div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
@@ -888,7 +888,7 @@ export default function BulkOperationsPage() {
                           <td className="px-3 py-2 text-gray-900 max-w-xs truncate">
                             {plan.has_record && (
                               <span
-                                className="mr-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-medium align-middle"
+                                className="mr-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-medium align-middle"
                                 title="Has a recorded outcome, evidence or grade — deleting it removes proof of work already done"
                               >
                                 Recorded
@@ -896,7 +896,7 @@ export default function BulkOperationsPage() {
                             )}
                             {plan.origin_month_resolved && (
                               <span
-                                className={`mr-1.5 px-1.5 py-0.5 rounded text-[10px] font-medium align-middle ${plan.carried_in ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-500'}`}
+                                className={`mr-1.5 px-1.5 py-0.5 rounded text-xs font-medium align-middle ${plan.carried_in ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-500'}`}
                                 title={plan.carried_in
                                   ? `Carried in from ${plan.origin_month_resolved}, outside this range — deleting it leaves that plan pointing at nothing`
                                   : `Carried over from ${plan.origin_month_resolved}, inside this range`}
@@ -945,7 +945,7 @@ export default function BulkOperationsPage() {
               </button>
               <button
                 onClick={() => { confirmModal.onConfirm(); setConfirmModal(null); }}
-                className="px-4 py-2 text-sm font-medium text-white bg-[#02378D] rounded-lg hover:bg-blue-900"
+                className="px-4 py-2 text-sm font-medium text-white bg-brand rounded-lg hover:bg-blue-900"
               >
                 Confirm
               </button>

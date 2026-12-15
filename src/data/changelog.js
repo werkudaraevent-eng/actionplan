@@ -13,6 +13,17 @@
 
 export const CHANGELOG = [
   {
+    version: '1.31.2',
+    date: '2026-12-15',
+    title: 'Lebih Mudah Dipakai dengan Keyboard dan Lebih Terbaca',
+    changes: [
+      { type: 'improvement', description: 'Semua jendela pop-up kini bisa ditutup dengan tombol Esc, fokus keyboard tetap di dalam jendela selama terbuka, dan kembali ke tombol pembukanya setelah ditutup. Bila ada konfirmasi di atas form, Esc menutup konfirmasinya dulu' },
+      { type: 'improvement', description: 'Teks abu-abu dibuat lebih gelap dan teks terkecil naik ke 12px agar terbaca, termasuk angka di kartu KPI' },
+      { type: 'improvement', description: 'Tombol ikon, dropdown filter, dan kolom tanggal kini punya nama yang dibacakan screen reader, dan semua tombol menampilkan kursor tangan' },
+      { type: 'fix', description: 'Warna bar browser saat aplikasi dibuka di ponsel kini biru Werkudara, bukan hijau' },
+    ],
+  },
+  {
     version: '1.31.1',
     date: '2026-12-14',
     title: 'Label Completion Rate Lebih Jelas',

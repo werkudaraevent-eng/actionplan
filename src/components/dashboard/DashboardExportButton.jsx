@@ -95,7 +95,7 @@ export default function DashboardExportButton({ dashboardData, dashboardElementI
           <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
           <div className="absolute right-0 top-full mt-2 w-80 bg-white border border-gray-200 rounded-xl shadow-xl z-50 overflow-hidden">
             <div className="p-2">
-              <p className="px-3 py-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">Export Dashboard</p>
+              <p className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">Export Dashboard</p>
               {EXPORT_OPTIONS.map((option) => {
                 const Icon = option.icon;
                 const isLoading = loading === option.id;

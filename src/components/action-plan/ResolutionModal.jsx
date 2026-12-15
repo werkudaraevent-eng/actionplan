@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { CheckCircle, ChevronDown, ChevronUp, Loader2, FileEdit, AlertTriangle } from 'lucide-react';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 /**
  * ResolutionModal - Admin modal for resolving escalated action plans
@@ -73,11 +74,12 @@ export default function ResolutionModal({
     await onResolve(item.id, payload);
   };
   
+  const dialogRef = useDialogA11y({ isOpen, onClose, disabled: isLoading });
   if (!isOpen) return null;
   
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-hidden flex flex-col">
         {/* Header */}
         <div className="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-emerald-50 to-blue-50">
           <div className="flex items-center gap-3">

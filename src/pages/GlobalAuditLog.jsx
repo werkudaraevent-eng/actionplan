@@ -91,7 +91,7 @@ function parseDescription(description) {
 
 /** Render text with @mentions parsed into styled spans */
 function RichDescription({ text }) {
-  if (!text) return <span className="text-gray-400">—</span>;
+  if (!text) return <span className="text-gray-500">—</span>;
   const raw = parseDescription(text);
   const parts = parseMentions(raw);
   return (
@@ -330,7 +330,7 @@ export default function GlobalAuditLog() {
           <div className="flex flex-wrap items-center gap-3">
             {/* Search */}
             <div className="relative flex-1 min-w-[220px] max-w-sm">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
               <input
                 type="text"
                 value={searchQuery}
@@ -339,8 +339,8 @@ export default function GlobalAuditLog() {
                 className="w-full pl-9 pr-8 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-gray-400 hover:text-gray-600">
-                  <X className="w-3.5 h-3.5" />
+                <button aria-label="Clear search" onClick={() => setSearchQuery('')} className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-gray-500 hover:text-gray-600">
+                  <X className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -399,10 +399,10 @@ export default function GlobalAuditLog() {
 
             {/* Date Range */}
             <div className="flex items-center gap-2">
-              <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)}
+              <input type="date" aria-label="Start date" value={startDate} onChange={(e) => setStartDate(e.target.value)}
                 className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-              <span className="text-gray-400 text-xs">to</span>
-              <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)}
+              <span className="text-gray-500 text-xs">to</span>
+              <input type="date" aria-label="End date" value={endDate} onChange={(e) => setEndDate(e.target.value)}
                 className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-600" />
             </div>
 
@@ -442,7 +442,7 @@ export default function GlobalAuditLog() {
             <div className="flex flex-col items-center justify-center py-16">
               <History className="w-12 h-12 text-gray-300 mb-3" />
               <p className="text-gray-500 font-medium">No activity logs found</p>
-              <p className="text-sm text-gray-400 mt-1">
+              <p className="text-sm text-gray-500 mt-1">
                 {hasActiveFilters ? 'Try adjusting your filters' : 'Activity will appear here when changes are made'}
               </p>
             </div>
@@ -474,7 +474,7 @@ export default function GlobalAuditLog() {
                         <tr key={log.id} className="hover:bg-gray-50 transition-colors">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-2 text-sm text-gray-600">
-                              <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                              <Calendar className="w-3.5 h-3.5 text-gray-500" />
                               <span>{formatDateTime(log.created_at)}</span>
                             </div>
                           </td>
@@ -486,7 +486,7 @@ export default function GlobalAuditLog() {
                               <div className="min-w-0">
                                 <p className="text-sm font-medium text-gray-800 truncate">{userName}</p>
                                 {log.profile?.role && (
-                                  <p className="text-xs text-gray-400 capitalize">{log.profile.role}</p>
+                                  <p className="text-xs text-gray-500 capitalize">{log.profile.role}</p>
                                 )}
                               </div>
                             </div>
@@ -503,14 +503,14 @@ export default function GlobalAuditLog() {
                           <td className="px-4 py-3 max-w-[320px]">
                             {log.action_plan ? (
                               <div className="flex items-start gap-2 min-w-0">
-                                <FileText className="w-3.5 h-3.5 text-gray-400 mt-0.5 flex-shrink-0" />
+                                <FileText className="w-3.5 h-3.5 text-gray-500 mt-0.5 flex-shrink-0" />
                                 <div className="min-w-0 flex-1">
                                   <p className="text-sm font-medium text-gray-800 truncate" title={planText}>
                                     {planText}
                                   </p>
                                   {log.action_plan.indicator && (
                                     <div className="mt-0.5 flex items-center gap-1.5 min-w-0">
-                                      <span className="text-[10px] font-bold text-gray-400 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
+                                      <span className="text-xs font-bold text-gray-500 border border-gray-200 px-1 rounded bg-gray-50 flex-shrink-0">KPI</span>
                                       <span
                                         className="text-xs text-gray-500 italic truncate cursor-help"
                                         title={log.action_plan.indicator}
@@ -522,7 +522,7 @@ export default function GlobalAuditLog() {
                                 </div>
                               </div>
                             ) : (
-                              <span className="text-sm text-gray-400 italic">Unknown Action Plan</span>
+                              <span className="text-sm text-gray-500 italic">Unknown Action Plan</span>
                             )}
                           </td>
                           <td className="px-4 py-3 max-w-sm">

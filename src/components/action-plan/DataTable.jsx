@@ -260,7 +260,7 @@ export function ColumnToggle({ visibleColumns, columnOrder, toggleColumn, moveCo
               Reset All
             </button>
           </div>
-          <p className="px-3 py-1.5 text-xs text-gray-400">Drag to reorder • Click eye to toggle</p>
+          <p className="px-3 py-1.5 text-xs text-gray-500">Drag to reorder • Click eye to toggle</p>
           <div className="max-h-80 overflow-y-auto py-1">
             {orderedColumns.map((key, index) => (
               <div
@@ -299,7 +299,7 @@ export function ColumnToggle({ visibleColumns, columnOrder, toggleColumn, moveCo
                 <GripVertical className="w-4 h-4 text-gray-300 group-hover:text-gray-500 transition-colors" />
 
                 {/* Column label */}
-                <span className={`flex-1 text-sm select-none ${visibleColumns[key] ? 'text-gray-700' : 'text-gray-400'}`}>
+                <span className={`flex-1 text-sm select-none ${visibleColumns[key] ? 'text-gray-700' : 'text-gray-500'}`}>
                   {COLUMN_LABELS[key]}
                 </span>
 
@@ -308,7 +308,7 @@ export function ColumnToggle({ visibleColumns, columnOrder, toggleColumn, moveCo
                   onClick={(e) => { e.stopPropagation(); toggleColumn(key); }}
                   className={`p-1 rounded transition-colors ${visibleColumns[key]
                     ? 'text-blue-700 hover:bg-blue-50'
-                    : 'text-gray-400 hover:bg-gray-100'
+                    : 'text-gray-500 hover:bg-gray-100'
                     }`}
                   title={visibleColumns[key] ? 'Hide column' : 'Show column'}
                 >
@@ -317,7 +317,7 @@ export function ColumnToggle({ visibleColumns, columnOrder, toggleColumn, moveCo
               </div>
             ))}
           </div>
-          <div className="px-3 py-2 border-t border-gray-100 text-xs text-gray-400">
+          <div className="px-3 py-2 border-t border-gray-100 text-xs text-gray-500">
             {Object.values(visibleColumns).filter(Boolean).length} of {orderedColumns.length} columns visible
           </div>
         </div>
@@ -406,7 +406,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
         <DropdownMenu.Trigger asChild>
           <button
             onClick={(e) => e.stopPropagation()}
-            className="h-8 w-8 flex items-center justify-center text-gray-400 hover:text-gray-800 hover:bg-gray-100 rounded-full transition-colors outline-none data-[state=open]:bg-gray-100 data-[state=open]:text-gray-900"
+            className="h-8 w-8 flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded-full transition-colors outline-none focus-visible:ring-2 focus-visible:ring-blue-600 data-[state=open]:bg-gray-100 data-[state=open]:text-gray-900"
             title="More actions"
           >
             <MoreHorizontal className="w-4 h-4" />
@@ -425,9 +425,9 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
             {/* View History */}
             <DropdownMenu.Item
               onSelect={() => openHistory(item)}
-              className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md cursor-pointer outline-none transition-colors"
+              className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors"
             >
-              <Clock className="w-4 h-4 text-gray-400" />
+              <Clock className="w-4 h-4 text-gray-500" />
               View History
             </DropdownMenu.Item>
 
@@ -440,7 +440,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                   }
                 }}
                 disabled={!canEdit}
-                className={`flex items-center gap-2 px-3 py-2 text-sm rounded-md cursor-pointer outline-none transition-colors ${canEdit
+                className={`flex items-center gap-2 px-3 py-2 text-sm rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors ${canEdit
                   ? 'text-gray-700 hover:bg-gray-50'
                   : 'text-gray-300 cursor-not-allowed'
                   }`}
@@ -451,7 +451,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                     : (isDateLocked && !isAdmin && !isApprovedUnlock ? lockStatusMessage : undefined)}
               >
                 {canEdit ? (
-                  <Pencil className="w-4 h-4 text-gray-400" />
+                  <Pencil className="w-4 h-4 text-gray-500" />
                 ) : (isDateLocked && !isAdmin) || isDropPending ? (
                   <LockKeyhole className="w-4 h-4 text-amber-400" />
                 ) : (
@@ -459,10 +459,10 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                 )}
                 Edit Details
                 {isStaffLocked && (
-                  <span className="ml-auto text-[10px] text-gray-400 font-medium">Contact Leader</span>
+                  <span className="ml-auto text-xs text-gray-500 font-medium">Contact Leader</span>
                 )}
                 {(isDateLocked && !isAdmin && !isStaffLocked && !isApprovedUnlock && !isPendingUnlock) || isDropPending ? (
-                  <span className="ml-auto text-[10px] text-amber-500 font-medium">Locked</span>
+                  <span className="ml-auto text-xs text-amber-500 font-medium">Locked</span>
                 ) : null}
               </DropdownMenu.Item>
             )}
@@ -471,7 +471,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
             {canRequestUnlock && (
               <DropdownMenu.Item
                 onSelect={() => onRequestUnlock(item)}
-                className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 hover:bg-amber-50 rounded-md cursor-pointer outline-none transition-colors"
+                className="flex items-center gap-2 px-3 py-2 text-sm text-amber-600 hover:bg-amber-50 rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors"
               >
                 <Unlock className="w-4 h-4" />
                 Request Unlock
@@ -485,7 +485,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                 <Lock className="w-4 h-4" />
                 <div className="flex flex-col">
                   <span className="font-medium text-xs uppercase tracking-wider">Awaiting Decision</span>
-                  <span className="text-[10px] opacity-80">Drop Request Pending</span>
+                  <span className="text-xs opacity-80">Drop Request Pending</span>
                 </div>
               </div>
             )}
@@ -505,7 +505,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                 <div className="flex flex-col">
                   <span className="font-medium">Unlocked</span>
                   {item.approved_until && new Date(item.approved_until) > new Date() && (
-                    <span className="text-[10px] text-green-500">
+                    <span className="text-xs text-green-500">
                       Until {new Date(item.approved_until).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true })}
                     </span>
                   )}
@@ -533,7 +533,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
             {isAdmin && isGraded && onQuickReset && !isReadOnly && (
               <DropdownMenu.Item
                 onSelect={() => onQuickReset(item)}
-                className="flex items-center gap-2 px-3 py-2 text-sm text-orange-600 hover:bg-orange-50 rounded-md cursor-pointer outline-none transition-colors"
+                className="flex items-center gap-2 px-3 py-2 text-sm text-orange-600 hover:bg-orange-50 rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 Reset Grade
@@ -544,7 +544,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
             {!isReadOnly && item.status === 'Not Achieved' && onCarryOver && (isLeader || isAdmin) && (
               <DropdownMenu.Item
                 onSelect={() => onCarryOver(item)}
-                className="flex items-center gap-2 px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-md cursor-pointer outline-none transition-colors"
+                className="flex items-center gap-2 px-3 py-2 text-sm text-blue-600 hover:bg-blue-50 rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors"
               >
                 <FastForward className="w-4 h-4" />
                 Carry Over to Next Month
@@ -562,7 +562,7 @@ function ActionCell({ item, isAdmin, isStaff, isLeader, profile, onGrade, onQuic
                   }
                 }}
                 disabled={!canDelete}
-                className={`flex items-center gap-2 px-3 py-2 text-sm rounded-md cursor-pointer outline-none transition-colors ${canDelete
+                className={`flex items-center gap-2 px-3 py-2 text-sm rounded-md cursor-pointer outline-none data-[highlighted]:bg-gray-100 transition-colors ${canDelete
                   ? 'text-red-600 hover:bg-red-50'
                   : 'text-gray-300 cursor-not-allowed'
                   }`}
@@ -942,8 +942,8 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
       // Inactive: show faint up/down arrows on hover to indicate sortability
       return (
         <div className="flex flex-col -space-y-1 opacity-0 group-hover:opacity-60 transition-opacity">
-          <ChevronUp className="w-3 h-3 text-gray-400" />
-          <ChevronDown className="w-3 h-3 text-gray-400" />
+          <ChevronUp className="w-3 h-3 text-gray-500" />
+          <ChevronDown className="w-3 h-3 text-gray-500" />
         </div>
       );
     }
@@ -1013,12 +1013,12 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
               // Surfaced here so the history stays reachable after the old department was
               // archived, but it was a department-level plan and is shown as one. The DEPT
               // column carries the unit it actually belonged to.
-              <span className="text-gray-400" title={`Department-level plan filed under ${item.pre_conversion_department_code} before the move`}>Department level</span>
+              <span className="text-gray-500" title={`Department-level plan filed under ${item.pre_conversion_department_code} before the move`}>Department level</span>
             ) : item.division_id ? (
               <CodeChip className="bg-indigo-50 text-indigo-700">
                 {item.division?.code || item.division_code || item.division_id.slice(0, 8)}
               </CodeChip>
-            ) : <span className="text-gray-400">Department level</span>}
+            ) : <span className="text-gray-500">Department level</span>}
           </td>
         );
       case 'category':
@@ -1036,7 +1036,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 {item.category}
               </CodeChip>
             ) : (
-              <span className="text-gray-400">—</span>
+              <span className="text-gray-500">—</span>
             )}
           </td>
         );
@@ -1048,7 +1048,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 {item.area_focus}
               </PhraseChip>
             ) : (
-              <span className="text-gray-400">—</span>
+              <span className="text-gray-500">—</span>
             )}
           </td>
         );
@@ -1057,7 +1057,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
           <td key={colId} className={cellClass}>
             <CardTooltip content={<p className="whitespace-pre-wrap">{item.goal_strategy}</p>} side="top" delayDuration={300}>
               <div className="max-w-[280px] line-clamp-2 cursor-help">
-                {item.goal_strategy || <span className="text-gray-400">—</span>}
+                {item.goal_strategy || <span className="text-gray-500">—</span>}
               </div>
             </CardTooltip>
           </td>
@@ -1074,7 +1074,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     const coVisual = getCarryOverVisual(item);
                     if (!coVisual) return null;
                     return (
-                      <span className={`self-start text-[10px] px-1.5 py-0.5 rounded border whitespace-nowrap ${coVisual.badgeTextColor} ${coVisual.badgeBg} ${coVisual.badgeFontWeight}`}
+                      <span className={`self-start text-xs px-1.5 py-0.5 rounded border whitespace-nowrap ${coVisual.badgeTextColor} ${coVisual.badgeBg} ${coVisual.badgeFontWeight}`}
                         title={`${coVisual.ordinal} carry-over.${coVisual.maxScore ? ` Max score capped at ${coVisual.maxScore}%.` : ''}${coVisual.isFinal ? ' Must be resolved this month.' : ''}`}>
                         {coVisual.badgeLabel} {item.origin_plan?.month || 'prev month'}
                       </span>
@@ -1094,14 +1094,14 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     const coVisual = getCarryOverVisual(item);
                     if (!coVisual) return null;
                     return (
-                      <span className={`self-start text-[10px] px-1.5 py-0.5 rounded border whitespace-nowrap ${coVisual.badgeTextColor} ${coVisual.badgeBg} ${coVisual.badgeFontWeight}`}
+                      <span className={`self-start text-xs px-1.5 py-0.5 rounded border whitespace-nowrap ${coVisual.badgeTextColor} ${coVisual.badgeBg} ${coVisual.badgeFontWeight}`}
                         title={`${coVisual.ordinal} carry-over.${coVisual.maxScore ? ` Max score capped at ${coVisual.maxScore}%.` : ''}${coVisual.isFinal ? ' Must be resolved this month.' : ''}`}>
                         {coVisual.badgeLabel} {item.origin_plan?.month || 'prev month'}
                       </span>
                     );
                   })()}
                   <div className="flex items-start gap-2">
-                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-100 text-blue-800 flex-shrink-0">
+                    <span className="inline-flex items-center px-1.5 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800 flex-shrink-0">
                       {item.department_code}
                     </span>
                     <CardTooltip content={<p className="whitespace-pre-wrap">{item.action_plan}</p>} side="top" delayDuration={300}>
@@ -1120,7 +1120,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
           <td key={colId} className={cellClass}>
             <CardTooltip content={<p className="whitespace-pre-wrap">{item.indicator}</p>} side="top" delayDuration={300}>
               <div className="max-w-[250px] line-clamp-2 cursor-help">
-                {item.indicator || <span className="text-gray-400">—</span>}
+                {item.indicator || <span className="text-gray-500">—</span>}
               </div>
             </CardTooltip>
           </td>
@@ -1137,7 +1137,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 </div>
               </CardTooltip>
             ) : (
-              <span className="text-gray-400 text-sm">—</span>
+              <span className="text-gray-500 text-sm">—</span>
             )}
           </td>
         );
@@ -1170,7 +1170,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 <span className="text-sm text-gray-700 max-w-[150px] truncate block" title={item.outcome_link}>{item.outcome_link}</span>
               )
             ) : (
-              <span className="text-gray-400 text-sm">—</span>
+              <span className="text-gray-500 text-sm">—</span>
             )}
           </td>
         );
@@ -1184,7 +1184,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 </div>
               </CardTooltip>
             ) : (
-              <span className="text-gray-400">—</span>
+              <span className="text-gray-500">—</span>
             )}
           </td>
         );
@@ -1732,11 +1732,11 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     >
                       {/* First column - sticky left, z-20 (above scrolling content, below headers) */}
                       {/* CRITICAL: Must have explicit background color to prevent transparency overlap */}
-                      <td className={`px-4 py-3 text-sm sticky left-0 z-20 border-b border-r border-gray-100 ${rowBgColor} ${rowHoverBgColor} ${isGhostRow ? 'text-gray-400' : 'text-gray-600'
+                      <td className={`px-4 py-3 text-sm sticky left-0 z-20 border-b border-r border-gray-100 ${rowBgColor} ${rowHoverBgColor} ${isGhostRow ? 'text-gray-500' : 'text-gray-600'
                         }`}>{indexOfFirstItem + index + 1}</td>
                       {showDepartmentColumn && (
                         <td className="px-4 py-3 border-b border-gray-100">
-                          <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-[#02378D]" title={getDeptNameForPlan(item)}>
+                          <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-blue-100 text-brand" title={getDeptNameForPlan(item)}>
                             {item.department_code}
                           </span>
                         </td>
@@ -2087,7 +2087,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                         e.stopPropagation();
                                         setEscalationDetailPlan(item);
                                       }}
-                                      className="inline-flex items-center gap-1 px-2 h-6 bg-red-100 text-red-700 rounded-full text-[10px] font-medium cursor-pointer hover:bg-red-200 transition-colors flex-shrink-0"
+                                      className="inline-flex items-center gap-1 px-2 h-6 bg-red-100 text-red-700 rounded-full text-xs font-medium cursor-pointer hover:bg-red-200 transition-colors flex-shrink-0"
                                       title={`Blocker reported: ${item.blocker_reason || 'No reason provided'}`}
                                     >
                                       <AlertTriangle className="w-3 h-3" />
@@ -2102,7 +2102,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                 {/* Temporary Unlock Timer — shows when admin approved with expiry */}
                                 {item.unlock_status === 'approved' && item.approved_until && new Date(item.approved_until) > new Date() && (
                                   <span
-                                    className="inline-flex items-center gap-1 text-[10px] text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded mt-0.5 cursor-help"
+                                    className="inline-flex items-center gap-1 text-xs text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded mt-0.5 cursor-help"
                                     title="Admin granted temporary access. Please update status and submit before this time."
                                   >
                                     <Unlock className="w-3 h-3" />
@@ -2113,7 +2113,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
 
                                 {item.status === 'Not Achieved' && item.resolution_type === 'carried_over' && (
                                   <span
-                                    className="text-[10px] text-blue-600 mt-0.5 cursor-help"
+                                    className="text-xs text-blue-600 mt-0.5 cursor-help"
                                     title={`This item was carried over to ${item.carried_to_month || 'next month'} with a penalty score cap.`}
                                   >
                                     ↳ Moved to {item.carried_to_month || 'next month'}
@@ -2121,7 +2121,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                 )}
                                 {item.status === 'Not Achieved' && item.resolution_type === 'dropped' && (
                                   <span
-                                    className="text-[10px] text-gray-500 mt-0.5 cursor-help"
+                                    className="text-xs text-gray-500 mt-0.5 cursor-help"
                                     title="This item was dropped via the monthly resolution wizard."
                                   >
                                     ❌ Closed / Dropped
@@ -2149,11 +2149,11 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                                   {item.quality_score}{hasCap ? `/${item.max_possible_score}` : ''}
                                 </span>
                               ) : hasCap ? (
-                                <span className="text-xs text-gray-400" title={`Score capped at ${item.max_possible_score}% due to carry-over penalty`}>
+                                <span className="text-xs text-gray-500" title={`Score capped at ${item.max_possible_score}% due to carry-over penalty`}>
                                   Max {item.max_possible_score}
                                 </span>
                               ) : (
-                                <span className="text-gray-400 text-sm">—</span>
+                                <span className="text-gray-500 text-sm">—</span>
                               )}
                             </td>
                           );
@@ -2209,6 +2209,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                 setItemsPerPage(val === 'All' ? 'All' : Number(val));
                 setCurrentPage(1);
               }}
+              aria-label="Rows per page"
               className="border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:ring-blue-600 focus:border-blue-600 bg-white"
             >
               <option value={5}>5</option>
@@ -2228,6 +2229,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
             <div className="flex gap-1">
               <button
                 onClick={() => handlePageChange(currentPage - 1)}
+                aria-label="Previous page"
                 disabled={currentPage === 1 || itemsPerPage === 'All'}
                 className="p-2 rounded-lg hover:bg-gray-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
@@ -2235,6 +2237,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
               </button>
               <button
                 onClick={() => handlePageChange(currentPage + 1)}
+                aria-label="Next page"
                 disabled={currentPage === totalPages || itemsPerPage === 'All'}
                 className="p-2 rounded-lg hover:bg-gray-200 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
@@ -2317,7 +2320,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                       setDetailResolutionNote('');
                     }
                   }}
-                  className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+                  className="p-1.5 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -2368,7 +2371,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     disabled={detailResolutionSubmitting}
                     autoFocus
                   />
-                  <p className={`text-xs ${detailResolutionNote.length > 0 && detailResolutionNote.length < 5 ? 'text-red-500' : 'text-gray-400'}`}>
+                  <p className={`text-xs ${detailResolutionNote.length > 0 && detailResolutionNote.length < 5 ? 'text-red-500' : 'text-gray-500'}`}>
                     {detailResolutionNote.length}/5 min • Ctrl+Enter to confirm
                   </p>
                 </div>
@@ -2497,7 +2500,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     }`}
                   disabled={blockerSubmitting}
                 />
-                <p className={`text-xs mt-1 ${blockerReason.length > 0 && blockerReason.length < 10 ? 'text-red-500' : 'text-gray-400'}`}>
+                <p className={`text-xs mt-1 ${blockerReason.length > 0 && blockerReason.length < 10 ? 'text-red-500' : 'text-gray-500'}`}>
                   {blockerReason.length}/10 min • Ctrl+Enter to report
                 </p>
               </div>
@@ -2596,7 +2599,7 @@ export default function DataTable({ data, onEdit, onDelete, onStatusChange, onCo
                     }`}
                   disabled={resolutionSubmitting}
                 />
-                <p className={`text-xs mt-1 ${resolutionNote.length > 0 && resolutionNote.length < 10 ? 'text-red-500' : 'text-gray-400'}`}>
+                <p className={`text-xs mt-1 ${resolutionNote.length > 0 && resolutionNote.length < 10 ? 'text-red-500' : 'text-gray-500'}`}>
                   {resolutionNote.length}/10 min • Ctrl+Enter to confirm
                 </p>
               </div>

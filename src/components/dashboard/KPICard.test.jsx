@@ -294,7 +294,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
       expect(badge).toHaveClass('absolute');
       expect(badge).toHaveClass('top-2');
       expect(badge).toHaveClass('right-2');
-      expect(badge).toHaveClass('text-[10px]');
+      expect(badge).toHaveClass('text-[11px]');
       expect(badge).toHaveClass('font-medium');
       expect(badge).toHaveClass('bg-white/20');
       expect(badge).toHaveClass('px-2');

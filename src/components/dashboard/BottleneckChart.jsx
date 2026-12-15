@@ -132,11 +132,11 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
 
   const getRankIcon = (index) => {
     if (index === 0) return <Trophy className="w-5 h-5 text-yellow-500" />;
-    if (index === 1) return <Medal className="w-5 h-5 text-gray-400" />;
+    if (index === 1) return <Medal className="w-5 h-5 text-gray-500" />;
     if (index === 2) return <Award className="w-5 h-5 text-amber-600" />;
     if (index === 3) return <span className="w-5 h-5 flex items-center justify-center text-xs font-bold text-gray-500">4</span>;
     if (index === 4) return <span className="w-5 h-5 flex items-center justify-center text-xs font-bold text-gray-500">5</span>;
-    return <span className="w-5 h-5 flex items-center justify-center text-xs font-bold text-gray-400">{index + 1}</span>;
+    return <span className="w-5 h-5 flex items-center justify-center text-xs font-bold text-gray-500">{index + 1}</span>;
   };
 
   const getRateColor = (rate) => {
@@ -197,7 +197,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
               <CheckCircle2 className="w-6 h-6 text-green-600" />
             </div>
             <p className="text-green-700 font-medium">No Critical Issues</p>
-            <p className="text-gray-400 text-sm mt-1">All on track</p>
+            <p className="text-gray-500 text-sm mt-1">All on track</p>
           </div>
         )}
       </div>
@@ -284,7 +284,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
                 <CheckCircle2 className="w-6 h-6 text-green-600" />
               </div>
               <p className="text-green-700 font-medium">No Overdue Items</p>
-              <p className="text-gray-400 text-sm mt-1">All on schedule</p>
+              <p className="text-gray-500 text-sm mt-1">All on schedule</p>
             </div>
           )}
         </div>
@@ -331,7 +331,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
                           />
                         </div>
                         {item.reason === BELOW_VERIFICATION_TARGET && (
-                          <p className="text-[11px] text-gray-400 leading-snug">
+                          <p className="text-xs text-gray-500 leading-snug">
                             Reported achieved by the department, scored below the priority target at review. See the reviewer's note for why.
                           </p>
                         )}
@@ -347,7 +347,7 @@ export default function BottleneckChart({ plans, getDeptName, failureReasons = [
                 <CheckCircle2 className="w-6 h-6 text-green-600" />
               </div>
               <p className="text-green-700 font-medium">No Critical Issues</p>
-              <p className="text-gray-400 text-sm mt-1">No failures found</p>
+              <p className="text-gray-500 text-sm mt-1">No failures found</p>
             </div>
           )}
         </div>

@@ -492,7 +492,7 @@ export default function HoldingManagement() {
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-2">
                                         <p className="text-base font-bold text-gray-900 truncate">{holdingCompany.name}</p>
-                                        <span className="inline-flex items-center px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-[10px] font-semibold uppercase tracking-wide flex-shrink-0">
+                                        <span className="inline-flex items-center px-2 py-0.5 bg-amber-100 text-amber-700 rounded text-xs font-semibold uppercase tracking-wide flex-shrink-0">
                                             Holding
                                         </span>
                                     </div>
@@ -505,15 +505,15 @@ export default function HoldingManagement() {
                                 <div className="hidden sm:flex items-center gap-4 flex-shrink-0">
                                     <div className="text-center">
                                         <p className="text-lg font-bold text-gray-800">{hqStats.departments}</p>
-                                        <p className="text-[10px] text-gray-400 uppercase tracking-wide">Depts</p>
+                                        <p className="text-xs text-gray-500 uppercase tracking-wide">Depts</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-lg font-bold text-gray-800">{hqStats.users}</p>
-                                        <p className="text-[10px] text-gray-400 uppercase tracking-wide">Users</p>
+                                        <p className="text-xs text-gray-500 uppercase tracking-wide">Users</p>
                                     </div>
                                     <div className="text-center">
                                         <p className="text-lg font-bold text-gray-800">{hqStats.plans}</p>
-                                        <p className="text-[10px] text-gray-400 uppercase tracking-wide">Plans</p>
+                                        <p className="text-xs text-gray-500 uppercase tracking-wide">Plans</p>
                                     </div>
                                 </div>
 
@@ -553,7 +553,7 @@ export default function HoldingManagement() {
                         <h2 className="font-semibold text-gray-800">Subsidiaries</h2>
                         {companyList.length > 3 && (
                             <div className="relative max-w-xs flex-1">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                                 <input
                                     type="text"
                                     value={searchQuery}
@@ -636,7 +636,7 @@ export default function HoldingManagement() {
                                                 </span>
                                               )}
                                             </div>
-                                            <p className="text-xs text-gray-400 font-mono mt-0.5 truncate" title={company.id}>
+                                            <p className="text-xs text-gray-500 font-mono mt-0.5 truncate" title={company.id}>
                                                 {company.id.substring(0, 8)}…
                                             </p>
                                         </div>
@@ -687,7 +687,7 @@ export default function HoldingManagement() {
                                                     e.stopPropagation();
                                                     setOpenMenuId(isMenuOpen ? null : company.id);
                                                 }}
-                                                className="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                                                className="p-1.5 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                                             >
                                                 <MoreVertical className="w-4 h-4" />
                                             </button>
@@ -755,11 +755,11 @@ export default function HoldingManagement() {
                                     {modalMode === 'add' ? 'Add New Subsidiary' : 'Edit Subsidiary Profile'}
                                 </h3>
                             </div>
-                            <button
+                            <button aria-label="Close"
                                 onClick={closeModal}
-                                className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                                className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
                             >
-                                <X className="w-5 h-5" />
+                                <X className="w-5 h-5" aria-hidden="true" />
                             </button>
                         </div>
 
@@ -815,7 +815,7 @@ export default function HoldingManagement() {
                                         >
                                             {isUploadingLogo ? 'Uploading...' : formLogoUrl ? 'Change logo' : 'Upload logo'}
                                         </button>
-                                        <p className="text-xs text-gray-400 mt-0.5">PNG, JPG, or WebP. Max 2MB.</p>
+                                        <p className="text-xs text-gray-500 mt-0.5">PNG, JPG, or WebP. Max 2MB.</p>
                                         {formLogoUrl && (
                                             <button
                                                 type="button"
@@ -857,7 +857,7 @@ export default function HoldingManagement() {
                                     rows={3}
                                     className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-all resize-none"
                                 />
-                                <p className="text-xs text-gray-400 mt-1">{formDescription.length}/200</p>
+                                <p className="text-xs text-gray-500 mt-1">{formDescription.length}/200</p>
                             </div>
 
                             {/* Sandbox Mode Toggle */}

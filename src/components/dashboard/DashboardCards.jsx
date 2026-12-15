@@ -196,11 +196,11 @@ export default function DashboardCards({
               />
             </div>
             <div className="flex items-center justify-between text-xs">
-              <span className="text-[8px] uppercase text-white/50">Target: {COMPLETION_TARGET}%</span>
+              <span className="text-xs uppercase text-white/50">Target: {COMPLETION_TARGET}%</span>
               <div className={`flex items-center gap-0.5 font-bold ${completionGap >= 0 ? 'text-emerald-100' : 'text-rose-100'}`}>
                 {completionGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                 <span>{completionGap > 0 ? '+' : ''}{completionGap}%</span>
-                <span className="text-[8px] uppercase text-white/50 ml-0.5">Gap</span>
+                <span className="text-xs uppercase text-white/50 ml-0.5">Gap</span>
               </div>
             </div>
           </div>
@@ -248,7 +248,7 @@ export default function DashboardCards({
                   {yoyGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                   <span>{yoyGap > 0 ? '+' : ''}{yoyGap}%</span>
                 </div>
-                <span className="text-[8px] uppercase text-white/50">vs Last Year</span>
+                <span className="text-xs uppercase text-white/50">vs Last Year</span>
               </div>
               {/* Target Gap */}
               <div className="flex flex-col items-center">
@@ -256,7 +256,7 @@ export default function DashboardCards({
                   {qualityGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                   <span>{qualityGap > 0 ? '+' : ''}{qualityGap}%</span>
                 </div>
-                <span className="text-[8px] uppercase text-white/50">vs Target</span>
+                <span className="text-xs uppercase text-white/50">vs Target</span>
               </div>
             </div>
           )}
@@ -298,12 +298,12 @@ export default function DashboardCards({
               <div className="flex items-center gap-1">
                 <CheckCircle2 className="w-2.5 h-2.5 text-emerald-200" />
                 <span className="font-bold text-white/90">{achieved + notAchieved}</span>
-                <span className="text-[8px] uppercase text-white/50">Done</span>
+                <span className="text-xs uppercase text-white/50">Done</span>
               </div>
               <div className="flex items-center gap-1">
                 <Clock className="w-2.5 h-2.5 text-amber-200" />
                 <span className="font-bold text-white/90">{inProgress + pending}</span>
-                <span className="text-[8px] uppercase text-white/50">Open</span>
+                <span className="text-xs uppercase text-white/50">Open</span>
               </div>
             </div>
           </div>
@@ -346,7 +346,7 @@ export default function DashboardCards({
               <div className="flex items-center gap-1 text-xs">
                 <PieChart className="w-2.5 h-2.5 text-emerald-200" />
                 <span className="font-bold text-white/90">{Number(((achieved / total) * 100).toFixed(1))}%</span>
-                <span className="text-[8px] uppercase text-white/50">of Total</span>
+                <span className="text-xs uppercase text-white/50">of Total</span>
               </div>
             </div>
           )}
@@ -389,7 +389,7 @@ export default function DashboardCards({
               <div className="flex items-center gap-1 text-xs">
                 <PieChart className="w-2.5 h-2.5 text-amber-200" />
                 <span className="font-bold text-white/90">{Number(((inProgress / total) * 100).toFixed(1))}%</span>
-                <span className="text-[8px] uppercase text-white/50">of Total</span>
+                <span className="text-xs uppercase text-white/50">of Total</span>
               </div>
             </div>
           )}
@@ -432,7 +432,7 @@ export default function DashboardCards({
               <div className="flex items-center gap-1 text-xs">
                 <AlertTriangle className="w-2.5 h-2.5 text-rose-200" />
                 <span className="font-bold text-white/90">{Number(((notAchieved / total) * 100).toFixed(1))}%</span>
-                <span className="text-[8px] uppercase text-white/50">of Total</span>
+                <span className="text-xs uppercase text-white/50">of Total</span>
               </div>
             </div>
           )}

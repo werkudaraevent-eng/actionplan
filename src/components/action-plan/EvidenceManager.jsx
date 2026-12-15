@@ -12,7 +12,7 @@ const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
 const BUCKET = 'evidence-attachments';
 
 function getFileIcon(mime) {
-    if (!mime) return <File className="w-4 h-4 text-gray-400" />;
+    if (!mime) return <File className="w-4 h-4 text-gray-500" />;
     if (mime.startsWith('image/')) return <Image className="w-4 h-4 text-blue-500" />;
     if (mime === 'application/pdf') return <FileText className="w-4 h-4 text-red-500" />;
     if (mime.includes('spreadsheet') || mime.includes('csv')) return <FileSpreadsheet className="w-4 h-4 text-green-600" />;
@@ -392,7 +392,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                             <p className="text-sm text-gray-600">
                                 <span className="text-blue-600 font-medium">Click to upload</span> or drag and drop
                             </p>
-                            <p className="text-xs text-gray-400">PDF, Images, Excel, Word, CSV — max 10 MB</p>
+                            <p className="text-xs text-gray-500">PDF, Images, Excel, Word, CSV — max 10 MB</p>
                             {/* Which of the two tabs to use is the question people actually
                                 have; the tabs themselves only say what they do. */}
                             <p className="text-xs text-gray-500 mt-1">Pakai ini untuk berkas jadi, misalnya laporan atau foto kegiatan.</p>
@@ -410,7 +410,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                     </p>
                     <div className="flex items-center gap-2">
                         <div className="relative flex-1">
-                            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                             <input
                                 type="url"
                                 value={linkUrl}
@@ -454,8 +454,8 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
                 <div className="flex items-center gap-2 px-3 py-2 bg-red-50 border border-red-100 rounded-lg text-sm text-red-600">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     {error}
-                    <button type="button" onClick={() => setError('')} className="ml-auto">
-                        <X className="w-3.5 h-3.5 text-red-400 hover:text-red-600" />
+                    <button aria-label="Dismiss error" type="button" onClick={() => setError('')} className="ml-auto">
+                        <X className="w-3.5 h-3.5 text-red-400 hover:text-red-600" aria-hidden="true" />
                     </button>
                 </div>
             )}
@@ -500,11 +500,11 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
 
                             {/* Size (files only) */}
                             {item.type === 'file' && item.size && (
-                                <span className="text-xs text-gray-400 flex-shrink-0">{formatSize(item.size)}</span>
+                                <span className="text-xs text-gray-500 flex-shrink-0">{formatSize(item.size)}</span>
                             )}
 
                             {/* Type badge */}
-                            <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file'
                                 ? 'bg-gray-100 text-gray-500'
                                 : 'bg-indigo-50 text-indigo-500'
                                 }`}>
@@ -531,7 +531,7 @@ export default function EvidenceManager({ value = [], onChange, planId, disabled
 
             {/* ─── Empty State ─── */}
             {value.length === 0 && !uploading && (
-                <p className="text-xs text-gray-400 text-center py-1">No attachments yet.</p>
+                <p className="text-xs text-gray-500 text-center py-1">No attachments yet.</p>
             )}
         </div>
     );

@@ -716,7 +716,7 @@ export default function ExecutiveActionCenter() {
                             <ShieldAlert className="w-4 h-4" />
                             Drop Requests
                             {pendingDropCount > 0 && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'drop_requests' ? 'bg-rose-100 text-rose-700' : 'bg-red-500 text-white'
+                                <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'drop_requests' ? 'bg-rose-100 text-rose-700' : 'bg-red-600 text-white'
                                     }`}>
                                     {pendingDropCount}
                                 </span>
@@ -732,7 +732,7 @@ export default function ExecutiveActionCenter() {
                             <AlertTriangle className="w-4 h-4" />
                             Escalations
                             {escalationCount > 0 && (
-                                <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'escalations' ? 'bg-amber-100 text-amber-700' : 'bg-red-500 text-white'
+                                <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'escalations' ? 'bg-amber-100 text-amber-700' : 'bg-red-600 text-white'
                                     }`}>
                                     {escalationCount}
                                 </span>
@@ -753,7 +753,7 @@ export default function ExecutiveActionCenter() {
                                     <Lock className="w-4 h-4" />
                                     Unlock Requests
                                     {pendingUnlockCount > 0 && (
-                                        <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'unlock_requests' ? 'bg-blue-100 text-blue-800' : 'bg-red-500 text-white'
+                                        <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'unlock_requests' ? 'bg-blue-100 text-blue-800' : 'bg-red-600 text-white'
                                             }`}>
                                             {pendingUnlockCount}
                                         </span>
@@ -769,7 +769,7 @@ export default function ExecutiveActionCenter() {
                                     <Unlock className="w-4 h-4" />
                                     Active Unlocks
                                     {activeUnlockCount > 0 && (
-                                        <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'active_unlocks' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-400 text-white'
+                                        <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'active_unlocks' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-500 text-white'
                                             }`}>
                                             {activeUnlockCount}
                                         </span>
@@ -791,7 +791,7 @@ export default function ExecutiveActionCenter() {
                         {needsGradingCount > 0 && (
                             <div className="flex items-center gap-2 flex-wrap">
                                 <div className="relative flex-1 min-w-[220px] max-w-sm">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                                     <input
                                         type="text"
                                         value={gradingSearch}
@@ -800,11 +800,12 @@ export default function ExecutiveActionCenter() {
                                         className="w-full pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-200"
                                     />
                                 </div>
-                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5">
+                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
                                     <Building2 className="w-4 h-4 text-purple-500" />
                                     <select
                                         value={gradingDeptFilter}
                                         onChange={(e) => setGradingDeptFilter(e.target.value)}
+                                        aria-label="Filter by department"
                                         className="bg-transparent text-sm text-gray-700 focus:outline-none cursor-pointer"
                                     >
                                         <option value="all">All Depts</option>
@@ -813,11 +814,12 @@ export default function ExecutiveActionCenter() {
                                         ))}
                                     </select>
                                 </div>
-                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5">
+                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
                                     <Calendar className="w-4 h-4 text-purple-500" />
                                     <select
                                         value={gradingMonthFilter}
                                         onChange={(e) => setGradingMonthFilter(e.target.value)}
+                                        aria-label="Filter by month"
                                         className="bg-transparent text-sm text-gray-700 focus:outline-none cursor-pointer"
                                     >
                                         <option value="all">All Months</option>
@@ -826,11 +828,12 @@ export default function ExecutiveActionCenter() {
                                         ))}
                                     </select>
                                 </div>
-                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5">
+                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
                                     <Star className="w-4 h-4 text-purple-500" />
                                     <select
                                         value={gradingPriorityFilter}
                                         onChange={(e) => setGradingPriorityFilter(e.target.value)}
+                                        aria-label="Filter by priority"
                                         className="bg-transparent text-sm text-gray-700 focus:outline-none cursor-pointer"
                                     >
                                         <option value="all">All Priority</option>
@@ -839,7 +842,7 @@ export default function ExecutiveActionCenter() {
                                         ))}
                                     </select>
                                 </div>
-                                <span className="text-sm text-gray-400">
+                                <span className="text-sm text-gray-500">
                                     {needsGradingPlans.length} plan{needsGradingPlans.length !== 1 ? 's' : ''}
                                 </span>
                             </div>
@@ -847,7 +850,7 @@ export default function ExecutiveActionCenter() {
 
                         {plansLoading ? (
                             <div className="flex items-center justify-center py-20">
-                                <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                                <Loader2 className="w-6 h-6 animate-spin text-gray-500" />
                                 <span className="ml-2 text-gray-500">Loading plans...</span>
                             </div>
                         ) : needsGradingCount === 0 ? (
@@ -868,7 +871,7 @@ export default function ExecutiveActionCenter() {
                             <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <table className="w-full text-left text-sm">
-                                        <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-gray-200">
+                                        <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-500 border-b border-gray-200">
                                             <tr>
                                                 <th className="px-4 py-3 font-bold">Action Plan</th>
                                                 <th className="px-3 py-3 font-bold">Dept</th>
@@ -893,26 +896,26 @@ export default function ExecutiveActionCenter() {
                                                                 {item.action_plan || 'Untitled Plan'}
                                                             </p>
                                                             {item.goal_strategy && (
-                                                                <p className="text-[11px] text-gray-400 truncate mt-0.5" title={item.goal_strategy}>
+                                                                <p className="text-xs text-gray-500 truncate mt-0.5" title={item.goal_strategy}>
                                                                     {item.goal_strategy}
                                                                 </p>
                                                             )}
                                                         </td>
                                                         <td className="px-3 py-3">
-                                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600">
+                                                            <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">
                                                                 {item.department_code}
                                                             </span>
                                                         </td>
                                                         <td className="px-3 py-3">
-                                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wide ${pStyle.bg} ${pStyle.text}`}>
+                                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-xs font-bold tracking-wide ${pStyle.bg} ${pStyle.text}`}>
                                                                 {priorityCode}
                                                             </span>
                                                         </td>
-                                                        <td className="px-3 py-3 text-[11px] text-gray-500 whitespace-nowrap">
+                                                        <td className="px-3 py-3 text-xs text-gray-500 whitespace-nowrap">
                                                             {item.month} {item.year}
                                                         </td>
                                                         <td className="px-3 py-3">
-                                                            <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium ${statusBadge === 'Achieved' ? 'bg-emerald-50 text-emerald-600'
+                                                            <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${statusBadge === 'Achieved' ? 'bg-emerald-50 text-emerald-600'
                                                                 : statusBadge === 'Not Achieved' ? 'bg-red-50 text-red-600'
                                                                     : statusBadge === 'On Progress' ? 'bg-blue-50 text-blue-600'
                                                                         : 'bg-gray-100 text-gray-500'
@@ -922,7 +925,7 @@ export default function ExecutiveActionCenter() {
                                                         </td>
                                                         <td className="px-3 py-3">
                                                             <div className="flex items-center gap-2 min-w-[120px]">
-                                                                <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-[10px] font-bold flex-shrink-0">
+                                                                <div className="w-6 h-6 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs font-bold flex-shrink-0">
                                                                     {(picName || 'U').charAt(0).toUpperCase()}
                                                                 </div>
                                                                 <span className="text-xs text-gray-500 truncate">{picName}</span>
@@ -964,7 +967,7 @@ export default function ExecutiveActionCenter() {
                         {!loadingDrops && dropRequests.length > 0 && (
                             <div className="flex flex-wrap items-center gap-3">
                                 <div className="relative flex-1 min-w-[220px] max-w-md">
-                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
                                     <input
                                         type="text"
                                         value={searchQuery}
@@ -1001,7 +1004,7 @@ export default function ExecutiveActionCenter() {
 
                         {loadingDrops ? (
                             <div className="flex items-center justify-center py-20">
-                                <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                                <Loader2 className="w-6 h-6 animate-spin text-gray-500" />
                                 <span className="ml-2 text-gray-500">Loading drop requests...</span>
                             </div>
                         ) : dropRequests.length === 0 ? (
@@ -1019,7 +1022,7 @@ export default function ExecutiveActionCenter() {
                                 <div className="flex flex-col items-center gap-2">
                                     <Search className="w-8 h-8 text-gray-300" />
                                     <h3 className="text-base font-semibold text-gray-700">No Matching Requests</h3>
-                                    <p className="text-sm text-gray-400">Try adjusting your search or filters.</p>
+                                    <p className="text-sm text-gray-500">Try adjusting your search or filters.</p>
                                 </div>
                             </div>
                         ) : (
@@ -1055,7 +1058,7 @@ export default function ExecutiveActionCenter() {
 
                                             {/* B. "The Mission" Section — Context */}
                                             <div className="mx-5 mb-3 bg-gray-50 rounded-lg p-4 border border-gray-100">
-                                                <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                                                <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                                                     <Target className="w-3.5 h-3.5" />
                                                     The Mission
                                                 </p>
@@ -1097,7 +1100,7 @@ export default function ExecutiveActionCenter() {
 
                                             {/* D. Action Footer */}
                                             <div className="flex items-center justify-between px-5 py-3 border-t border-gray-100 bg-gray-50/50">
-                                                <span className="text-xs text-gray-400 flex items-center gap-1">
+                                                <span className="text-xs text-gray-500 flex items-center gap-1">
                                                     <Clock className="w-3 h-3" />
                                                     Requested {timeAgo(plan.updated_at)}
                                                 </span>
@@ -1134,11 +1137,12 @@ export default function ExecutiveActionCenter() {
                         {/* Department filter */}
                         {escalationCount > 0 && (
                             <div className="flex items-center gap-2">
-                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5">
+                                <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
                                     <Building2 className="w-4 h-4 text-amber-500" />
                                     <select
                                         value={escalationDeptFilter}
                                         onChange={(e) => setEscalationDeptFilter(e.target.value)}
+                                        aria-label="Filter by department"
                                         className="bg-transparent text-sm text-gray-700 focus:outline-none cursor-pointer"
                                     >
                                         <option value="all">All Depts</option>
@@ -1152,7 +1156,7 @@ export default function ExecutiveActionCenter() {
 
                         {plansLoading ? (
                             <div className="flex items-center justify-center py-20">
-                                <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                                <Loader2 className="w-6 h-6 animate-spin text-gray-500" />
                                 <span className="ml-2 text-gray-500">Loading escalations...</span>
                             </div>
                         ) : escalationCount === 0 ? (
@@ -1195,7 +1199,7 @@ export default function ExecutiveActionCenter() {
                                                             {item.action_plan || 'Untitled Plan'}
                                                         </p>
                                                         {isInstructed ? (
-                                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-medium bg-emerald-50 text-emerald-600 flex-shrink-0">
+                                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-600 flex-shrink-0">
                                                                 <CheckCircle className="w-2.5 h-2.5" />
                                                                 Instructed
                                                             </span>
@@ -1205,10 +1209,10 @@ export default function ExecutiveActionCenter() {
                                                     </div>
                                                     {/* Row 2: Metadata + Blocker */}
                                                     <div className="flex items-center gap-1.5 mt-1.5">
-                                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-600">{item.department_code}</span>
-                                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-100 text-gray-500">{item.month}</span>
-                                                        <span className="text-gray-300 text-[10px]">·</span>
-                                                        <span className="text-[11px] text-amber-600 truncate max-w-[250px]" title={item.blocker_reason}>
+                                                        <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-600">{item.department_code}</span>
+                                                        <span className="px-1.5 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-500">{item.month}</span>
+                                                        <span className="text-gray-300 text-xs">·</span>
+                                                        <span className="text-xs text-amber-600 truncate max-w-[250px]" title={item.blocker_reason}>
                                                             <AlertTriangle className="w-3 h-3 inline-block mr-0.5 -mt-0.5" />
                                                             {item.blocker_reason || 'No reason provided'}
                                                         </span>
@@ -1217,7 +1221,7 @@ export default function ExecutiveActionCenter() {
 
                                                 {/* Secondary: PIC (subdued) */}
                                                 <div className="flex items-center gap-2 flex-shrink-0 min-w-[130px]">
-                                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold flex-shrink-0 ${isInstructed ? 'bg-gray-200 text-gray-400' : 'bg-gray-200 text-gray-500'}`}>
+                                                    <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 ${isInstructed ? 'bg-gray-200 text-gray-500' : 'bg-gray-200 text-gray-500'}`}>
                                                         {(picName || 'U').charAt(0).toUpperCase()}
                                                     </div>
                                                     <span className="text-xs text-gray-500 truncate">{picName}</span>
@@ -1284,14 +1288,14 @@ export default function ExecutiveActionCenter() {
                     <>
                         {unlockLoading ? (
                             <div className="flex items-center justify-center py-20">
-                                <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                                <Loader2 className="w-6 h-6 animate-spin text-gray-500" />
                                 <span className="ml-2 text-gray-500">Loading unlock requests...</span>
                             </div>
                         ) : groupedUnlockRequests.length === 0 ? (
                             <div className="bg-white rounded-xl border border-gray-200 p-16 text-center">
                                 <div className="flex flex-col items-center gap-4">
                                     <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center">
-                                        <Check className="w-10 h-10 text-gray-400" />
+                                        <Check className="w-10 h-10 text-gray-500" />
                                     </div>
                                     <div>
                                         <h3 className="text-xl font-semibold text-gray-800">All Caught Up</h3>
@@ -1322,7 +1326,7 @@ export default function ExecutiveActionCenter() {
                                                             <FileStack className="w-4 h-4 text-blue-600" />
                                                             <span className="text-sm font-semibold text-blue-700">{group.items.length} Item{group.items.length !== 1 ? 's' : ''}</span>
                                                         </div>
-                                                        <div className="flex items-center gap-1 text-xs text-gray-400">
+                                                        <div className="flex items-center gap-1 text-xs text-gray-500">
                                                             <Clock className="w-3.5 h-3.5" />
                                                             Requested {formatRelativeTime(group.unlock_requested_at)}
                                                         </div>
@@ -1381,14 +1385,14 @@ export default function ExecutiveActionCenter() {
                     <>
                         {activeUnlocksLoading ? (
                             <div className="flex items-center justify-center py-20">
-                                <Loader2 className="w-6 h-6 animate-spin text-gray-400" />
+                                <Loader2 className="w-6 h-6 animate-spin text-gray-500" />
                                 <span className="ml-2 text-gray-500">Loading active unlocks...</span>
                             </div>
                         ) : groupedActiveUnlocks.length === 0 ? (
                             <div className="bg-white rounded-xl border border-gray-200 p-16 text-center">
                                 <div className="flex flex-col items-center gap-4">
                                     <div className="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center">
-                                        <Lock className="w-10 h-10 text-gray-400" />
+                                        <Lock className="w-10 h-10 text-gray-500" />
                                     </div>
                                     <div>
                                         <h3 className="text-xl font-semibold text-gray-800">No Active Unlocks</h3>
@@ -1427,7 +1431,7 @@ export default function ExecutiveActionCenter() {
                                                                 <Timer className="w-4 h-4" />
                                                                 <span className="text-sm font-semibold">{timeRemaining}</span>
                                                             </div>
-                                                            <span className="text-xs text-gray-400">Expires {formatExpiryDisplay(group.approved_until)}</span>
+                                                            <span className="text-xs text-gray-500">Expires {formatExpiryDisplay(group.approved_until)}</span>
                                                         </div>
                                                         {group.unlock_reason && (
                                                             <div className="bg-gray-50 rounded-lg px-4 py-3 text-sm text-gray-700">
@@ -1469,7 +1473,7 @@ export default function ExecutiveActionCenter() {
                         </div>
                         <div className="px-6 py-4">
                             <label htmlFor="reject-reason" className="block text-sm font-medium text-gray-700 mb-1">
-                                Reason for rejection <span className="text-gray-400">(optional)</span>
+                                Reason for rejection <span className="text-gray-500">(optional)</span>
                             </label>
                             <textarea
                                 id="reject-reason"
@@ -1612,7 +1616,7 @@ export default function ExecutiveActionCenter() {
                         {customExpiryDate && (
                             <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4 flex items-center gap-2">
                                 <Unlock className="w-4 h-4 text-blue-700 flex-shrink-0" />
-                                <p className="text-sm text-[#02378D]">Will re-lock on <strong>{formatExpiryDisplay(customExpiryDate)}</strong></p>
+                                <p className="text-sm text-brand">Will re-lock on <strong>{formatExpiryDisplay(customExpiryDate)}</strong></p>
                             </div>
                         )}
                         <div className="flex gap-3">
@@ -1651,7 +1655,7 @@ export default function ExecutiveActionCenter() {
                         </div>
                         <div className="bg-gray-50 rounded-lg px-4 py-3 mb-4 text-sm text-gray-600">
                             <span className="font-medium">Current expiry:</span> {formatExpiryDisplay(revokeTarget.approved_until)}
-                            <span className="ml-2 text-gray-400">({formatTimeRemaining(revokeTarget.approved_until)})</span>
+                            <span className="ml-2 text-gray-500">({formatTimeRemaining(revokeTarget.approved_until)})</span>
                         </div>
                         <div className="flex gap-3">
                             <button onClick={() => { setRevokeConfirmOpen(false); setRevokeTarget(null); }}

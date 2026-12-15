@@ -11,6 +11,7 @@ import { isUserPicOfPlan, getPicDisplayName, batchResolveProfiles } from '../../
 import { extractMentionIds, getPlainTextFromMentions } from '../../utils/mentionUtils';
 import MentionInput from '../common/MentionInput';
 import SharedHistoryTimeline from './SharedHistoryTimeline';
+import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 // Evidence bucket name — must match EvidenceManager.jsx
 const EVIDENCE_BUCKET = 'evidence-attachments';
@@ -297,6 +298,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
     }
   };
 
+  const dialogRef = useDialogA11y({ isOpen: Boolean(plan), onClose });
   if (!plan) return null;
 
   const priorityCode = getPriorityCode(plan.category);
@@ -535,7 +537,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+      <div ref={dialogRef} role="dialog" aria-modal="true" tabIndex={-1} className="outline-none bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
         {/* Header */}
         <div className="flex items-start justify-between p-5 border-b border-gray-100">
           <div className="flex-1 min-w-0 pr-4">
@@ -583,8 +585,8 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
             {canTakeAction && onEdit && (
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
-                  <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
-                    <MoreHorizontal className="w-5 h-5" />
+                  <button aria-label="More actions" className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+                    <MoreHorizontal className="w-5 h-5" aria-hidden="true" />
                   </button>
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Portal>
@@ -596,7 +598,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                   >
                     <DropdownMenu.Item
                       onClick={() => onEdit(plan)}
-                      className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer outline-none"
+                      className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer outline-none data-[highlighted]:bg-gray-100"
                     >
                       <Edit3 className="w-4 h-4" />
                       Edit Plan Details
@@ -608,11 +610,11 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
 
 
 
-            <button
+            <button aria-label="Close"
               onClick={onClose}
-              className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5" aria-hidden="true" />
             </button>
           </div >
         </div >
@@ -738,7 +740,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                   <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center"><Users className="w-4 h-4 text-indigo-600" /></div>
                   <div>
                     <p className="text-xs text-gray-500">Contributors / Support</p>
-                    <p className={`text-sm font-medium ${supportPicDisplayName ? 'text-gray-800' : 'text-gray-400 italic'}`}>
+                    <p className={`text-sm font-medium ${supportPicDisplayName ? 'text-gray-800' : 'text-gray-500 italic'}`}>
                       {supportPicDisplayName || 'None'}
                     </p>
                   </div>
@@ -841,9 +843,9 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                               {item.name || item.title || item.url}
                             </span>
                             {item.type === 'file' && item.size && (
-                              <span className="text-xs text-gray-400 flex-shrink-0">{formatFileSize(item.size)}</span>
+                              <span className="text-xs text-gray-500 flex-shrink-0">{formatFileSize(item.size)}</span>
                             )}
-                            <span className={`text-[10px] font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
+                            <span className={`text-xs font-semibold uppercase px-1.5 py-0.5 rounded flex-shrink-0 ${item.type === 'file' ? 'bg-gray-100 text-gray-500' : 'bg-indigo-50 text-indigo-500'
                               }`}>
                               {item.type}
                             </span>
@@ -923,7 +925,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
             <div className="max-h-[350px] overflow-y-auto">
               {logsLoading ? (
                 <div className="flex items-center justify-center py-8">
-                  <Loader2 className="w-5 h-5 text-gray-400 animate-spin" />
+                  <Loader2 className="w-5 h-5 text-gray-500 animate-spin" />
                   <span className="ml-2 text-sm text-gray-500">Loading activity...</span>
                 </div>
               ) : (
@@ -959,7 +961,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                 placeholder="e.g. Approved — proceed with vendor replacement. Budget cap: $5,000. Report back by Friday."
                 rows={3}
                 disabled={posting}
-                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent disabled:bg-gray-100 placeholder:text-slate-400"
+                className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent disabled:bg-gray-100 placeholder:text-slate-500"
               />
               <div className="flex items-center justify-between mt-3">
                 <button

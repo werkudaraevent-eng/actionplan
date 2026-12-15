@@ -95,12 +95,12 @@ function hasLinkOnlyEvidence(plan) {
 function Slide({ eyebrow, title, badge, children, className = '' }) {
   return (
     <section className={`report-slide relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.12)] ${className}`}>
-      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#02378D] via-sky-400 to-emerald-400" />
-      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#02378D]/5" />
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand via-sky-400 to-emerald-400" />
+      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/5" />
       <div className="relative z-10 flex h-full flex-col p-10">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-[#02378D]/70">{eyebrow}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand/70">{eyebrow}</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{title}</h2>
           </div>
           {badge || <div className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-500">Monthly Executive Report</div>}
@@ -249,7 +249,7 @@ function HighlightChips({ highlights }) {
       {highlights.map((h, i) => (
         <div key={i} className={`min-w-[96px] rounded-xl border px-3 py-2 ${HIGHLIGHT_TONE[h.tone] || HIGHLIGHT_TONE.neutral}`}>
           <p className="text-xl font-black leading-none">{h.value}</p>
-          <p className="mt-1 text-[10px] font-bold uppercase tracking-wide opacity-70">{h.label}</p>
+          <p className="mt-1 text-xs font-bold uppercase tracking-wide opacity-70">{h.label}</p>
         </div>
       ))}
     </div>
@@ -263,7 +263,7 @@ function AiTopicPanel({ state, onRetry, dense = false }) {
       <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center">
         <Sparkles className="h-8 w-8 text-slate-300" />
         <p className="mt-3 text-sm font-bold text-slate-500">AI analysis not generated yet</p>
-        <p className="mt-1 text-xs text-slate-400">Click "Generate AI Report" to analyze this slide.</p>
+        <p className="mt-1 text-xs text-slate-500">Click "Generate AI Report" to analyze this slide.</p>
       </div>
     );
   }
@@ -291,17 +291,17 @@ function AiTopicPanel({ state, onRetry, dense = false }) {
 
   const { result } = state;
   return (
-    <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl border border-[#02378D]/15 bg-gradient-to-br from-[#02378D]/[0.03] to-white p-5">
+    <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl border border-brand/15 bg-gradient-to-br from-brand/[0.03] to-white p-5">
       <div className="flex items-center gap-2">
-        <BrainCircuit className="h-4 w-4 text-[#02378D]" />
-        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#02378D]">AI Analysis</p>
+        <BrainCircuit className="h-4 w-4 text-brand" />
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-brand">AI Analysis</p>
       </div>
       <p className={`font-black leading-snug text-slate-950 ${dense ? 'text-base' : 'text-lg'}`}>{result.headline}</p>
       <HighlightChips highlights={result.highlights} />
       <ul className="mt-1 min-h-0 flex-1 space-y-2 overflow-y-auto pr-1 text-sm leading-snug text-slate-700">
         {result.narrative.map((item, idx) => (
           <li key={idx} className="flex gap-2">
-            <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#02378D]/60" />
+            <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-brand/60" />
             <span>{item}</span>
           </li>
         ))}
@@ -702,7 +702,7 @@ export default function MonthlyExecutiveReport() {
   const doneCount = TOPICS.filter((t) => topicResults[t.key]?.status === 'done').length;
   const hasAnyResult = TOPICS.some((t) => topicResults[t.key]);
   const slideBadge = (topicKey) => (
-    <div className="rounded-full border border-[#02378D]/20 bg-[#02378D]/5 px-3 py-1.5 text-[11px] font-bold text-[#02378D]">
+    <div className="rounded-full border border-brand/20 bg-brand/5 px-3 py-1.5 text-xs font-bold text-brand">
       {topicResults[topicKey]?.status === 'done' ? 'AI ✓' : topicResults[topicKey]?.status === 'loading' ? 'AI…' : 'AI —'}
     </div>
   );
@@ -712,29 +712,29 @@ export default function MonthlyExecutiveReport() {
       <div className="report-toolbar sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-6 py-4 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#02378D]">Executive Deck</p>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand">Executive Deck</p>
             <h1 className="text-2xl font-black text-slate-950">Monthly Executive Report</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+            <select aria-label="Month" value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               {MONTHS.map((month) => <option key={month} value={month}>{month}</option>)}
             </select>
-            <select value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+            <select aria-label="Year" value={selectedYear} onChange={(e) => setSelectedYear(Number(e.target.value))} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>
-            <select value={selectedDept} onChange={(e) => setSelectedDept(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+            <select aria-label="Department" value={selectedDept} onChange={(e) => setSelectedDept(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
               <option value="All">All Departments</option>
               {departments.map((dept) => <option key={dept.code} value={dept.code}>{dept.code} — {dept.name}</option>)}
             </select>
             {!isHoldingContext && (
-              <select value={selectedDivision} onChange={(e) => setSelectedDivision(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
+              <select aria-label="Division" value={selectedDivision} onChange={(e) => setSelectedDivision(e.target.value)} className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700">
                 <option value="All">All Divisions</option>
                 {reportDivisions
                   .filter((division) => selectedDept === 'All' || division.department_code === selectedDept)
                   .map((division) => <option key={division.id} value={division.id}>{division.code} — {division.name || division.code}</option>)}
               </select>
             )}
-            <button onClick={generateReport} disabled={generating || loading} className="inline-flex items-center gap-2 rounded-xl bg-[#02378D] px-4 py-2 text-sm font-bold text-white shadow-lg shadow-blue-900/20 hover:bg-blue-900 disabled:opacity-50">
+            <button onClick={generateReport} disabled={generating || loading} className="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white shadow-lg shadow-blue-900/20 hover:bg-blue-900 disabled:opacity-50">
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <BrainCircuit className="h-4 w-4" />}
               {generating ? `Generating ${doneCount}/${TOPICS.length}…` : hasAnyResult ? 'Regenerate AI Report' : 'Generate AI Report'}
             </button>
@@ -752,7 +752,7 @@ export default function MonthlyExecutiveReport() {
             <div className="flex flex-col justify-end">
               <p className="text-6xl font-black tracking-tight text-white">{companyName}</p>
               <p className="mt-5 max-w-2xl text-xl text-slate-300">Action plan performance, risk posture, and next-month decision agenda.</p>
-              <p className="mt-3 text-sm font-semibold text-slate-400">Division scope: {divisionLabel}</p>
+              <p className="mt-3 text-sm font-semibold text-slate-500">Division scope: {divisionLabel}</p>
               <div className="mt-10 flex flex-wrap gap-3 text-sm font-semibold text-slate-300">
                 <span className="rounded-full border border-white/15 px-4 py-2">Period: {selectedMonth} {selectedYear}</span>
                 <span className="rounded-full border border-white/15 px-4 py-2">Scope: {selectedDept === 'All' ? 'All Departments' : selectedDept}</span>
@@ -818,7 +818,7 @@ export default function MonthlyExecutiveReport() {
         <Slide eyebrow="Decision agenda" title="Action items & recommendations" badge={slideBadge('decision_agenda')}>
           <div className="grid h-full grid-cols-[1fr_1fr] gap-5">
             <div className="flex min-h-0 flex-col gap-2">
-              <p className="text-xs font-black uppercase tracking-widest text-[#02378D]">Priority action items</p>
+              <p className="text-xs font-black uppercase tracking-widest text-brand">Priority action items</p>
               <div className="min-h-0 flex-1 overflow-y-auto">
                 <SmallTable
                   rows={report.actionItems.slice(0, 10)}

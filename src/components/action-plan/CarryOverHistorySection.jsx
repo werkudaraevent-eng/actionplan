@@ -197,13 +197,13 @@ export default function CarryOverHistorySection({ plan, settings }) {
                         <span className="font-semibold">
                           {ancestor.quality_score}
                         </span>
-                        <span className="text-gray-400">
+                        <span className="text-gray-500">
                           {' '}
                           / {ancestor.max_possible_score ?? 100}
                         </span>
                       </span>
                     ) : (
-                      <span className="text-gray-400 italic">
+                      <span className="text-gray-500 italic">
                         Belum dinilai
                       </span>
                     )}
@@ -221,7 +221,7 @@ export default function CarryOverHistorySection({ plan, settings }) {
 
                   {/* Reviewed info */}
                   {ancestor.reviewed_at && (
-                    <div className="mt-1 flex items-center gap-3 text-xs text-gray-400">
+                    <div className="mt-1 flex items-center gap-3 text-xs text-gray-500">
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {new Date(ancestor.reviewed_at).toLocaleDateString(

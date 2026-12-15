@@ -519,11 +519,11 @@ export default function OptionManager({
                             <p className="text-xs text-gray-500 mt-0.5 leading-relaxed">{description}</p>
                         )}
                         <div className="flex items-center gap-2 mt-2">
-                            <span className="text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                            <span className="text-xs font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                                 {activeCount} active
                             </span>
                             {archivedCount > 0 && (
-                                <span className="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
+                                <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">
                                     {archivedCount} archived
                                 </span>
                             )}
@@ -535,7 +535,7 @@ export default function OptionManager({
                         <button
                             onClick={handleExport}
                             disabled={exporting || options.length === 0}
-                            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors disabled:opacity-40"
+                            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors disabled:opacity-40"
                             title="Export to Excel"
                         >
                             {exporting ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
@@ -544,7 +544,7 @@ export default function OptionManager({
                         <button
                             onClick={() => fileInputRef.current?.click()}
                             disabled={importing}
-                            className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors disabled:opacity-40"
+                            className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition-colors disabled:opacity-40"
                             title="Import from Excel"
                         >
                             {importing ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
@@ -553,7 +553,7 @@ export default function OptionManager({
                         <input ref={fileInputRef} type="file" accept=".xlsx,.xls" onChange={handleFileSelect} className="hidden" />
                         <button
                             onClick={() => setShowArchived(!showArchived)}
-                            className={`flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-medium rounded-lg transition-colors ${showArchived
+                            className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg transition-colors ${showArchived
                                 ? 'bg-amber-100 text-amber-700 hover:bg-amber-200'
                                 : 'text-gray-500 bg-white border border-gray-200 hover:bg-gray-50'
                                 }`}
@@ -564,7 +564,7 @@ export default function OptionManager({
                         </button>
                         <button
                             onClick={loadOptions}
-                            className="p-1.5 text-gray-400 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
                             title="Refresh"
                         >
                             <RefreshCw className="w-3.5 h-3.5" />
@@ -575,7 +575,7 @@ export default function OptionManager({
                 {/* Search Bar */}
                 {options.length > 5 && (
                     <div className="mt-2.5 relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-500" />
                         <input
                             type="text"
                             value={searchQuery}
@@ -597,13 +597,13 @@ export default function OptionManager({
                                 Ready to import {importPreview.rowCount} item{importPreview.rowCount !== 1 ? 's' : ''}
                             </p>
                             {importPreview.errors && importPreview.errors.length > 0 && (
-                                <div className="mt-1 text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
+                                <div className="mt-1 text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
                                     <AlertTriangle className="w-3 h-3 inline mr-1" />
                                     {importPreview.errors.length} warning{importPreview.errors.length !== 1 ? 's' : ''}
                                 </div>
                             )}
                             <div className="mt-1.5 max-h-20 overflow-y-auto rounded border border-blue-200 bg-white">
-                                <table className="w-full text-[10px]">
+                                <table className="w-full text-xs">
                                     <thead className="bg-blue-50 text-blue-700">
                                         <tr>
                                             <th className="px-2 py-0.5 text-left font-medium">Label</th>
@@ -620,7 +620,7 @@ export default function OptionManager({
                                             </tr>
                                         ))}
                                         {importPreview.data.length > 5 && (
-                                            <tr><td colSpan={showValue ? 3 : 2} className="px-2 py-0.5 text-gray-400 text-center">...+{importPreview.data.length - 5} more</td></tr>
+                                            <tr><td colSpan={showValue ? 3 : 2} className="px-2 py-0.5 text-gray-500 text-center">...+{importPreview.data.length - 5} more</td></tr>
                                         )}
                                     </tbody>
                                 </table>
@@ -629,14 +629,14 @@ export default function OptionManager({
                                 <button
                                     onClick={confirmImport}
                                     disabled={importing}
-                                    className="px-3 py-1 text-[11px] font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1"
+                                    className="px-3 py-1 text-xs font-medium bg-blue-700 text-white rounded-lg hover:bg-blue-800 disabled:opacity-50 flex items-center gap-1"
                                 >
                                     {importing ? <Loader2 className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                                     Confirm
                                 </button>
                                 <button
                                     onClick={() => setImportPreview(null)}
-                                    className="px-3 py-1 text-[11px] font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50"
+                                    className="px-3 py-1 text-xs font-medium text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50"
                                 >
                                     Cancel
                                 </button>
@@ -661,14 +661,14 @@ export default function OptionManager({
                     </div>
                 ) : filteredOptions.length === 0 ? (
                     /* Centered empty state */
-                    <div className="flex flex-col justify-center items-center h-full text-gray-400 px-6">
+                    <div className="flex flex-col justify-center items-center h-full text-gray-500 px-6">
                         <div className="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
                             <Search className="w-5 h-5 text-gray-300" />
                         </div>
                         <p className="text-sm font-medium text-gray-500">
                             {searchQuery ? 'No matches found' : showArchived ? 'No archived options' : 'No options yet'}
                         </p>
-                        <p className="text-xs text-gray-400 mt-1">
+                        <p className="text-xs text-gray-500 mt-1">
                             {searchQuery ? 'Try a different search term.' : showArchived ? 'Archive items to see them here.' : 'Add your first option below.'}
                         </p>
                     </div>
@@ -702,15 +702,15 @@ export default function OptionManager({
                                                     placeholder="Value"
                                                 />
                                             )}
-                                            <button onClick={saveEdit} disabled={saving} className="p-1 text-blue-700 hover:bg-blue-50 rounded">
-                                                <Check className="w-4 h-4" />
+                                            <button aria-label="Save" onClick={saveEdit} disabled={saving} className="p-1 text-blue-700 hover:bg-blue-50 rounded">
+                                                <Check className="w-4 h-4" aria-hidden="true" />
                                             </button>
-                                            <button onClick={cancelEdit} className="p-1 text-gray-400 hover:bg-gray-100 rounded">
-                                                <X className="w-4 h-4" />
+                                            <button aria-label="Cancel edit" onClick={cancelEdit} className="p-1 text-gray-500 hover:bg-gray-100 rounded">
+                                                <X className="w-4 h-4" aria-hidden="true" />
                                             </button>
                                         </div>
                                     ) : (
-                                        <span className={`text-sm truncate block ${option.is_active ? 'text-gray-800' : 'text-gray-400 line-through'}`}>
+                                        <span className={`text-sm truncate block ${option.is_active ? 'text-gray-800' : 'text-gray-500 line-through'}`}>
                                             {option.label}
                                         </span>
                                     )}
@@ -718,7 +718,7 @@ export default function OptionManager({
 
                                 {/* Value */}
                                 {showValue && editingId !== option.id && (
-                                    <span className="w-28 text-center text-xs text-gray-400 font-mono truncate shrink-0">
+                                    <span className="w-28 text-center text-xs text-gray-500 font-mono truncate shrink-0">
                                         {option.value}
                                     </span>
                                 )}
@@ -729,7 +729,7 @@ export default function OptionManager({
                                     disabled={saving}
                                     className={`p-0.5 rounded transition-colors shrink-0 ${option.is_active
                                         ? 'text-blue-700 hover:bg-blue-50'
-                                        : 'text-gray-400 hover:bg-gray-100'
+                                        : 'text-gray-500 hover:bg-gray-100'
                                         }`}
                                     title={option.is_active ? 'Archive' : 'Restore'}
                                 >
@@ -743,7 +743,7 @@ export default function OptionManager({
                                             <button
                                                 onClick={() => startEdit(option)}
                                                 disabled={saving}
-                                                className="p-1 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+                                                className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
                                                 title="Edit"
                                             >
                                                 <Pencil className="w-3.5 h-3.5" />
@@ -751,7 +751,7 @@ export default function OptionManager({
                                             <button
                                                 onClick={() => handleMove(index, 'up')}
                                                 disabled={saving || index === 0}
-                                                className="p-1 text-gray-400 hover:text-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                                                className="p-1 text-gray-500 hover:text-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                                 title="Move up"
                                             >
                                                 <ChevronUp className="w-3.5 h-3.5" />
@@ -759,7 +759,7 @@ export default function OptionManager({
                                             <button
                                                 onClick={() => handleMove(index, 'down')}
                                                 disabled={saving || index === filteredOptions.length - 1}
-                                                className="p-1 text-gray-400 hover:text-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                                                className="p-1 text-gray-500 hover:text-blue-700 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                                                 title="Move down"
                                             >
                                                 <ChevronDown className="w-3.5 h-3.5" />
@@ -772,7 +772,7 @@ export default function OptionManager({
                                         <button
                                             onClick={() => setDeleteTarget(option)}
                                             disabled={saving}
-                                            className="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+                                            className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
                                             title="Permanently delete"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
@@ -826,10 +826,10 @@ export default function OptionManager({
                     {hideCustomToggle ? (
                         /* Card has custom input managed elsewhere (e.g. CreatableSelect) */
                         <div className="flex items-center justify-between">
-                            <p className="text-[11px] text-gray-400 italic">
+                            <p className="text-xs text-gray-500 italic">
                                 {customToggleNote || 'Custom input is always enabled for this field.'}
                             </p>
-                            <span className="text-[10px] text-gray-300">{source === 'master' ? 'master_options' : 'dropdown_options'}</span>
+                            <span className="text-xs text-gray-300">{source === 'master' ? 'master_options' : 'dropdown_options'}</span>
                         </div>
                     ) : (
                         /* Standard Allow Custom Input toggle */
@@ -839,7 +839,7 @@ export default function OptionManager({
                                     <div className="flex items-center gap-2">
                                         <span className="text-xs font-medium text-gray-600">Allow Custom Input</span>
                                         {isOtherEnabled && (
-                                            <span className="text-[10px] px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded font-medium">
+                                            <span className="text-xs px-1.5 py-0.5 bg-blue-100 text-blue-800 rounded font-medium">
                                                 Active
                                             </span>
                                         )}
@@ -862,8 +862,8 @@ export default function OptionManager({
                                 </button>
                             </div>
                             <div className="flex items-center justify-between mt-1">
-                                <span className="text-[10px] text-gray-400">{filteredOptions.length} of {options.filter(o => !isOtherItem(o)).length} shown</span>
-                                <span className="text-[10px] text-gray-300">{source === 'master' ? 'master_options' : 'dropdown_options'}</span>
+                                <span className="text-xs text-gray-500">{filteredOptions.length} of {options.filter(o => !isOtherItem(o)).length} shown</span>
+                                <span className="text-xs text-gray-300">{source === 'master' ? 'master_options' : 'dropdown_options'}</span>
                             </div>
                         </>
                     )}

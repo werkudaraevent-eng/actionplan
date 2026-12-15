@@ -24,7 +24,7 @@ const DivisionTooltip = ({ active, payload }) => {
       )}
       <p className="text-gray-700">
         Verification score: <span className="font-semibold">{row.avgScore ?? '—'}</span>
-        {row.scoredCount > 0 && <span className="text-gray-400"> ({row.scoredCount} scored)</span>}
+        {row.scoredCount > 0 && <span className="text-gray-500"> ({row.scoredCount} scored)</span>}
       </p>
     </div>
   );
@@ -127,12 +127,12 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
                     {row.code}
                   </span>
                   {!row.isDepartmentLevel && row.name !== row.code && (
-                    <span className="text-gray-400 ml-2">{row.name}</span>
+                    <span className="text-gray-500 ml-2">{row.name}</span>
                   )}
                 </td>
                 <td className="text-right py-2 text-gray-700">{row.total}</td>
                 <td className="text-right py-2 text-gray-700">{row.verifiedAchieved}</td>
-                <td className={`text-right py-2 ${row.pendingVerification > 0 ? 'text-amber-700 font-semibold' : 'text-gray-400'}`}>
+                <td className={`text-right py-2 ${row.pendingVerification > 0 ? 'text-amber-700 font-semibold' : 'text-gray-500'}`}>
                   {row.pendingVerification || '—'}
                 </td>
                 <td className="text-right py-2 text-gray-700">{row.open}</td>

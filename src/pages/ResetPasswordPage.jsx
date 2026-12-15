@@ -193,7 +193,7 @@ export default function ResetPasswordPage() {
   // ─── RENDER: Loading ──────────────────────────────────────────────
   if (mode === 'loading') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-700 to-[#02378D] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-blue-700 to-brand flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
           <Loader2 className="w-10 h-10 text-blue-700 animate-spin mx-auto mb-4" />
           <p className="text-gray-600">Verifying your reset link...</p>
@@ -205,7 +205,7 @@ export default function ResetPasswordPage() {
   // ─── RENDER: Success ──────────────────────────────────────────────
   if (mode === 'success') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-700 to-[#02378D] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-blue-700 to-brand flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
           <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-8 h-8 text-green-600" />
@@ -225,7 +225,7 @@ export default function ResetPasswordPage() {
 
   // ─── RENDER: Request + Update forms ───────────────────────────────
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-700 to-[#02378D] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-700 to-brand flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
@@ -289,7 +289,7 @@ export default function ResetPasswordPage() {
                 Email Address
               </label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                 <input
                   type="email"
                   value={email}
@@ -328,7 +328,7 @@ export default function ResetPasswordPage() {
                 New Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={newPassword}
@@ -342,7 +342,7 @@ export default function ResetPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-600"
                 >
                   {showPassword ? (
                     <EyeOff className="w-5 h-5" />
@@ -360,7 +360,7 @@ export default function ResetPasswordPage() {
                 Confirm Password
               </label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={confirmPassword}

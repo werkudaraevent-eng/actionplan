@@ -41,7 +41,7 @@ export default function UserGuidePage({ onRestartTour }) {
         </div>
 
         <div className="relative mt-4 max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
           <input
             type="search"
             value={query}

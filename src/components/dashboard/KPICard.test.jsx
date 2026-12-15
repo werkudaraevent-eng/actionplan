@@ -53,14 +53,14 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // Find badge by its specific class combination
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full');
             expect(badge).not.toBeNull();
             expect(badge.textContent).toBe(badgeText);
             
             // Verify it has the badge styling classes
-            expect(badge).toHaveClass('bg-white/20');
+            expect(badge).toHaveClass('bg-gray-100');
             expect(badge).toHaveClass('rounded-full');
-            expect(badge).toHaveClass('text-white/90');
+            expect(badge).toHaveClass('text-gray-600');
           }
         ),
         { numRuns: 100 }
@@ -109,8 +109,8 @@ describe('KPICard Badge Rendering - Property Tests', () => {
               <KPICard {...defaultProps} badge={badgeText} />
             );
             
-            // Find badge by positioning classes (styling varies: YTD gets amber, others get white)
-            const badge = container.querySelector('span.absolute.top-2.right-2.rounded-full');
+            // Find badge by positioning classes (styling varies: neutral gray)
+            const badge = container.querySelector('span[data-kpi-badge].rounded-full');
             expect(badge).not.toBeNull();
             expect(badge.textContent).toBe(badgeText);
           }
@@ -146,7 +146,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // Find badge by its specific class combination
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full');
             expect(badge).not.toBeNull();
             expect(badge.textContent).toBe(badgeText);
           }
@@ -177,7 +177,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // No badge element should exist - check for the specific badge selector
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full.text-white\\/90');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full.text-gray-600');
             expect(badge).toBeNull();
           }
         ),
@@ -197,7 +197,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // No badge element should exist
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full.text-white\\/90');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full.text-gray-600');
             expect(badge).toBeNull();
           }
         ),
@@ -217,7 +217,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // No badge element should exist
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full.text-white\\/90');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full.text-gray-600');
             expect(badge).toBeNull();
           }
         ),
@@ -246,7 +246,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // No badge element should exist
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full.text-white\\/90');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full.text-gray-600');
             expect(badge).toBeNull();
           }
         ),
@@ -272,7 +272,7 @@ describe('KPICard Badge Rendering - Property Tests', () => {
             );
             
             // No badge element should exist
-            const badge = container.querySelector('span.absolute.top-2.right-2.bg-white\\/20.rounded-full.text-white\\/90');
+            const badge = container.querySelector('span[data-kpi-badge].bg-gray-100.rounded-full.text-gray-600');
             expect(badge).toBeNull();
           }
         ),
@@ -290,28 +290,25 @@ describe('KPICard Badge Rendering - Property Tests', () => {
       
       const badge = screen.getByText('Filtered');
       
-      // Verify all expected styling classes (non-YTD badges get bg-white/20)
-      expect(badge).toHaveClass('absolute');
-      expect(badge).toHaveClass('top-2');
-      expect(badge).toHaveClass('right-2');
+      // Verify all expected styling classes (neutral gray badge)
+      expect(badge).toHaveClass('shrink-0');
       expect(badge).toHaveClass('text-[11px]');
       expect(badge).toHaveClass('font-medium');
-      expect(badge).toHaveClass('bg-white/20');
+      expect(badge).toHaveClass('bg-gray-100');
       expect(badge).toHaveClass('px-2');
       expect(badge).toHaveClass('py-0.5');
       expect(badge).toHaveClass('rounded-full');
-      expect(badge).toHaveClass('text-white/90');
+      expect(badge).toHaveClass('text-gray-600');
     });
 
-    it('badge is positioned in top-right corner', () => {
+    it('badge sits beside the value, so it never covers the label', () => {
       render(<KPICard {...defaultProps} badge="Filtered" />);
-      
+
       const badge = screen.getByText('Filtered');
-      
-      // Verify positioning classes
-      expect(badge).toHaveClass('absolute');
-      expect(badge).toHaveClass('top-2');
-      expect(badge).toHaveClass('right-2');
+      const value = screen.getByText('100');
+
+      expect(badge.parentElement).toBe(value.parentElement);
+      expect(value.compareDocumentPosition(badge) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('badge does not interfere with other card content', () => {

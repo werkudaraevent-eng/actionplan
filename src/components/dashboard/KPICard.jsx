@@ -2,15 +2,36 @@ import { useState, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 
+// Cards are neutral surfaces. Colour is kept for meaning: the icon chip carries
+// the status (achieved, in progress, not achieved), and brand blue marks the
+// one featured metric on a row.
+const TONES = {
+  success: 'bg-emerald-50 text-emerald-700',
+  warning: 'bg-amber-50 text-amber-700',
+  danger: 'bg-red-50 text-red-700',
+  brand: 'bg-blue-50 text-brand',
+  neutral: 'bg-gray-100 text-gray-600',
+};
+
+// Older callers pass a Tailwind gradient; read its colour family as the tone.
+const toneFromGradient = (gradient = '') => {
+  if (/emerald|green/.test(gradient)) return 'success';
+  if (/amber|orange|yellow/.test(gradient)) return 'warning';
+  if (/red|rose/.test(gradient)) return 'danger';
+  if (/blue|indigo|purple|violet/.test(gradient)) return 'brand';
+  return 'neutral';
+};
+
 // Reusable KPI Card with Hover Tooltip
-export default function KPICard({ 
-  gradient, 
-  icon: Icon, 
-  value, 
-  label, 
-  labelColor = 'text-white/80',
+export default function KPICard({
+  tone,
+  gradient,
+  icon: Icon,
+  value,
+  label,
   tooltipContent,
   size = 'default', // 'default' or 'compact'
+  featured = false, // The one metric the row is about: larger value in brand blue
   onClick, // Optional click handler for drill-down navigation
   isActive = false, // Whether this card is currently selected/active
   badge, // Optional badge text for date context (e.g., "YTD", "Filtered", "Jan - Mar")
@@ -25,14 +46,15 @@ export default function KPICard({
   const cardRef = useRef(null);
   const [showTooltip, setShowTooltip] = useState(false);
   const [tooltipPos, setTooltipPos] = useState({ top: 0, left: 0 });
-  
+  const toneClass = TONES[tone || toneFromGradient(gradient)] || TONES.neutral;
+
   // Calculate gaps if comparison data provided
   // Use parseFloat to preserve decimals from value string (e.g., "66.8%")
   const currentValue = value && typeof value === 'string' ? parseFloat(value) : null;
-  const yoyGap = comparison?.prevValue != null && currentValue != null 
+  const yoyGap = comparison?.prevValue != null && currentValue != null
     ? Number((currentValue - comparison.prevValue).toFixed(1))
     : null;
-  const targetGap = comparison?.target != null && currentValue != null 
+  const targetGap = comparison?.target != null && currentValue != null
     ? Number((currentValue - comparison.target).toFixed(1))
     : null;
 
@@ -46,137 +68,135 @@ export default function KPICard({
       });
     }
   }, [showTooltip, tooltipContent]);
-  
+
+  const gapClass = (gap) => (gap >= 0 ? 'text-emerald-700' : 'text-red-700');
+
   return (
-    <div 
+    <div
       ref={cardRef}
-      className={`group relative bg-gradient-to-br ${gradient} rounded-xl ${isCompact ? 'p-4' : 'p-5'} text-white hover:z-30 flex flex-col ${
-        isClickable 
-          ? 'cursor-pointer hover:scale-[1.02] hover:shadow-lg transition-all duration-200' 
-          : 'cursor-help transition-all duration-200'
-      } ${isActive ? 'ring-4 ring-white/50 ring-offset-2 ring-offset-gray-50 scale-[1.02]' : ''}`}
+      data-kpi-card=""
+      className={`group relative bg-white border rounded-xl ${isCompact ? 'p-4' : 'p-5'} text-gray-900 hover:z-30 flex flex-col transition-colors duration-150 ${
+        isClickable
+          ? 'cursor-pointer hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand'
+          : 'cursor-help'
+      } ${isActive ? 'border-brand ring-1 ring-brand' : 'border-gray-200'}`}
       onClick={onClick}
       onMouseEnter={() => setShowTooltip(true)}
       onMouseLeave={() => setShowTooltip(false)}
+      onFocus={() => setShowTooltip(true)}
+      onBlur={() => setShowTooltip(false)}
       role={isClickable ? 'button' : undefined}
+      aria-pressed={isClickable ? isActive : undefined}
       tabIndex={isClickable ? 0 : undefined}
-      onKeyDown={isClickable ? (e) => e.key === 'Enter' && onClick() : undefined}
+      onKeyDown={isClickable ? (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      } : undefined}
     >
-      {/* Main Content */}
-      <div className="flex items-center gap-3">
-        <div className={`${isCompact ? 'w-10 h-10' : 'w-12 h-12'} bg-white/20 rounded-lg flex items-center justify-center`}>
-          {Icon && <Icon className={isCompact ? 'w-5 h-5' : 'w-6 h-6'} />}
+      {/* Header: icon and label get the full card width; the date badge sits beside the value */}
+      <div className="flex items-start gap-2">
+        <div className={`${isCompact ? 'w-8 h-8' : 'w-10 h-10'} ${toneClass} rounded-lg flex items-center justify-center shrink-0`}>
+          {Icon && <Icon className={isCompact ? 'w-4 h-4' : 'w-5 h-5'} aria-hidden="true" />}
         </div>
-        <div className="flex-1 min-w-0">
-          <p className={`font-bold ${isCompact ? 'text-2xl' : 'text-3xl'}`}>{value}</p>
-          <p className={`${labelColor} ${isCompact ? 'text-xs' : 'text-sm'} truncate`}>{label}</p>
-        </div>
+        <p className={`flex-1 min-w-0 self-center text-gray-600 font-medium leading-snug line-clamp-2 ${isCompact ? 'text-xs' : 'text-sm'}`}>{label}</p>
       </div>
-      
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <p className={`font-bold tabular-nums leading-none ${featured ? 'text-3xl text-brand' : isCompact ? 'text-2xl' : 'text-3xl'}`}>{value}</p>
+        {badge && (
+          <span data-kpi-badge="" className="shrink-0 text-[11px] font-medium px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">
+            {badge}
+          </span>
+        )}
+      </div>
+
       {/* Integrated Progress Bar (for Completion Rate card) */}
       {progressBar && (
         <div className="mt-2">
-          <div className="h-1.5 bg-white/20 rounded-full overflow-hidden relative">
+          <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden relative">
             {progressBar.target && (
-              <div 
-                className="absolute top-0 bottom-0 w-0.5 bg-white/60 z-10" 
+              <div
+                className="absolute top-0 bottom-0 w-0.5 bg-gray-500 z-10"
                 style={{ left: `${Math.min(progressBar.target, 100)}%` }}
               />
             )}
-            <div 
-              className="h-full rounded-full bg-white/80 transition-all duration-500"
+            <div
+              className="h-full rounded-full bg-brand transition-all duration-500"
               style={{ width: `${Math.min(progressBar.value, 100)}%` }}
             />
           </div>
         </div>
       )}
-      
+
       {/* Custom Footer Content (Micro-Stats) */}
       {footerContent && (
-        <div className="mt-2 pt-2 border-t border-white/20">
+        <div className="mt-3 pt-2 border-t border-gray-100 text-gray-600">
           {footerContent}
         </div>
       )}
-      
+
       {/* YoY & Target Gap Comparison Section - Compact Micro-Stats Grid */}
       {comparison && (yoyGap !== null || targetGap !== null) && !footerContent && (
-        <div className="mt-2 pt-2 border-t border-white/20 grid grid-cols-2 gap-1 relative">
+        <div className="mt-3 pt-2 border-t border-gray-100 grid grid-cols-2 gap-1 relative">
           {/* Vertical Divider */}
-          <div className="absolute left-1/2 top-2 bottom-0 w-px bg-white/20 -translate-x-1/2"></div>
-          
+          <div className="absolute left-1/2 top-2 bottom-0 w-px bg-gray-100 -translate-x-1/2"></div>
+
           {/* Left Column: YoY Gap */}
           {yoyGap !== null ? (
             <div className="flex flex-col items-center">
-              <div className={`flex items-center gap-0.5 font-bold text-xs ${yoyGap >= 0 ? 'text-emerald-100' : 'text-rose-100'}`}>
-                {yoyGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
+              <div className={`flex items-center gap-0.5 font-bold text-xs ${gapClass(yoyGap)}`}>
+                {yoyGap >= 0 ? <TrendingUp className="w-3 h-3" aria-hidden="true" /> : <TrendingDown className="w-3 h-3" aria-hidden="true" />}
                 <span>{yoyGap > 0 ? '+' : ''}{yoyGap}%</span>
               </div>
-              <span className="text-xs text-white/80 font-medium whitespace-nowrap">vs Last Year</span>
+              <span className="text-xs text-gray-500 font-medium whitespace-nowrap">vs Last Year</span>
             </div>
           ) : (
             <div className="flex flex-col items-center">
-              <span className="text-xs font-bold text-white/30">—</span>
-              <span className="text-xs text-white/70 font-medium whitespace-nowrap">vs Last Year</span>
+              <span className="text-xs font-bold text-gray-500">n/a</span>
+              <span className="text-xs text-gray-500 font-medium whitespace-nowrap">vs Last Year</span>
             </div>
           )}
-          
+
           {/* Right Column: Target Gap */}
           {targetGap !== null ? (
             <div className="flex flex-col items-center">
-              <div className={`flex items-center gap-0.5 font-bold text-xs ${targetGap >= 0 ? 'text-emerald-100' : 'text-rose-100'}`}>
-                {targetGap >= 0 ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
+              <div className={`flex items-center gap-0.5 font-bold text-xs ${gapClass(targetGap)}`}>
+                {targetGap >= 0 ? <TrendingUp className="w-3 h-3" aria-hidden="true" /> : <TrendingDown className="w-3 h-3" aria-hidden="true" />}
                 <span>{targetGap > 0 ? '+' : ''}{targetGap}%</span>
               </div>
-              <span className="text-xs text-white/80 font-medium whitespace-nowrap">vs Target</span>
+              <span className="text-xs text-gray-500 font-medium whitespace-nowrap">vs Target</span>
             </div>
           ) : (
             <div className="flex flex-col items-center">
-              <span className="text-xs font-bold text-white/30">—</span>
-              <span className="text-xs text-white/70 font-medium whitespace-nowrap">vs Target</span>
+              <span className="text-xs font-bold text-gray-500">n/a</span>
+              <span className="text-xs text-gray-500 font-medium whitespace-nowrap">vs Target</span>
             </div>
           )}
         </div>
       )}
-      
+
       {/* Legacy: Mini Status Breakdown (DEPRECATED - use footerContent) */}
       {statusBreakdown && !footerContent && (
-        <div className="mt-2 pt-2 border-t border-white/20 flex gap-3 text-xs">
-          <span className="text-green-200">✓{statusBreakdown.achieved}</span>
-          <span className="text-amber-200">◐{statusBreakdown.inProgress}</span>
-          <span className="text-white/60">○{statusBreakdown.pending}</span>
-          <span className="text-red-200">✗{statusBreakdown.notAchieved}</span>
+        <div className="mt-3 pt-2 border-t border-gray-100 flex gap-3 text-xs">
+          <span className="text-emerald-700">✓{statusBreakdown.achieved}</span>
+          <span className="text-amber-700">◐{statusBreakdown.inProgress}</span>
+          <span className="text-gray-500">○{statusBreakdown.pending}</span>
+          <span className="text-red-700">✗{statusBreakdown.notAchieved}</span>
         </div>
       )}
-      
+
       {/* Legacy: Top Blocker Badge (DEPRECATED - use footerContent) */}
       {topBlocker && !footerContent && (
-        <div className="mt-2 pt-2 border-t border-white/20">
-          <p className="text-xs font-medium text-white/90 truncate">{topBlocker}</p>
+        <div className="mt-3 pt-2 border-t border-gray-100">
+          <p className="text-xs font-medium text-gray-700 truncate">{topBlocker}</p>
         </div>
       )}
-      
-      {/* Date Context Badge - positioned top-right of card */}
-      {/* YTD badges get amber highlight to indicate performance context vs inventory */}
-      {badge && (
-        <span className={`absolute top-2 right-2 text-[11px] font-medium px-2 py-0.5 rounded-full ${
-          badge === 'YTD' 
-            ? 'bg-amber-500/30 text-amber-100 border border-amber-400/40' 
-            : 'bg-white/20 text-white/90'
-        }`}>
-          {badge}
-        </span>
-      )}
-      
-      {/* Click hint for clickable cards - only show if no badge */}
-      {isClickable && !badge && (
-        <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
-          <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full">Click</span>
-        </div>
-      )}
-      
+
       {/* Tooltip - rendered via Portal to escape sidebar clipping */}
       {tooltipContent && showTooltip && createPortal(
-        <div 
+        <div
+          role="tooltip"
           className="fixed px-3 py-2 bg-gray-800 text-white text-sm rounded-lg shadow-xl z-[9999] min-w-[160px] whitespace-nowrap pointer-events-none transform -translate-x-1/2"
           style={{ top: tooltipPos.top, left: tooltipPos.left }}
         >
@@ -189,6 +209,7 @@ export default function KPICard({
     </div>
   );
 }
+
 
 // Helper to generate tooltip content for common patterns
 export function TargetGapTooltip({ currentRate, target = 80 }) {

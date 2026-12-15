@@ -135,11 +135,11 @@ export default function GlobalStatsGrid({
 
   const completionCard = (
       <KPICard
-        gradient="from-emerald-500 to-green-600"
+        tone="brand"
+        featured
         icon={CheckCircle2}
         value={`${stats.completionRate}%`}
         label={labels.completion}
-        labelColor="text-white/90"
         size="compact"
         badge={scoringBadge}
         isActive={isCardActive('completion')}
@@ -147,31 +147,31 @@ export default function GlobalStatsGrid({
         footerContent={(() => {
           return (
             <div>
-              <div className="relative h-1.5 bg-white/20 rounded-full overflow-hidden mb-1.5">
+              <div className="relative h-1.5 bg-gray-100 rounded-full overflow-hidden mb-1.5">
                 <div
-                  className="absolute top-0 bottom-0 w-0.5 bg-white/60 z-10"
+                  className="absolute top-0 bottom-0 w-0.5 bg-gray-500 z-10"
                   style={{ left: `${TARGET}%` }}
                 />
                 <div
-                  className="bg-white/80 h-1.5 rounded-full transition-all duration-500"
+                  className="bg-brand h-1.5 rounded-full transition-all duration-500"
                   style={{ width: `${Math.min(stats.completionRate, 100)}%` }}
                 />
               </div>
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
                 {stats.assessablePending > 0 ? (
                   <span
-                    className="text-xs text-white/90 font-bold whitespace-nowrap"
+                    className="text-xs text-gray-900 font-bold whitespace-nowrap"
                     title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans awaiting verification are approved`}
                   >
                     {stats.claimedCompletionRate}% incl. {stats.assessablePending} pending
                   </span>
                 ) : (
-                  <span className="text-xs text-white/80 whitespace-nowrap">Target: {TARGET}%</span>
+                  <span className="text-xs text-gray-500 whitespace-nowrap">Target: {TARGET}%</span>
                 )}
-                <div className={`flex items-center gap-0.5 font-bold ${isCompletionPositive ? 'text-emerald-100' : 'text-rose-100'}`}>
+                <div className={`flex items-center gap-0.5 font-bold ${isCompletionPositive ? 'text-emerald-700' : 'text-red-700'}`}>
                   {isCompletionPositive ? <TrendingUp className="w-2.5 h-2.5" /> : <TrendingDown className="w-2.5 h-2.5" />}
                   <span>{isCompletionPositive ? '+' : ''}{completionGap.toFixed(1)}%</span>
-                  <span className="text-xs text-white/80 whitespace-nowrap ml-0.5">Gap</span>
+                  <span className="text-xs text-gray-500 whitespace-nowrap ml-0.5">Gap</span>
                 </div>
               </div>
             </div>
@@ -197,12 +197,11 @@ export default function GlobalStatsGrid({
   const verificationCard = (
       <KPICard
         gradient={stats.qualityScore === null ? 'from-gray-400 to-gray-500' :
-          stats.qualityScore >= TARGET ? 'from-purple-500 to-purple-600' :
+          stats.qualityScore >= TARGET ? 'from-emerald-500 to-emerald-600' :
             stats.qualityScore >= (TARGET * 0.75) ? 'from-amber-500 to-amber-600' : 'from-red-500 to-red-600'}
         icon={Star}
         value={stats.qualityScore !== null ? `${stats.qualityScore}%` : '—'}
         label={labels.verification}
-        labelColor="text-white/90"
         size="compact"
         badge={scoringBadge}
         isActive={isCardActive('verification')}
@@ -235,7 +234,6 @@ export default function GlobalStatsGrid({
         gradient="from-blue-600 to-blue-700"
         value={stats.total}
         label={labels.total}
-        labelColor="text-blue-100"
         size="compact"
         badge={inventoryBadge}
         isActive={isCardActive('all')}
@@ -244,21 +242,21 @@ export default function GlobalStatsGrid({
           <div className="space-y-1">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-1">
-                <CheckCircle2 className="w-2.5 h-2.5 text-emerald-200" />
-                <span className="font-bold text-white/90">{stats.achieved + stats.notAchieved}</span>
-                <span className="text-xs text-white/80 whitespace-nowrap">Done</span>
+                <CheckCircle2 className="w-2.5 h-2.5 text-emerald-700" />
+                <span className="font-bold text-gray-900">{stats.achieved + stats.notAchieved}</span>
+                <span className="text-xs text-gray-500 whitespace-nowrap">Done</span>
               </div>
               <div className="flex items-center gap-1">
-                <Clock className="w-2.5 h-2.5 text-amber-200" />
-                <span className="font-bold text-white/90">{stats.inProgress + stats.open}</span>
-                <span className="text-xs text-white/80 whitespace-nowrap">Open</span>
+                <Clock className="w-2.5 h-2.5 text-amber-700" />
+                <span className="font-bold text-gray-900">{stats.inProgress + stats.open}</span>
+                <span className="text-xs text-gray-500 whitespace-nowrap">Open</span>
               </div>
             </div>
             {stats.uniqueInitiatives < stats.total && (
-              <div className="flex items-center gap-1 text-xs border-t border-white/15 pt-1">
-                <Layers className="w-2.5 h-2.5 text-blue-200" />
-                <span className="font-bold text-white/90">{stats.uniqueInitiatives}</span>
-                <span className="text-xs text-white/80 whitespace-nowrap">unique plans</span>
+              <div className="flex items-center gap-1 text-xs border-t border-gray-100 pt-1">
+                <Layers className="w-2.5 h-2.5 text-blue-700" />
+                <span className="font-bold text-gray-900">{stats.uniqueInitiatives}</span>
+                <span className="text-xs text-gray-500 whitespace-nowrap">unique plans</span>
               </div>
             )}
           </div>
@@ -287,7 +285,6 @@ export default function GlobalStatsGrid({
         icon={CheckCircle2}
         value={stats.achieved}
         label={labels.achieved}
-        labelColor="text-emerald-100"
         size="compact"
         badge={showBadgeOnStatusCards ? inventoryBadge : undefined}
         isActive={isCardActive('achieved')}
@@ -295,16 +292,16 @@ export default function GlobalStatsGrid({
         footerContent={(
           <div className="space-y-1">
             <div className="flex items-center gap-1 text-xs">
-              <PieChart className="w-2.5 h-2.5 text-emerald-200" />
-              <span className="font-bold text-white/90">
+              <PieChart className="w-2.5 h-2.5 text-emerald-700" />
+              <span className="font-bold text-gray-900">
                 {stats.total > 0 ? ((stats.achieved / stats.total) * 100).toFixed(1) : '0'}%
               </span>
-              <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
+              <span className="text-xs text-gray-500 whitespace-nowrap">of Total</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide">
-              <span className="text-emerald-100">{stats.verifiedAchieved} verified</span>
+            <div className="flex items-center gap-1.5 text-xs font-semibold">
+              <span className="text-emerald-700">{stats.verifiedAchieved} verified</span>
               {stats.pendingVerification > 0 && (
-                <span className="text-amber-100">{stats.pendingVerification} pending</span>
+                <span className="text-amber-700">{stats.pendingVerification} pending</span>
               )}
             </div>
           </div>
@@ -331,18 +328,17 @@ export default function GlobalStatsGrid({
         icon={Clock}
         value={stats.inProgress}
         label={labels.inProgress}
-        labelColor="text-amber-100"
         size="compact"
         badge={showBadgeOnStatusCards ? inventoryBadge : undefined}
         isActive={isCardActive('in-progress')}
         onClick={onCardClick ? () => handleCardClick('in-progress') : undefined}
         footerContent={(
           <div className="flex items-center gap-1 text-xs">
-            <PieChart className="w-2.5 h-2.5 text-amber-200" />
-            <span className="font-bold text-white/90">
+            <PieChart className="w-2.5 h-2.5 text-amber-700" />
+            <span className="font-bold text-gray-900">
               {stats.total > 0 ? ((stats.inProgress / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
+            <span className="text-xs text-gray-500 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={
@@ -366,18 +362,17 @@ export default function GlobalStatsGrid({
         icon={XCircle}
         value={stats.notAchieved}
         label={labels.notAchieved}
-        labelColor="text-red-100"
         size="compact"
         badge={showBadgeOnStatusCards ? inventoryBadge : undefined}
         isActive={isCardActive('not-achieved')}
         onClick={onCardClick ? () => handleCardClick('not-achieved') : undefined}
         footerContent={(
           <div className="flex items-center gap-1 text-xs">
-            <AlertTriangle className="w-2.5 h-2.5 text-rose-200" />
-            <span className="font-bold text-white/90">
+            <AlertTriangle className="w-2.5 h-2.5 text-red-700" />
+            <span className="font-bold text-gray-900">
               {stats.total > 0 ? ((stats.notAchieved / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
+            <span className="text-xs text-gray-500 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={
@@ -400,18 +395,17 @@ export default function GlobalStatsGrid({
         icon={CircleDashed}
         value={stats.open}
         label="Open"
-        labelColor="text-slate-100"
         size="compact"
         badge={showBadgeOnStatusCards ? inventoryBadge : undefined}
         isActive={isCardActive('open')}
         onClick={onCardClick ? () => handleCardClick('open') : undefined}
         footerContent={(
           <div className="flex items-center gap-1 text-xs">
-            <PieChart className="w-2.5 h-2.5 text-slate-200" />
-            <span className="font-bold text-white/90">
+            <PieChart className="w-2.5 h-2.5 text-slate-600" />
+            <span className="font-bold text-gray-900">
               {stats.total > 0 ? ((stats.open / stats.total) * 100).toFixed(1) : '0'}%
             </span>
-            <span className="text-xs text-white/80 whitespace-nowrap">of Total</span>
+            <span className="text-xs text-gray-500 whitespace-nowrap">of Total</span>
           </div>
         )}
         tooltipContent={

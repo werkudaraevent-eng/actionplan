@@ -4,11 +4,11 @@ import * as fc from 'fast-check';
 import GlobalStatsGrid from './GlobalStatsGrid';
 
 function findBadgeOnCard(container, labelText) {
-  const cards = container.querySelectorAll('[class*="from-"]');
+  const cards = container.querySelectorAll('[data-kpi-card]');
   for (const card of cards) {
     if (card.textContent.includes(labelText)) {
-      // Match both standard (bg-white/20) and YTD amber (bg-amber-500/30) badge styles
-      const badge = card.querySelector('span.absolute.top-2.right-2.rounded-full');
+      // Date badge in the card header
+      const badge = card.querySelector('span[data-kpi-badge]');
       return badge;
     }
   }

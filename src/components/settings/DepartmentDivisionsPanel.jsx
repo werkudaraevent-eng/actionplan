@@ -89,7 +89,7 @@ export default function DepartmentDivisionsPanel({ department, companyId, divisi
       toast({
         title: 'Division Delete Failed',
         description: blockedByHistory
-          ? `${confirmDelete.code} still has plans or records filed under it. Uncheck "Active" to archive it instead — history stays intact and it disappears from new plan input.`
+          ? `${confirmDelete.code} still has plans or records filed under it. Uncheck "Active" to archive it instead: history stays intact and it disappears from new plan input.`
           : error.message,
         variant: 'error',
       });

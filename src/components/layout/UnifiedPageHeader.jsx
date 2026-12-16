@@ -236,7 +236,7 @@ export default function UnifiedPageHeader({
                 >
                   <Calendar className="w-4 h-4 text-gray-500" />
                   <span className="text-sm font-medium text-gray-700">{startMonth}</span>
-                  <span className="text-gray-500 text-sm">—</span>
+                  <span className="text-gray-500 text-sm">to</span>
                   <span className="text-sm font-medium text-gray-700">{endMonth}</span>
                   <ChevronDown className={`w-3 h-3 text-gray-500 transition-transform ${isMonthRangeOpen ? 'rotate-180' : ''}`} />
                   {/* Clear month filter button */}

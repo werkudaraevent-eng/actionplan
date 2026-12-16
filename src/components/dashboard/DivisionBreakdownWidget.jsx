@@ -152,7 +152,7 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
           )}
           {ungraded > 0 && (
             <p className="text-xs text-amber-700">
-              {ungraded} plan{ungraded === 1 ? '' : 's'} marked Achieved but not yet graded — excluded from completion.
+              {ungraded} plan{ungraded === 1 ? '' : 's'} marked Achieved but not yet graded: excluded from completion.
             </p>
           )}
         </div>

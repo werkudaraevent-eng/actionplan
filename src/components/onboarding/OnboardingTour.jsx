@@ -103,7 +103,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
   const card = placeCard(rect);
 
   return createPortal(
-    <div className="fixed inset-0 z-[10000]" role="dialog" aria-modal="true" aria-label="Panduan penggunaan">
+    <div className="fixed inset-0 z-[10000]" role="dialog" aria-modal="true" aria-label="Product tour">
       {/* One transparent box over the target; the huge spread shadow darkens everything
           else. Simpler than masking, and it keeps the real element visible and crisp. */}
       {rect ? (
@@ -135,13 +135,13 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
           type="button"
           onClick={onSkip}
           className="absolute top-3 right-3 p-1 text-gray-600 hover:text-gray-900 rounded"
-          aria-label="Lewati panduan"
+          aria-label="Skip tour"
         >
           <X className="w-4 h-4" />
         </button>
 
         <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
-          Langkah {index + 1} dari {visibleSteps.length}
+          Step {index + 1} of {visibleSteps.length}
         </p>
         <h3 className="text-base font-bold text-gray-900 mt-1 pr-6">{step.title}</h3>
         <p className="text-sm text-gray-600 mt-2 leading-relaxed">{step.body}</p>
@@ -161,7 +161,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
             onClick={onSkip}
             className="text-sm text-gray-500 hover:text-gray-800"
           >
-            Lewati
+            Skip
           </button>
           <div className="flex items-center gap-2">
             {index > 0 && (
@@ -170,7 +170,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
                 onClick={() => setIndex((i) => i - 1)}
                 className="inline-flex items-center gap-1 px-3 py-2 text-sm text-gray-700 border border-gray-300 rounded-lg hover:bg-gray-50"
               >
-                <ArrowLeft className="w-4 h-4" /> Kembali
+                <ArrowLeft className="w-4 h-4" /> Back
               </button>
             )}
             <button
@@ -178,7 +178,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
               onClick={() => (isLast ? onFinish?.() : setIndex((i) => i + 1))}
               className="inline-flex items-center gap-1 px-4 py-2 text-sm font-medium text-white bg-brand rounded-lg hover:bg-brand-dark"
             >
-              {isLast ? <><Check className="w-4 h-4" /> Selesai</> : <>Lanjut <ArrowRight className="w-4 h-4" /></>}
+              {isLast ? <><Check className="w-4 h-4" /> Done</> : <>Next <ArrowRight className="w-4 h-4" /></>}
             </button>
           </div>
         </div>

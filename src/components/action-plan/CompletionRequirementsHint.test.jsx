@@ -16,22 +16,22 @@ describe('CompletionRequirementsHint', () => {
   it('asks an Achieved plan for evidence that someone else can open', () => {
     render(<CompletionRequirementsHint status="Achieved" />);
 
-    expect(screen.getByText(/Menandai Achieved/)).toBeInTheDocument();
-    expect(screen.getByText(/Minimal satu bukti/)).toBeInTheDocument();
-    expect(screen.getByText(/bisa dibuka orang lain/)).toBeInTheDocument();
+    expect(screen.getByText(/Marking Achieved/)).toBeInTheDocument();
+    expect(screen.getByText(/At least one piece of evidence/)).toBeInTheDocument();
+    expect(screen.getByText(/other people can open/)).toBeInTheDocument();
   });
 
   it('tells an Achieved plan it is heading for grading', () => {
     render(<CompletionRequirementsHint status="Achieved" />);
-    expect(screen.getByText(/masuk antrean penilaian/)).toBeInTheDocument();
+    expect(screen.getByText(/joins the grading queue/)).toBeInTheDocument();
   });
 
   it('asks a Not Achieved plan for the cause as well as evidence', () => {
     render(<CompletionRequirementsHint status="Not Achieved" />);
 
-    expect(screen.getByText(/Menandai Not Achieved/)).toBeInTheDocument();
-    expect(screen.getByText(/Minimal satu bukti/)).toBeInTheDocument();
-    expect(screen.getByText(/Kategori penyebab/)).toBeInTheDocument();
+    expect(screen.getByText(/Marking Not Achieved/)).toBeInTheDocument();
+    expect(screen.getByText(/At least one piece of evidence/)).toBeInTheDocument();
+    expect(screen.getByText(/cause category/)).toBeInTheDocument();
   });
 
   it('warns that Not Achieved scores zero and steers unfinished work elsewhere', () => {
@@ -39,21 +39,21 @@ describe('CompletionRequirementsHint', () => {
     // grader, so choosing it for work that is merely late throws the score away.
     render(<CompletionRequirementsHint status="Not Achieved" />);
 
-    const note = screen.getByText(/otomatis dinilai 0/);
+    const note = screen.getByText(/scored 0 automatically/);
     expect(note).toBeInTheDocument();
-    expect(note).toHaveTextContent(/tidak masuk antrean penilaian/);
-    expect(note).toHaveTextContent(/pilih On Progress/);
+    expect(note).toHaveTextContent(/skips the grading queue/);
+    expect(note).toHaveTextContent(/choose On Progress/);
   });
 
   it('does not promise grading to a plan that will never be graded', () => {
     render(<CompletionRequirementsHint status="Not Achieved" />);
-    expect(screen.queryByText(/^Setelah bulan ditutup, rencana ini masuk antrean/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^After the month closes, this plan joins the grading queue/)).not.toBeInTheDocument();
   });
 
   it('marks evidence optional for Not Achieved when the policy is off', () => {
     render(<CompletionRequirementsHint status="Not Achieved" evidenceRequired={false} />);
-    expect(screen.queryByText(/Minimal satu bukti/)).not.toBeInTheDocument();
-    expect(screen.getByText(/Bukti tidak wajib/)).toBeInTheDocument();
-    expect(screen.getByText(/Kategori penyebab/)).toBeInTheDocument();
+    expect(screen.queryByText(/At least one piece of evidence/)).not.toBeInTheDocument();
+    expect(screen.getByText(/Evidence is optional/)).toBeInTheDocument();
+    expect(screen.getByText(/cause category/)).toBeInTheDocument();
   });
 });

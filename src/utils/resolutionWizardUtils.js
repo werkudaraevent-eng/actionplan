@@ -139,7 +139,7 @@ export function getCarryOverLabel(plan, settings) {
   const maxLevel = penalties.length;
   const ordinal = getOrdinalSuffix(currentLevel);
   if (currentLevel >= maxLevel) {
-    return `Carried Over (${ordinal} time — final)`;
+    return `Carried Over (${ordinal} time, final)`;
   }
   return `Carried Over (${ordinal} time)`;
 }
@@ -258,8 +258,8 @@ export function getCarryOverVisual(plan, settings) {
     ordinal,
     tier,
     label: isFinal
-      ? `FINAL LATE — ${ordinal} Carry Over`
-      : `LATE — ${ordinal} Carry Over`,
+      ? `FINAL LATE: ${ordinal} Carry Over`
+      : `LATE: ${ordinal} Carry Over`,
     badgeLabel: isFinal
       ? `${style.icon} Final (${ordinal}) from`
       : `${style.icon} Late ${ordinal} from`,

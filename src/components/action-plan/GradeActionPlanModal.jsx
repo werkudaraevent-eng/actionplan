@@ -901,7 +901,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     <div className="bg-rose-50 border border-rose-200 rounded-lg p-4 space-y-3">
                       <div className="flex items-center gap-2">
                         <Gavel className="w-5 h-5 text-rose-600" />
-                        <h4 className="font-bold text-rose-800 text-sm">Admin Verdict — Score Below Target</h4>
+                        <h4 className="font-bold text-rose-800 text-sm">Admin Verdict: Score Below Target</h4>
                       </div>
                       <p className="text-sm text-rose-700">
                         This score ({score}) is below the {priorityLabel} target ({targetScore}). Choose what happens next:
@@ -1000,7 +1000,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                     <div className="flex items-start gap-2">
                       <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                       <div className="text-sm text-amber-800">
-                        <p className="font-medium">Plan serupa sudah ada di bulan tujuan</p>
+                        <p className="font-medium">A similar plan already exists in the target month</p>
                         <p className="mt-0.5">
                           &quot;{duplicateWarning.duplicatePlan.action_plan}&quot;
                           <span className="ml-1 text-amber-600">
@@ -1008,7 +1008,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                           </span>
                         </p>
                         <p className="mt-0.5 text-amber-600 text-xs">
-                          Carry over akan membuat duplikat di bulan tersebut.
+                          Carrying over will create a duplicate in that month.
                         </p>
                       </div>
                     </div>
@@ -1251,7 +1251,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                   Duplikat Terdeteksi
                 </h3>
                 <p className="mt-2 text-sm text-gray-600">
-                  Plan serupa sudah ada di bulan tujuan:
+                  A similar plan already exists in the target month:
                 </p>
                 <div className="mt-2 p-2.5 bg-amber-50 border border-amber-200 rounded-lg">
                   <p className="text-sm font-medium text-amber-900">
@@ -1262,7 +1262,7 @@ export default function GradeActionPlanModal({ isOpen, onClose, onGrade, plan })
                   </p>
                 </div>
                 <p className="mt-3 text-sm text-gray-600">
-                  Carry over akan membuat duplikat di bulan tersebut. Apakah Anda yakin?
+                  Carrying over will create a duplicate in that month. Continue anyway?
                 </p>
               </div>
             </div>

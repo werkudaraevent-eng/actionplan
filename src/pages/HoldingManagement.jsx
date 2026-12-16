@@ -866,7 +866,7 @@ export default function HoldingManagement() {
                                 <FlaskConical className="w-4 h-4 text-amber-600" />
                                 <div>
                                   <p className="text-sm font-medium text-amber-900">Sandbox Mode</p>
-                                  <p className="text-xs text-amber-600">Data di company ini terpisah dari production</p>
+                                  <p className="text-xs text-amber-600">Data in this company is kept separate from production</p>
                                 </div>
                               </div>
                               <button
@@ -894,7 +894,7 @@ export default function HoldingManagement() {
                                             onChange={(e) => setCloneFromId(e.target.value)}
                                             className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
                                         >
-                                            <option value="">— Don't copy, start fresh —</option>
+                                            <option value="">Don't copy, start fresh</option>
                                             {companies.filter(c => !c.is_sandbox).map(c => (
                                                 <option key={c.id} value={c.id}>{c.name}</option>
                                             ))}

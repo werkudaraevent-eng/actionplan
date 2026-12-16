@@ -252,7 +252,7 @@ describe('snapshotToMarkdown', () => {
   it('carries the KPI, the department table and the failure reasons', () => {
     const md = snapshotToMarkdown(snapshotOf(fixture()));
 
-    expect(md).toContain('# Company Dashboard — Werkudara — Jan - Apr 2026');
+    expect(md).toContain('# Company Dashboard · Werkudara · Jan - Apr 2026');
     expect(md).toContain('| Completion rate % | 33.3 |');
     expect(md).toContain('| HR | Human Resources | Jan–Mar |');
     expect(md).toContain('| Budget | 2 | 100 | HR 1, FN 1 |');

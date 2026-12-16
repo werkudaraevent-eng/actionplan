@@ -179,7 +179,7 @@ export default function LoginPage() {
                 Track, Measure, Achieve.
               </h2>
               <p className="text-blue-200 mt-4 text-lg leading-relaxed max-w-md">
-                Platform terpadu untuk mengelola dan memantau action plan departemen dengan tracking, reporting, dan real-time analytics.
+                Plan the month, report progress, and see every department's results in one place.
               </p>
             </div>
 
@@ -187,17 +187,17 @@ export default function LoginPage() {
               <div className="bg-white/10 rounded-xl p-4">
                 <ClipboardList className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Tracking</p>
-                <p className="text-blue-300 text-xs mt-1">Monitor progress action plan</p>
+                <p className="text-blue-300 text-xs mt-1">Follow progress on every plan</p>
               </div>
               <div className="bg-white/10 rounded-xl p-4">
                 <BarChart3 className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Reporting</p>
-                <p className="text-blue-300 text-xs mt-1">Laporan bulanan otomatis</p>
+                <p className="text-blue-300 text-xs mt-1">Monthly reports, generated for you</p>
               </div>
               <div className="bg-white/10 rounded-xl p-4">
                 <TrendingUp className="w-6 h-6 text-blue-200 mb-2" />
                 <p className="text-white text-sm font-semibold">Analytics</p>
-                <p className="text-blue-300 text-xs mt-1">Real-time KPI dashboard</p>
+                <p className="text-blue-300 text-xs mt-1">Live KPI dashboard</p>
               </div>
             </div>
           </div>

@@ -40,7 +40,7 @@ describe('OnboardingTour', () => {
     render(<OnboardingTour steps={STEPS} onFinish={vi.fn()} onSkip={vi.fn()} />);
 
     // Intro + two present targets; the absent one never gets a number.
-    expect(screen.getByText('Langkah 1 dari 3')).toBeInTheDocument();
+    expect(screen.getByText('Step 1 of 3')).toBeInTheDocument();
     expect(screen.queryByText('Langkah hilang')).not.toBeInTheDocument();
   });
 
@@ -58,25 +58,25 @@ describe('OnboardingTour', () => {
     render(<OnboardingTour steps={STEPS} onFinish={vi.fn()} onSkip={vi.fn()} />);
 
     expect(screen.getByText('Selamat datang')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Lanjut/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
     expect(screen.getByText('Langkah satu')).toBeInTheDocument();
-    expect(screen.getByText('Langkah 2 dari 3')).toBeInTheDocument();
+    expect(screen.getByText('Step 2 of 3')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Kembali/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Back/i }));
     expect(screen.getByText('Selamat datang')).toBeInTheDocument();
   });
 
-  it('offers Selesai only on the last step, and reports finishing', () => {
+  it('offers Done only on the last step, and reports finishing', () => {
     anchor('present-one');
     anchor('present-two');
     const onFinish = vi.fn();
     render(<OnboardingTour steps={STEPS} onFinish={onFinish} onSkip={vi.fn()} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Lanjut/i }));
-    fireEvent.click(screen.getByRole('button', { name: /Lanjut/i }));
-    expect(screen.queryByRole('button', { name: /Lanjut/i })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Next/i }));
+    expect(screen.queryByRole('button', { name: /Next/i })).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Selesai/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Done/i }));
     expect(onFinish).toHaveBeenCalledTimes(1);
   });
 
@@ -86,7 +86,7 @@ describe('OnboardingTour', () => {
     const onSkip = vi.fn();
     render(<OnboardingTour steps={STEPS} onFinish={vi.fn()} onSkip={onSkip} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Lewati panduan/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Skip tour/i }));
     expect(onSkip).toHaveBeenCalledTimes(1);
 
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -96,7 +96,7 @@ describe('OnboardingTour', () => {
   it('has no back button on the first step', () => {
     anchor('present-one');
     render(<OnboardingTour steps={STEPS} onFinish={vi.fn()} onSkip={vi.fn()} />);
-    expect(screen.queryByRole('button', { name: /Kembali/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Back/i })).not.toBeInTheDocument();
   });
 });
 

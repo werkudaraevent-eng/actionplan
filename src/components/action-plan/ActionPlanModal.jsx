@@ -2559,7 +2559,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
               {checkingDuplicate && (
                 <div className="flex items-center gap-2 text-sm text-gray-500 mt-2">
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Memeriksa duplikat di bulan tujuan...</span>
+                  <span>Checking the target month for duplicates...</span>
                 </div>
               )}
               {duplicateWarning && !checkingDuplicate && (
@@ -2567,7 +2567,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
                     <div className="text-sm text-amber-800">
-                      <p className="font-medium">Plan serupa sudah ada di bulan tujuan</p>
+                      <p className="font-medium">A similar plan already exists in the target month</p>
                       <p className="mt-1">
                         &quot;{duplicateWarning.duplicatePlan.action_plan}&quot;
                         <span className="ml-1 text-amber-600">
@@ -2575,7 +2575,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                         </span>
                       </p>
                       <p className="mt-1 text-amber-600">
-                        Melanjutkan carry over akan membuat duplikat di bulan tersebut.
+                        Carrying over will create a duplicate in that month.
                       </p>
                     </div>
                   </div>
@@ -2765,7 +2765,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     Duplikat Terdeteksi
                   </h3>
                   <p className="mt-2 text-sm text-gray-500">
-                    Plan serupa sudah ada di bulan tujuan:
+                    A similar plan already exists in the target month:
                   </p>
                 </div>
               </div>
@@ -2780,7 +2780,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                 </p>
               </div>
               <p className="mt-3 text-sm text-gray-600">
-                Melanjutkan carry over akan membuat duplikat di bulan tersebut. Apakah Anda yakin?
+                Carrying over will create a duplicate in that month. Continue anyway?
               </p>
             </div>
             <div className="p-6 pt-3 flex gap-3">

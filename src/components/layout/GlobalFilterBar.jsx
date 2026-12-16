@@ -179,7 +179,7 @@ export default function GlobalFilterBar({
               )}
             </div>
 
-            <span className="text-gray-500 text-sm">—</span>
+            <span className="text-gray-500 text-sm">to</span>
 
             {/* End Month Dropdown */}
             <div className="relative">

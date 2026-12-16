@@ -386,9 +386,9 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                           className="mt-0.5 w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-600"
                         />
                         <span className="text-sm">
-                          <span className="font-medium text-gray-800">Ketua divisi</span>
+                          <span className="font-medium text-gray-800">Division leader</span>
                           <span className="block text-xs text-gray-600 mt-0.5">
-                            Boleh menandai divisinya siap saat penutupan bulan. Terpisah dari batasan di bawah — ini memberi wewenang, bukan membatasi.
+                            Can mark their division ready at month close. This is separate from the restriction below: it grants a permission, it does not limit access.
                           </span>
                         </span>
                       </label>
@@ -409,17 +409,17 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                         className="mt-0.5 w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-600 disabled:opacity-50"
                       />
                       <span className="text-sm">
-                        <span className="font-medium text-gray-800">Batasi ke divisinya saja</span>
+                        <span className="font-medium text-gray-800">Restrict to their division only</span>
                         <span className="block text-xs text-gray-600 mt-0.5">
                           {formData.division_id
-                            ? 'Hanya melihat dan mengubah action plan di divisinya, bukan seluruh departemen. Plan di mana dia menjadi PIC tetap terlihat.'
-                            : 'Pilih divisi terlebih dahulu — batasan ini butuh divisi untuk membatasi ke mana.'}
+                            ? 'Sees and edits only the action plans in their division, not the whole department. Plans where they are PIC stay visible.'
+                            : 'Choose a division first. The restriction needs a division to limit access to.'}
                         </span>
                       </span>
                     </label>
                     {formData.division_scoped_access && formData.division_id && (
                       <p className="text-xs text-amber-700 mt-2 pl-6.5">
-                        Dia tidak akan lagi melihat divisi lain di {formData.department_code}, termasuk plan tingkat departemen.
+                        They will no longer see other divisions in {formData.department_code}, including department-level plans.
                       </p>
                     )}
                   </div>

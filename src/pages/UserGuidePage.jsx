@@ -24,9 +24,9 @@ export default function UserGuidePage({ onRestartTour }) {
           <div>
             <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
               <BookOpen className="w-6 h-6 text-gray-500" />
-              Panduan
+              User Guide
             </h1>
-            <p className="text-sm text-gray-500 mt-1">Cara mengerjakan hal-hal yang sering ditanyakan</p>
+            <p className="text-sm text-gray-500 mt-1">How to do the things people ask about most</p>
           </div>
           {onRestartTour && (
             <button
@@ -35,7 +35,7 @@ export default function UserGuidePage({ onRestartTour }) {
               className="inline-flex items-center gap-2 px-3 py-2 text-sm text-blue-700 border border-blue-200 bg-blue-50 rounded-lg hover:bg-blue-100"
             >
               <PlayCircle className="w-4 h-4" />
-              Putar ulang perkenalan
+              Replay the tour
             </button>
           )}
         </div>
@@ -46,9 +46,9 @@ export default function UserGuidePage({ onRestartTour }) {
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari — misalnya bukti, tutup bulan, divisi"
+            placeholder="Search, e.g. evidence, month close, division"
             className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none"
-            aria-label="Cari panduan"
+            aria-label="Search the guide"
           />
         </div>
       </div>
@@ -56,9 +56,9 @@ export default function UserGuidePage({ onRestartTour }) {
       <div className="flex-1 overflow-y-auto px-6 py-6">
         {results.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-600">Tidak ada yang cocok dengan &ldquo;{query}&rdquo;.</p>
+            <p className="text-gray-600">Nothing matches &ldquo;{query}&rdquo;.</p>
             <button type="button" onClick={() => setQuery('')} className="mt-2 text-sm text-blue-700 hover:underline">
-              Tampilkan semua
+              Show all
             </button>
           </div>
         ) : (

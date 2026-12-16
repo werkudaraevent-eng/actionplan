@@ -183,7 +183,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
       bg: 'from-rose-100 to-red-50 border-2 border-rose-500',
       iconBg: 'bg-rose-600 animate-pulse',
       Icon: Megaphone,
-      heading: 'CRITICAL — MANAGEMENT ATTENTION',
+      heading: 'CRITICAL: MANAGEMENT ATTENTION',
       headingColor: 'text-rose-900',
       subtext: 'This issue requires immediate intervention from Top Management.',
       subtextColor: 'text-rose-700',
@@ -211,7 +211,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
       bg: 'from-amber-50 to-yellow-50 border-2 border-amber-200',
       iconBg: 'bg-amber-400',
       Icon: Hourglass,
-      heading: 'BLOCKED — HANDLING INTERNALLY',
+      heading: 'BLOCKED: HANDLING INTERNALLY',
       headingColor: 'text-amber-800',
       subtext: 'The PIC is resolving this obstacle independently.',
       subtextColor: 'text-amber-600',
@@ -958,7 +958,7 @@ export default function ViewDetailModal({ plan: initialPlan, onClose, onEscalate
                 ref={execInstructionRef}
                 value={execInstruction}
                 onChange={(e) => setExecInstruction(e.target.value)}
-                placeholder="e.g. Approved — proceed with vendor replacement. Budget cap: $5,000. Report back by Friday."
+                placeholder="e.g. Approved: proceed with vendor replacement. Budget cap: $5,000. Report back by Friday."
                 rows={3}
                 disabled={posting}
                 className="w-full px-4 py-3 bg-white border border-slate-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-slate-500 focus:border-transparent disabled:bg-gray-100 placeholder:text-slate-500"

@@ -13,6 +13,16 @@
 
 export const CHANGELOG = [
   {
+    version: '1.33.2',
+    date: '2026-12-16',
+    title: 'One Bar per Strategy',
+    changes: [
+      { type: 'fix', description: 'Strategy charts no longer show the same strategy twice when plans spell it with different capital letters or spacing (for example "to Target HQL" and "to target HQL"). Those plans are now counted together under one bar, on the admin dashboard, the department dashboard, and in the AI report data' },
+      { type: 'fix', description: 'Strategy and PIC bars with names that start the same no longer merge into one bar when their names are shortened for the chart' },
+      { type: 'fix', description: 'Excel import saves a Goal/Strategy with the exact spelling from Settings when it matches one except for capital letters or spacing' },
+    ],
+  },
+  {
     version: '1.33.1',
     date: '2026-12-16',
     title: 'Pending Verification Split by Who Has to Act',

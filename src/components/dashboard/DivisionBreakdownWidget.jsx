@@ -19,8 +19,11 @@ const DivisionTooltip = ({ active, payload }) => {
       {row.name !== row.code && <p className="text-gray-500 mb-1">{row.name}</p>}
       <p className="text-gray-700">Completion: <span className="font-bold">{row.completionRate}%</span></p>
       <p className="text-gray-700">Verified: <span className="font-semibold">{row.verifiedAchieved}</span> of {row.total}</p>
-      {row.pendingVerification > 0 && (
-        <p className="text-amber-700">Awaiting grading: <span className="font-semibold">{row.pendingVerification}</span></p>
+      {row.awaitingGrading > 0 && (
+        <p className="text-amber-700">Awaiting grading: <span className="font-semibold">{row.awaitingGrading}</span></p>
+      )}
+      {row.awaitingSubmission > 0 && (
+        <p className="text-gray-600">Achieved, not submitted: <span className="font-semibold">{row.awaitingSubmission}</span></p>
       )}
       <p className="text-gray-700">
         Verification score: <span className="font-semibold">{row.avgScore ?? '—'}</span>
@@ -57,7 +60,8 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
   }
 
   const emptyDivisions = rows.filter((row) => !row.isDepartmentLevel && row.total === 0);
-  const ungraded = rows.reduce((sum, row) => sum + row.pendingVerification, 0);
+  const ungraded = rows.reduce((sum, row) => sum + row.awaitingGrading, 0);
+  const unsubmitted = rows.reduce((sum, row) => sum + row.awaitingSubmission, 0);
   // Give each bar room to breathe rather than squeezing them into a fixed height.
   const chartHeight = Math.max(160, rows.length * 44);
 
@@ -111,6 +115,7 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
               <th className="text-right font-semibold py-2">Plans</th>
               <th className="text-right font-semibold py-2">Verified</th>
               <th className="text-right font-semibold py-2">Awaiting grade</th>
+              <th className="text-right font-semibold py-2">Not submitted</th>
               <th className="text-right font-semibold py-2">Open</th>
               <th className="text-right font-semibold py-2">Score</th>
             </tr>
@@ -132,8 +137,11 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
                 </td>
                 <td className="text-right py-2 text-gray-700">{row.total}</td>
                 <td className="text-right py-2 text-gray-700">{row.verifiedAchieved}</td>
-                <td className={`text-right py-2 ${row.pendingVerification > 0 ? 'text-amber-700 font-semibold' : 'text-gray-500'}`}>
-                  {row.pendingVerification || '—'}
+                <td className={`text-right py-2 ${row.awaitingGrading > 0 ? 'text-amber-700 font-semibold' : 'text-gray-500'}`}>
+                  {row.awaitingGrading || '—'}
+                </td>
+                <td className={`text-right py-2 ${row.awaitingSubmission > 0 ? 'text-gray-700 font-semibold' : 'text-gray-500'}`}>
+                  {row.awaitingSubmission || '—'}
                 </td>
                 <td className="text-right py-2 text-gray-700">{row.open}</td>
                 <td className="text-right py-2 text-gray-700">{row.avgScore ?? '—'}</td>
@@ -143,7 +151,7 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
         </table>
       </div>
 
-      {(emptyDivisions.length > 0 || ungraded > 0) && (
+      {(emptyDivisions.length > 0 || ungraded > 0 || unsubmitted > 0) && (
         <div className="mt-3 space-y-1">
           {emptyDivisions.length > 0 && (
             <p className="text-xs text-gray-500">
@@ -152,7 +160,12 @@ export default function DivisionBreakdownWidget({ rows = [], periodLabel, onDivi
           )}
           {ungraded > 0 && (
             <p className="text-xs text-amber-700">
-              {ungraded} plan{ungraded === 1 ? '' : 's'} marked Achieved but not yet graded: excluded from completion.
+              {ungraded} plan{ungraded === 1 ? '' : 's'} submitted as Achieved and waiting to be graded. Excluded from completion until graded.
+            </p>
+          )}
+          {unsubmitted > 0 && (
+            <p className="text-xs text-gray-500">
+              {unsubmitted} plan{unsubmitted === 1 ? '' : 's'} marked Achieved but the month is not submitted yet, so they cannot be graded.
             </p>
           )}
         </div>

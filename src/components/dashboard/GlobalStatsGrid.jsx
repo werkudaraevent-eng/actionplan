@@ -161,9 +161,11 @@ export default function GlobalStatsGrid({
                 {stats.assessablePending > 0 ? (
                   <span
                     className="text-xs text-gray-900 font-bold whitespace-nowrap"
-                    title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans awaiting verification are approved`}
+                    title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans claimed Achieved are graded`}
                   >
-                    {stats.claimedCompletionRate}% incl. {stats.assessablePending} pending
+                    {stats.assessableAwaitingGrading > 0 && `${stats.assessableAwaitingGrading} to grade`}
+                    {stats.assessableAwaitingGrading > 0 && stats.assessableAwaitingSubmission > 0 && ' · '}
+                    {stats.assessableAwaitingSubmission > 0 && `${stats.assessableAwaitingSubmission} not submitted`}
                   </span>
                 ) : (
                   <span className="text-xs text-gray-500 whitespace-nowrap">Target: {TARGET}%</span>
@@ -182,8 +184,14 @@ export default function GlobalStatsGrid({
             <p className="font-medium border-b border-gray-600 pb-1 mb-1">{labels.completion}</p>
             <p><span className="font-bold text-green-400">{stats.verifiedAchieved} of {stats.assessableCount}</span> assessable {scope === 'personal' ? 'tasks' : 'plans'} verified achieved</p>
             <p className="text-xs text-gray-400">Only admin-verified achievements count toward this rate.</p>
+            {stats.assessableAwaitingGrading > 0 && (
+              <p className="text-xs text-amber-300">{stats.assessableAwaitingGrading} claimed Achieved and submitted, waiting for an admin to grade</p>
+            )}
+            {stats.assessableAwaitingSubmission > 0 && (
+              <p className="text-xs text-amber-300">{stats.assessableAwaitingSubmission} claimed Achieved but the month is not submitted yet, so they cannot be graded</p>
+            )}
             {stats.assessablePending > 0 && (
-              <p className="text-xs text-amber-300">{stats.assessablePending} claimed but awaiting verification → up to {stats.claimedCompletionRate}% if all approved</p>
+              <p className="text-xs text-gray-400">Up to {stats.claimedCompletionRate}% if all {stats.assessablePending} are graded as achieved</p>
             )}
             <p className="text-xs text-gray-500 mt-1">Formula: {stats.verifiedAchieved} ÷ {stats.assessableCount} × 100</p>
             {stats.assessableCount < stats.total && (
@@ -300,8 +308,11 @@ export default function GlobalStatsGrid({
             </div>
             <div className="flex items-center gap-1.5 text-xs font-semibold">
               <span className="text-emerald-700">{stats.verifiedAchieved} verified</span>
-              {stats.pendingVerification > 0 && (
-                <span className="text-amber-700">{stats.pendingVerification} pending</span>
+              {stats.awaitingGrading > 0 && (
+                <span className="text-amber-700">{stats.awaitingGrading} to grade</span>
+              )}
+              {stats.awaitingSubmission > 0 && (
+                <span className="text-gray-500">{stats.awaitingSubmission} not submitted</span>
               )}
             </div>
           </div>
@@ -310,7 +321,13 @@ export default function GlobalStatsGrid({
           <div className="space-y-1">
             <p className="font-medium border-b border-gray-600 pb-1 mb-1">{labels.achieved}</p>
             <p><span className="font-bold text-emerald-400">{stats.achieved}</span> marked achieved by user</p>
-            <p className="text-xs text-gray-300">{stats.verifiedAchieved} verified by admin{stats.pendingVerification > 0 ? `, ${stats.pendingVerification} awaiting verification` : ''}</p>
+            <p className="text-xs text-gray-300">{stats.verifiedAchieved} verified by admin</p>
+            {stats.awaitingGrading > 0 && (
+              <p className="text-xs text-amber-300">{stats.awaitingGrading} submitted, waiting for an admin to grade</p>
+            )}
+            {stats.awaitingSubmission > 0 && (
+              <p className="text-xs text-gray-300">{stats.awaitingSubmission} not submitted yet: the department submits the month before they can be graded</p>
+            )}
             <p className="text-xs text-gray-500">Only verified achievements count toward completion rate.</p>
             {stats.total > 0 && (
               <p className="text-xs text-gray-400">

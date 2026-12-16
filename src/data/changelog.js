@@ -13,6 +13,14 @@
 
 export const CHANGELOG = [
   {
+    version: '1.33.1',
+    date: '2026-12-16',
+    title: 'Pending Verification Split by Who Has to Act',
+    changes: [
+      { type: 'fix', description: 'The dashboard no longer shows plans that are still in a draft month as "pending verify". Plans marked Achieved but not yet scored are now split into "to grade" (the month is submitted, so they are in the admin grading queue) and "not submitted" (the department still has to submit the month before they can be graded). The Division Breakdown table gets a "Not submitted" column for the same reason' },
+    ],
+  },
+  {
     version: '1.33.0',
     date: '2026-12-15',
     title: 'The Whole App in English',

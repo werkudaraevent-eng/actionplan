@@ -103,6 +103,7 @@ export function summarizeByDivision(plans, divisions) {
       achieved: 0,
       verifiedAchieved: 0,
       pendingVerification: 0,
+      awaitingGrading: 0,
       inProgress: 0,
       open: 0,
       notAchieved: 0,
@@ -120,6 +121,7 @@ export function summarizeByDivision(plans, divisions) {
     achieved: 0,
     verifiedAchieved: 0,
     pendingVerification: 0,
+    awaitingGrading: 0,
     inProgress: 0,
     open: 0,
     notAchieved: 0,
@@ -138,7 +140,10 @@ export function summarizeByDivision(plans, divisions) {
     if (plan?.status === 'Achieved') {
       bucket.achieved += 1;
       if (plan?.quality_score != null) bucket.verifiedAchieved += 1;
-      else bucket.pendingVerification += 1;
+      else {
+        bucket.pendingVerification += 1;
+        if (plan?.submission_status === 'submitted') bucket.awaitingGrading += 1;
+      }
     } else if (plan?.status === 'On Progress') {
       bucket.inProgress += 1;
     } else if (plan?.status === 'Open') {
@@ -162,6 +167,8 @@ export function summarizeByDivision(plans, divisions) {
       achieved: bucket.achieved,
       verifiedAchieved: bucket.verifiedAchieved,
       pendingVerification: bucket.pendingVerification,
+      awaitingGrading: bucket.awaitingGrading,
+      awaitingSubmission: bucket.pendingVerification - bucket.awaitingGrading,
       inProgress: bucket.inProgress,
       open: bucket.open,
       notAchieved: bucket.notAchieved,

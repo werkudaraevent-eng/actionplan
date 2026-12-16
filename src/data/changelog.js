@@ -13,6 +13,16 @@
 
 export const CHANGELOG = [
   {
+    version: '1.34.0',
+    date: '2026-12-16',
+    title: 'See What Needs Your Update First',
+    changes: [
+      { type: 'feature', description: 'My Action Plans now opens with a Needs your update list: your plans from this month and earlier that are still Open or On Progress and not yet submitted. Plans from earlier months are marked Overdue and listed first, and Update opens the plan straight away' },
+      { type: 'improvement', description: 'Older plans that are past their lock date are counted under the list instead of getting an Update button, with a note to ask your department head for an unlock' },
+      { type: 'fix', description: 'The Goal/Strategy column header in the plan table is now in English' },
+    ],
+  },
+  {
     version: '1.33.1',
     date: '2026-12-16',
     title: 'Pending Verification Split by Who Has to Act',

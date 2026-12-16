@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { X, Upload, Download, FileSpreadsheet, CheckCircle, AlertCircle, Loader2, Calendar } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { supabase } from '../../lib/supabase';
+import { matchMasterStrategy } from '../../utils/strategyUtils';
 import { useDepartments } from '../../hooks/useDepartments';
 import { useCompanyContext } from '../../context/CompanyContext';
 import { useToast } from '../common/Toast';
@@ -226,6 +227,23 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
    * Build a name → UUID lookup from all profiles.
    * Returns Map<lowercase_full_name, uuid>
    */
+  /**
+   * Master Goal/Strategy labels for this company, so imported text that differs
+   * only in case or spacing is saved with the master spelling.
+   */
+  const fetchGoalLabels = async () => {
+    const { data, error } = await supabase
+      .from('dropdown_options')
+      .select('label')
+      .eq('category', 'goal')
+      .eq('company_id', activeCompanyId);
+    if (error) {
+      console.error('Failed to fetch goal options for import:', error);
+      return [];
+    }
+    return (data || []).map((d) => d.label).filter(Boolean);
+  };
+
   const buildProfileLookup = async () => {
     // Names repeat across companies (the same person holds accounts in two tenants),
     // so an unscoped lookup can resolve a PIC to a foreign-company profile, which the
@@ -341,6 +359,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
 
           // Build name → UUID lookup from profiles BEFORE processing rows
           const profileLookup = await buildProfileLookup();
+          const goalLabels = await fetchGoalLabels();
 
           let successCount = 0;
           let failedCount = 0;
@@ -390,7 +409,7 @@ export default function ImportModal({ isOpen, onClose, onImportComplete }) {
                 year: selectedYear,
                 category: mappedRow['Category']?.toString().trim() || null,
                 area_focus: mappedRow['Focus Area']?.toString().trim() || null,
-                goal_strategy: mappedRow['Goal/Strategy']?.toString().trim(),
+                goal_strategy: matchMasterStrategy(mappedRow['Goal/Strategy'], goalLabels),
                 action_plan: mappedRow['Action Plan']?.toString().trim(),
                 indicator: mappedRow['Indicator']?.toString().trim(),
                 pic_ids: picIds.length > 0 ? picIds : null,

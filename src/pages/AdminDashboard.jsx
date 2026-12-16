@@ -21,6 +21,7 @@ import DashboardExportButton from '../components/dashboard/DashboardExportButton
 import { buildDashboardSnapshot } from '../utils/dashboardSnapshot';
 import { Switch } from '../components/ui/switch';
 import { Label } from '../components/ui/label';
+import { buildStrategyLabeler } from '../utils/strategyUtils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 
 const MONTH_MAP = {
@@ -976,19 +977,20 @@ export default function AdminDashboard({ onNavigate }) {
   // Uses effectivePlans to respect YTD filtering
   const stratChartData = useMemo(() => {
     const dataMap = {};
+    const strategyOf = buildStrategyLabeler(effectivePlans);
     effectivePlans.forEach((plan) => {
-      let key = stratMetric === 'goal_strategy' ? (plan.goal_strategy?.trim() || 'Uncategorized') : (plan.report_format?.trim() || 'No Format');
-      const shortName = key.length > 20 ? key.substring(0, 17) + '...' : key;
-      if (!dataMap[shortName]) dataMap[shortName] = { total: 0, achieved: 0, scores: [], fullName: key };
-      dataMap[shortName].total++;
-      if (isVerifiedAchieved(plan)) dataMap[shortName].achieved++;
+      // Key by the full label: keying by the truncated name merged different strategies
+      const key = stratMetric === 'goal_strategy' ? strategyOf(plan) : (plan.report_format?.trim() || 'No Format');
+      if (!dataMap[key]) dataMap[key] = { total: 0, achieved: 0, scores: [], fullName: key };
+      dataMap[key].total++;
+      if (isVerifiedAchieved(plan)) dataMap[key].achieved++;
       // Track quality scores for graded items
       if (plan.submission_status === 'submitted' && plan.quality_score != null) {
-        dataMap[shortName].scores.push(plan.quality_score);
+        dataMap[key].scores.push(plan.quality_score);
       }
     });
-    return Object.entries(dataMap).map(([name, s]) => ({
-      name,
+    return Object.values(dataMap).map((s) => ({
+      name: s.fullName.length > 20 ? s.fullName.substring(0, 17) + '...' : s.fullName,
       fullName: s.fullName,
       // Score metric
       score: s.scores.length > 0 ? Number((s.scores.reduce((a, b) => a + b, 0) / s.scores.length).toFixed(1)) : 0,

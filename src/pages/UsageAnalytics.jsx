@@ -276,7 +276,7 @@ export default function UsageAnalytics() {
                           key={hour}
                           className={`m-[1px] flex-1 rounded-sm ${heatColor(heatmap.max ? count / heatmap.max : 0)}`}
                           style={{ aspectRatio: '1 / 1' }}
-                          title={`${DAY_LABELS[dayIdx]} ${hour}:00 — ${count} opens`}
+                          title={`${DAY_LABELS[dayIdx]} ${hour}:00 · ${count} opens`}
                         />
                       ))}
                     </div>
@@ -350,7 +350,7 @@ export default function UsageAnalytics() {
                   </button>
                 </div>
               </div>
-              <p className="mb-4 text-sm text-slate-500">Views vs. writes — a high view:write ratio means {groupMode === 'user' ? 'the user browses/tracks' : 'the team browses/tracks'}, not just submits</p>
+              <p className="mb-4 text-sm text-slate-500">Views vs. writes: a high view:write ratio means {groupMode === 'user' ? 'the user browses/tracks' : 'the team browses/tracks'}, not just submits</p>
               {engagement.length === 0 ? (
                 <p className="py-6 text-center text-sm text-slate-500">No {groupMode === 'user' ? 'user' : 'department'}-tagged events in range.</p>
               ) : (

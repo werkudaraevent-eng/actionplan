@@ -272,9 +272,9 @@ export default function AdminPermissions() {
           <div className="text-sm text-blue-700">
             <p className="font-medium">Permission States:</p>
             <ul className="mt-1 list-disc list-inside text-blue-600 space-y-0.5">
-              <li><span className="font-medium">Configurable (toggle)</span> — Admin can enable or disable</li>
-              <li><span className="font-medium">Mandatory (green lock)</span> — Always enabled, cannot be changed</li>
-              <li><span className="font-medium">Prohibited (red lock)</span> — Always disabled, cannot be changed</li>
+              <li><span className="font-medium">Configurable (toggle)</span>: Admin can enable or disable</li>
+              <li><span className="font-medium">Mandatory (green lock)</span>: Always enabled, cannot be changed</li>
+              <li><span className="font-medium">Prohibited (red lock)</span>: Always disabled, cannot be changed</li>
               <li>Changes take effect after saving; users may need to refresh</li>
             </ul>
           </div>

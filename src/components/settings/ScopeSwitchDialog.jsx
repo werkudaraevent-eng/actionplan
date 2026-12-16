@@ -60,12 +60,12 @@ export default function ScopeSwitchDialog({ mode, source, departments, parentDep
 
   const summary = describeSwitch({
     direction,
-    sourceLabel: source ? `${source.code} — ${source.name}` : '',
+    sourceLabel: source ? `${source.code} · ${source.name}` : '',
     parentLabel: direction === 'to_division'
       ? (departments.find((department) => department.code === form.targetDepartmentCode)
-        ? `${form.targetDepartmentCode} — ${departments.find((department) => department.code === form.targetDepartmentCode).name}`
+        ? `${form.targetDepartmentCode} · ${departments.find((department) => department.code === form.targetDepartmentCode).name}`
         : '')
-      : (parentDepartment ? `${parentDepartment.code} — ${parentDepartment.name}` : ''),
+      : (parentDepartment ? `${parentDepartment.code} · ${parentDepartment.name}` : ''),
     newCode: String(form.newCode || '').toUpperCase(),
     effectiveYear: form.effectiveYear,
     effectiveMonth: form.effectiveMonth,

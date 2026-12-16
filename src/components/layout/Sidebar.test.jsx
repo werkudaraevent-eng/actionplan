@@ -85,7 +85,7 @@ describe('Sidebar collapse', () => {
     expect(profileButton).toHaveAttribute('title', 'Bagus Contoh');
 
     fireEvent.click(profileButton);
-    expect(screen.getByText('Panduan Penggunaan')).toBeInTheDocument();
+    expect(screen.getByText('User Guide')).toBeInTheDocument();
   });
 
   it('goes back to full width', () => {

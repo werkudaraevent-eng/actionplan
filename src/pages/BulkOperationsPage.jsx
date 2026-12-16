@@ -26,7 +26,7 @@ function SearchableUserSelect({ value, onChange, users, placeholder, excludeId }
         className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-sm cursor-pointer flex items-center justify-between focus-within:ring-2 focus-within:ring-brand/20 focus-within:border-brand"
       >
         <span className={selectedUser ? 'text-gray-900' : 'text-gray-500'}>
-          {selectedUser ? `${selectedUser.full_name} (${selectedUser.email})` : placeholder || '— Select user —'}
+          {selectedUser ? `${selectedUser.full_name} (${selectedUser.email})` : placeholder || 'Select user'}
         </span>
         <ChevronDown className="w-4 h-4 text-gray-500" />
       </div>
@@ -383,7 +383,7 @@ export default function BulkOperationsPage() {
             action_plan_id: plan.id,
             user_id: profile?.id,
             change_type: 'SOFT_DELETE',
-            description: `Deleted via bulk operation — ${deleteReason.trim()}`,
+            description: `Deleted via bulk operation: ${deleteReason.trim()}`,
             previous_value: { deleted_at: null, status: plan.status },
             new_value: { deleted_at: new Date().toISOString(), deletion_reason: deleteReason.trim() },
           })));
@@ -532,7 +532,7 @@ export default function BulkOperationsPage() {
       {/* Header */}
       <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-6 py-4 shrink-0">
         <h1 className="text-2xl font-bold text-gray-900">Bulk Operations</h1>
-        <p className="text-sm text-gray-500 mt-1">Mass update action plans — PIC transfer and bulk field changes</p>
+        <p className="text-sm text-gray-500 mt-1">Mass update action plans: PIC transfer and bulk field changes</p>
       </div>
 
       {/* Tabs */}
@@ -570,7 +570,7 @@ export default function BulkOperationsPage() {
                 value={sourcePic}
                 onChange={(id) => { setSourcePic(id); setTargetPic(''); }}
                 users={users}
-                placeholder="— Select user —"
+                placeholder="Select user"
               />
               
               {loadingPlans && (
@@ -622,7 +622,7 @@ export default function BulkOperationsPage() {
                   value={targetPic}
                   onChange={(id) => setTargetPic(id)}
                   users={users}
-                  placeholder="— Select new PIC —"
+                  placeholder="Select new PIC"
                   excludeId={sourcePic}
                 />
               </div>
@@ -776,7 +776,7 @@ export default function BulkOperationsPage() {
                     onChange={(e) => { setBulkField(e.target.value); setBulkValue(''); }}
                     className="px-3 py-2 border border-gray-300 rounded-lg text-sm"
                   >
-                    <option value="">— Action —</option>
+                    <option value="">Action</option>
                     <option value="delete">Delete plans</option>
                     <option value="pic">Change PIC</option>
                     <option value="status">Change Status</option>
@@ -790,13 +790,13 @@ export default function BulkOperationsPage() {
                         value={bulkValue}
                         onChange={(id) => setBulkValue(id)}
                         users={users}
-                        placeholder="— Select PIC —"
+                        placeholder="Select PIC"
                       />
                     </div>
                   )}
                   {bulkField === 'status' && (
                     <select value={bulkValue} onChange={(e) => setBulkValue(e.target.value)} className="px-3 py-2 border border-gray-300 rounded-lg text-sm">
-                      <option value="">— Select Status —</option>
+                      <option value="">Select Status</option>
                       {STATUS_OPTIONS.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                   )}
@@ -889,7 +889,7 @@ export default function BulkOperationsPage() {
                             {plan.has_record && (
                               <span
                                 className="mr-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-xs font-medium align-middle"
-                                title="Has a recorded outcome, evidence or grade — deleting it removes proof of work already done"
+                                title="Has a recorded outcome, evidence or grade: deleting it removes proof of work already done"
                               >
                                 Recorded
                               </span>
@@ -898,7 +898,7 @@ export default function BulkOperationsPage() {
                               <span
                                 className={`mr-1.5 px-1.5 py-0.5 rounded text-xs font-medium align-middle ${plan.carried_in ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'}`}
                                 title={plan.carried_in
-                                  ? `Carried in from ${plan.origin_month_resolved}, outside this range — deleting it leaves that plan pointing at nothing`
+                                  ? `Carried in from ${plan.origin_month_resolved}, outside this range: deleting it leaves that plan pointing at nothing`
                                   : `Carried over from ${plan.origin_month_resolved}, inside this range`}
                               >
                                 From {plan.origin_month_resolved}

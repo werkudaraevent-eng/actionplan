@@ -61,13 +61,13 @@ export default function CarryOverHistorySection({ plan, settings }) {
             </h4>
             <p className={`text-sm mt-0.5 ${coVisual.subtextColor}`}>
               {coVisual.label}
-              {coVisual.isFinal && ' — Tidak dapat di-carry over lagi.'}
+              {coVisual.isFinal && '. It cannot be carried over again.'}
             </p>
 
             {/* Origin info */}
             {originPlan && (
               <p className={`text-xs mt-1 ${coVisual.subtextColor}`}>
-                Berasal dari:{' '}
+                Carried from:{' '}
                 <span className="font-semibold">
                   {originPlan.month} {originPlan.year}
                 </span>
@@ -128,8 +128,8 @@ export default function CarryOverHistorySection({ plan, settings }) {
                   <ChevronDown className="w-3 h-3" />
                 )}
                 {expanded
-                  ? 'Sembunyikan Riwayat'
-                  : 'Lihat Riwayat Carry Over'}
+                  ? 'Hide History'
+                  : 'View Carry-Over History'}
               </button>
             )}
           </div>
@@ -139,7 +139,7 @@ export default function CarryOverHistorySection({ plan, settings }) {
         {loading && (
           <div className="flex items-center gap-2 mt-3 text-xs text-gray-500">
             <Loader2 className="w-3 h-3 animate-spin" />
-            <span>Memuat riwayat...</span>
+            <span>Loading history...</span>
           </div>
         )}
 
@@ -204,7 +204,7 @@ export default function CarryOverHistorySection({ plan, settings }) {
                       </span>
                     ) : (
                       <span className="text-gray-500 italic">
-                        Belum dinilai
+                        Not graded yet
                       </span>
                     )}
                   </div>
@@ -225,7 +225,7 @@ export default function CarryOverHistorySection({ plan, settings }) {
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {new Date(ancestor.reviewed_at).toLocaleDateString(
-                          'id-ID',
+                          'en-GB',
                           {
                             day: 'numeric',
                             month: 'short',

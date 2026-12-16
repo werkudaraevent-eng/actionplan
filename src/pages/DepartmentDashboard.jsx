@@ -1081,7 +1081,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
                 <h1 className="text-2xl font-bold text-gray-900 tracking-tight">{deptName}</h1>
               </div>
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
-                <span>Performance Overview — FY {selectedYear}</span>
+                <span>Performance Overview: FY {selectedYear}</span>
                 <span className="hidden sm:inline-block">•</span>
                 <span className="text-emerald-700 font-medium">Welcome back, {profile?.full_name}</span>
               </div>
@@ -1091,7 +1091,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
             <div className="flex items-center gap-2">
               <DashboardExportButton
                 dashboardElementId="dept-dashboard-content"
-                title={`${activeDepartmentCode} Dashboard — ${dateRangeLabel}`}
+                title={`${activeDepartmentCode} Dashboard: ${dateRangeLabel}`}
                 dashboardData={{
                   title: `${activeDepartmentCode} Dashboard`,
                   period: dateRangeLabel,

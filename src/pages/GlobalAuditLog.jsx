@@ -379,7 +379,7 @@ export default function GlobalAuditLog() {
                     <button key={dept.code} onClick={() => { setSelectedDept(dept.code); setDeptDropdownOpen(false); }}
                       className={`w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50 ${selectedDept === dept.code ? 'bg-blue-50 text-blue-800 font-medium' : 'text-gray-700'}`}>
                       <span className="font-medium">{dept.code}</span>
-                      <span className="text-gray-500 ml-2">— {dept.name}</span>
+                      <span className="text-gray-500 ml-2">{dept.name}</span>
                     </button>
                   ))}
                 </div>

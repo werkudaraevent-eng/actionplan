@@ -394,7 +394,7 @@ export function useActionPlans(departmentCode = null, companyId = null, excludeC
         action_plan_id: id,
         user_id: (await supabase.auth.getUser()).data?.user?.id,
         change_type: 'SOFT_DELETE',
-        description: deletionReason ? `Deleted — ${deletionReason}` : 'Deleted',
+        description: deletionReason ? `Deleted: ${deletionReason}` : 'Deleted',
         previous_value: { deleted_at: null, status: planToDelete?.status },
         new_value: { deleted_at: deletedAt, deletion_reason: deletionReason },
       });

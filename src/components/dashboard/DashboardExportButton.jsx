@@ -7,33 +7,33 @@ const EXPORT_OPTIONS = [
   {
     id: 'pdf',
     label: 'Export as PDF',
-    description: 'Visual screenshot — untuk presentasi atau upload ke AI',
+    description: 'Visual screenshot, for presentations or uploading to an AI assistant',
     icon: FileImage,
   },
   {
     id: 'excel',
     label: 'Export as Excel',
-    description: 'Data terstruktur — untuk analisa di spreadsheet',
+    description: 'Structured data, for analysis in a spreadsheet',
     icon: FileSpreadsheet,
   },
   {
     id: 'json',
     label: 'Export as JSON',
-    description: 'Data mentah — untuk developer atau integrasi API',
+    description: 'Raw data, for developers or API integrations',
     icon: FileJson,
   },
   {
     id: 'clipboard',
     label: 'Copy for AI Analysis',
-    description: 'Copy ringkasan — paste langsung ke ChatGPT atau Claude',
+    description: 'Copy a summary to paste straight into ChatGPT or Claude',
     icon: Copy,
   },
 ];
 
 // Wording for dashboards that pass buildSnapshot, whose JSON and copy carry the whole dashboard.
 const SNAPSHOT_DESCRIPTIONS = {
-  json: 'Semua data dashboard + detail plan, lengkap dengan penjelasan relasinya — unggah ke ChatGPT atau Claude',
-  clipboard: 'Ringkasan semua widget + definisinya — paste langsung ke ChatGPT atau Claude',
+  json: 'All dashboard data and plan details, with how they relate. Upload it to ChatGPT or Claude',
+  clipboard: 'A summary of every widget and its definition. Paste it straight into ChatGPT or Claude',
 };
 
 /**

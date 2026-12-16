@@ -244,7 +244,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
     if (!editName.trim()) return;
     const [effectiveYear, effectiveMonth] = (editEffective || '').split('-').map(Number);
     if (!effectiveYear || !effectiveMonth) {
-      toast({ title: 'Bulan berlaku belum diisi', description: 'Tentukan sejak bulan mana nama baru ini berlaku.', variant: 'warning' });
+      toast({ title: 'Effective month missing', description: 'Choose the month the new name starts from.', variant: 'warning' });
       return;
     }
     setSaving(true);
@@ -280,7 +280,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
       setEditEffective('');
       toast({
         title: 'Department Updated',
-        description: `${code} bernama "${editName.trim()}" sejak ${effectiveMonth}/${effectiveYear}. Bulan sebelumnya tetap memakai nama lama.`,
+        description: `${code} is named "${editName.trim()}" from ${effectiveMonth}/${effectiveYear}. Earlier months keep the old name.`,
         variant: 'success',
       });
     } catch (error) {
@@ -472,7 +472,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                       type="month"
                       value={editEffective}
                       onChange={(e) => setEditEffective(e.target.value)}
-                      title="Nama baru berlaku sejak bulan ini; bulan sebelumnya tetap memakai nama lama"
+                      title="The new name applies from this month; earlier months keep the old name"
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
                     />
                   </div>
@@ -541,7 +541,7 @@ function DepartmentsTab({ onNavigateToUsers }) {
                     )}
                     <button
                       onClick={() => toggleDepartmentArchived(dept)}
-                      title={dept.is_active === false ? `Restore ${dept.code}` : `Archive ${dept.code} — keeps history, hides it from new plans`}
+                      title={dept.is_active === false ? `Restore ${dept.code}` : `Archive ${dept.code}: keeps history, hides it from new plans`}
                       className="p-2 text-gray-500 hover:text-amber-700 hover:bg-amber-50 rounded-lg"
                     >
                       {dept.is_active === false ? <ToggleLeft className="w-4 h-4" /> : <ToggleRight className="w-4 h-4" />}
@@ -2370,7 +2370,7 @@ function SystemSettingsTab() {
               <div key={index} className={`flex items-start gap-4 ${bgColor} rounded-xl p-4 border ${borderColor}`}>
                 <div className="flex-1">
                   <label className="block font-semibold text-gray-800 mb-1">
-                    Late Month {levelNum} — Max Score Cap
+                    Late Month {levelNum}: Max Score Cap
                   </label>
                   <p className="text-xs text-gray-500 mb-3">
                     {isLast
@@ -2618,7 +2618,7 @@ function SystemSettingsTab() {
                     ? `text-${color}-600 hover:bg-${color}-100`
                     : 'text-gray-500 hover:bg-gray-100'
                     }`}
-                  title={dropPolicy[key] ? 'Approval required — click to disable' : 'No approval needed — click to enable'}
+                  title={dropPolicy[key] ? 'Approval required: click to disable' : 'No approval needed: click to enable'}
                 >
                   {savingDropPolicy === key ? (
                     <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
@@ -2698,7 +2698,7 @@ function SystemSettingsTab() {
                 ? 'text-indigo-600 hover:bg-indigo-100'
                 : 'text-gray-500 hover:bg-gray-100'
                 }`}
-              title={scoringPolicies.allow_multiple_pics ? 'Multi-select enabled — click to force single PIC' : 'Single-select only — click to allow multiple PICs'}
+              title={scoringPolicies.allow_multiple_pics ? 'Multi-select enabled: click to force single PIC' : 'Single-select only: click to allow multiple PICs'}
             >
               {savingScoringPolicy === 'allow_multiple_pics' ? (
                 <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
@@ -2715,8 +2715,8 @@ function SystemSettingsTab() {
             <p className="text-xs text-gray-500">
               <span className="font-semibold text-gray-700">Current mode: </span>
               {scoringPolicies.allow_multiple_pics
-                ? 'Multi-select — staff can assign multiple PICs to share accountability on a single plan.'
-                : 'Single-select — each action plan must have exactly one PIC.'}
+                ? 'Multi-select: staff can assign multiple PICs to share accountability on a single plan.'
+                : 'Single-select: each action plan must have exactly one PIC.'}
             </p>
           </div>
 
@@ -2748,7 +2748,7 @@ function SystemSettingsTab() {
                 ? 'text-indigo-600 hover:bg-indigo-100'
                 : 'text-gray-500 hover:bg-gray-100'
                 }`}
-              title={scoringPolicies.require_evidence_not_achieved ? 'Evidence required — click to make it optional' : 'Evidence optional — click to require it'}
+              title={scoringPolicies.require_evidence_not_achieved ? 'Evidence required: click to make it optional' : 'Evidence optional: click to require it'}
             >
               {savingScoringPolicy === 'require_evidence_not_achieved' ? (
                 <Loader2 className="w-8 h-8 animate-spin text-gray-500" />
@@ -2934,8 +2934,8 @@ function MaintenanceControlPanel() {
                   <p className="font-medium text-gray-800">Maintenance Mode</p>
                   <p className="text-xs text-gray-500 mt-0.5">
                     {maintenanceMode
-                      ? 'System is LOCKED — all users see the maintenance screen'
-                      : 'System is online — all users have normal access'}
+                      ? 'System is LOCKED: all users see the maintenance screen'
+                      : 'System is online: all users have normal access'}
                   </p>
                 </div>
               </div>
@@ -3155,7 +3155,7 @@ function DeveloperZone() {
               </div>
               <p className="text-sm text-amber-600 mt-1 mb-3">
                 Resets all statuses, scores, carry-over flags, and blocker data back to <code className="bg-amber-100 px-1 rounded">Open</code>.
-                Breaks parent-child links safely. <strong>Zero deletions</strong> — all plan definitions are preserved.
+                Breaks parent-child links safely. <strong>Zero deletions</strong>: all plan definitions are preserved.
               </p>
 
               <div className="text-xs text-amber-500 space-y-1 mb-4">
@@ -3171,7 +3171,7 @@ function DeveloperZone() {
                 {safeResetting ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Resetting...</>
                 ) : (
-                  <><RefreshCw className="w-4 h-4" /> SAFE RESET — Factory Reset</>
+                  <><RefreshCw className="w-4 h-4" /> SAFE RESET: Factory Reset</>
                 )}
               </button>
             </div>
@@ -3205,7 +3205,7 @@ function DeveloperZone() {
                 {hardResetting ? (
                   <><Loader2 className="w-4 h-4 animate-spin" /> Sweeping...</>
                 ) : (
-                  <><Shield className="w-4 h-4" /> HARD RESET — Delete Carry-Overs</>
+                  <><Shield className="w-4 h-4" /> HARD RESET: Delete Carry-Overs</>
                 )}
               </button>
             </div>
@@ -3235,7 +3235,7 @@ function DeveloperZone() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-white">Safe Factory Reset</h3>
-                  <p className="text-amber-100 text-sm">UPDATE only — no deletions</p>
+                  <p className="text-amber-100 text-sm">UPDATE only: no deletions</p>
                 </div>
               </div>
             </div>

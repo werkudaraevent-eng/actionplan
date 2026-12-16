@@ -392,7 +392,7 @@ function AppRoutes() {
         <div className="shrink-0 bg-gradient-to-r from-red-600 to-red-700 text-white px-4 py-2 flex items-center justify-center gap-2 text-sm font-semibold shadow-lg z-50">
           <Lock className="w-4 h-4 animate-pulse" />
           <span>MAINTENANCE MODE IS ACTIVE</span>
-          <span className="hidden sm:inline text-red-200 font-normal">— Regular users are currently locked out.</span>
+          <span className="hidden sm:inline text-red-200 font-normal">Regular users are currently locked out.</span>
           <Lock className="w-4 h-4 animate-pulse" />
         </div>
       )}
@@ -401,7 +401,7 @@ function AppRoutes() {
         <div className="shrink-0 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-center py-1.5 text-sm font-medium shadow-md z-50">
           <span className="inline-flex items-center gap-1.5">
             <FlaskConical className="w-4 h-4" />
-            SANDBOX MODE — Data di sini tidak mempengaruhi production
+            Sandbox mode: data here does not affect production
           </span>
         </div>
       )}
@@ -540,7 +540,9 @@ function AppRoutes() {
           {/* Changelog - accessible to all authenticated users */}
           <Route path="/changelog" element={<ChangelogPage />} />
 
-          <Route path="/panduan" element={<UserGuidePage onRestartTour={onboarding.restart} />} />
+          <Route path="/guide" element={<UserGuidePage onRestartTour={onboarding.restart} />} />
+          {/* Old address, kept so saved links still open the guide */}
+          <Route path="/panduan" element={<Navigate to="/guide" replace />} />
 
           {/* Catch-all redirect */}
           <Route path="*" element={<DefaultRedirect />} />

@@ -53,7 +53,7 @@ export function buildMarkdownSummary({ title, period, stats, failureAnalysis, de
     md += `\n`;
   }
 
-  md += `---\n*Exported from Werkudara Group Action Plan Tracker on ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}*\n`;
+  md += `---\n*Exported from Werkudara Group Action Plan Tracker on ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}*\n`;
 
   return md;
 }
@@ -330,7 +330,7 @@ export async function exportDashboardPDF(elementId, title) {
       pdf.setFontSize(7);
       pdf.setTextColor(170);
       pdf.text(
-        `${title} — Exported ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`,
+        `${title}: Exported ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}`,
         margin,
         pageHeight - 5
       );

@@ -1490,7 +1490,7 @@ export default function AdminDashboard({ onNavigate }) {
             <div>
               <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Company Dashboard</h1>
               <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
-                <span>Executive Performance Overview — FY {selectedYear}</span>
+                <span>Executive Performance Overview: FY {selectedYear}</span>
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
                   {periodLabel}
                 </span>
@@ -1501,9 +1501,9 @@ export default function AdminDashboard({ onNavigate }) {
             <div className="flex items-center gap-2">
               <DashboardExportButton
                 dashboardElementId="admin-dashboard-content"
-                title={`Admin Dashboard — ${periodLabel}`}
+                title={`Admin Dashboard: ${periodLabel}`}
                 dashboardData={{
-                  title: `Admin Dashboard — ${periodLabel}`,
+                  title: `Admin Dashboard: ${periodLabel}`,
                   period: periodLabel,
                   stats: {
                     total: stats.total,
@@ -2364,7 +2364,7 @@ export default function AdminDashboard({ onNavigate }) {
             <div>
               <h3 className="text-lg font-bold text-gray-800">{orgTitle}</h3>
               <p className="text-xs font-medium text-gray-500 mt-1">
-                {dateContextLabel} — {sortedOrgChartData.length} items
+                {dateContextLabel} · {sortedOrgChartData.length} items
                 {isHistoricalView && orgMetric === 'department_code' && (
                   <span className="ml-2 text-amber-600 italic">(Historical avg.)</span>
                 )}
@@ -2405,7 +2405,7 @@ export default function AdminDashboard({ onNavigate }) {
               <h2 className="text-lg font-bold text-gray-800 flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-yellow-500" />Department Leaderboard
               </h2>
-              <p className="text-xs font-medium text-gray-500 mt-1">{dateContextLabel} — Ranked by {isCompletionView ? 'completion rate' : 'verification score'}</p>
+              <p className="text-xs font-medium text-gray-500 mt-1">{dateContextLabel} · Ranked by {isCompletionView ? 'completion rate' : 'verification score'}</p>
             </div>
             <div className="flex items-center gap-2 text-xs">
               {isCompletionView ? (

@@ -24,21 +24,21 @@ export default function CompletionRequirementsHint({ status, evidenceRequired = 
 
   const requirements = achieved
     ? [
-      'Minimal satu bukti — berkas yang diunggah atau tautan.',
-      'Pastikan tautannya bisa dibuka orang lain, bukan tautan yang terkunci di akun Anda.',
+      'At least one piece of evidence: an uploaded file or a link.',
+      'Make sure other people can open the link, not one locked to your account.',
     ]
     : [
       evidenceRequired
-        ? 'Minimal satu bukti — berkas atau tautan yang menunjukkan apa yang sudah dikerjakan.'
-        : 'Bukti tidak wajib, tapi lampirkan bila ada berkas atau tautan yang menunjukkan apa yang sudah dikerjakan.',
-      'Kategori penyebab dan penjelasannya, pada bagian merah di bawah.',
+        ? 'At least one piece of evidence: a file or link showing the work that was done.'
+        : 'Evidence is optional, but attach any file or link that shows the work that was done.',
+      'A cause category and an explanation, in the red section below.',
     ];
 
   return (
     <div className={`rounded-lg border p-3 ${tone.box}`}>
       <p className={`text-sm font-semibold flex items-center gap-2 ${tone.head}`}>
         <Icon className="w-4 h-4 shrink-0" />
-        Menandai {status} — yang perlu diisi
+        Marking {status}: what to fill in
       </p>
       <ul className={`mt-2 space-y-1 text-sm ${tone.body}`}>
         {requirements.map((line) => (
@@ -52,8 +52,8 @@ export default function CompletionRequirementsHint({ status, evidenceRequired = 
         <Info className="w-3.5 h-3.5 shrink-0 mt-0.5" />
         <span>
           {achieved
-            ? 'Setelah bulan ditutup, rencana ini masuk antrean penilaian dan diberi nilai oleh admin berdasarkan bukti di atas.'
-            : 'Rencana ini otomatis dinilai 0 dan tidak masuk antrean penilaian. Kalau pekerjaannya sebenarnya masih berjalan, pilih On Progress — bukan Not Achieved.'}
+            ? 'After the month closes, this plan joins the grading queue and an admin scores it from the evidence above.'
+            : 'This plan is scored 0 automatically and skips the grading queue. If the work is still going, choose On Progress, not Not Achieved.'}
         </span>
       </p>
     </div>

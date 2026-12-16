@@ -7,10 +7,12 @@ import { useCompanyContext } from '../context/CompanyContext';
 import { useActionPlans } from '../hooks/useActionPlans';
 import { isVerifiedAchieved } from '../utils/completionUtils';
 import { useDepartments } from '../hooks/useDepartments';
+import { useLockSettings } from '../hooks/useLockSettings';
 import DataTable, { useColumnVisibility } from '../components/action-plan/DataTable';
 import ActionPlanModal from '../components/action-plan/ActionPlanModal';
 import ViewDetailModal from '../components/action-plan/ViewDetailModal';
 import GlobalStatsGrid from '../components/dashboard/GlobalStatsGrid';
+import NeedsUpdatePanel from '../components/action-plan/NeedsUpdatePanel';
 import UnifiedPageHeader from '../components/layout/UnifiedPageHeader';
 import { useToast } from '../components/common/Toast';
 import { supabase, withTimeout } from '../lib/supabase';
@@ -39,6 +41,7 @@ export default function StaffWorkspace() {
   const { plans, loading, updatePlan, updateStatus, carryOverPlan, refetch } = useActionPlans(activeDept, safeCompanyId);
   const { departments } = useDepartments(activeCompanyId);
   const { toast } = useToast();
+  const lockSettings = useLockSettings(activeCompanyId);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editData, setEditData] = useState(null);
@@ -514,6 +517,11 @@ export default function StaffWorkspace() {
 
       {/* Scrollable Content Area */}
       <main className="p-6 space-y-6">
+        {/* What still needs an update, ahead of the statistics. Ignores the filters on purpose. */}
+        {(loading || myPlans.length > 0) && (
+          <NeedsUpdatePanel plans={myPlans} loading={loading} onUpdate={handleEdit} lockSettings={lockSettings} />
+        )}
+
         {/* Stats Grid */}
         <GlobalStatsGrid
           plans={filteredPlans}

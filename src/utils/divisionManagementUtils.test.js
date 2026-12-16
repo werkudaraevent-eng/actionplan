@@ -140,7 +140,19 @@ describe('summarizeByDivision', () => {
     expect(comms.achieved).toBe(2);
     expect(comms.verifiedAchieved).toBe(1);
     expect(comms.pendingVerification).toBe(1);
+    expect(comms.awaitingGrading).toBe(0);
+    expect(comms.awaitingSubmission).toBe(1);
     expect(comms.completionRate).toBe(25);
+  });
+
+  it('counts an unscored Achieved plan as awaiting grading only once its month is submitted', () => {
+    const plans = [
+      { division_id: 'comms', status: 'Achieved', quality_score: null, submission_status: 'submitted' },
+      { division_id: 'comms', status: 'Achieved', quality_score: null, submission_status: 'draft' },
+    ];
+    const comms = summarizeByDivision(plans, divisions).find((row) => row.code === 'COMMS');
+    expect(comms.awaitingGrading).toBe(1);
+    expect(comms.awaitingSubmission).toBe(1);
   });
 
   it('keeps a division with no plans in the rollup', () => {

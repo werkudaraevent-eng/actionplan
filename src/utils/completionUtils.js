@@ -15,6 +15,21 @@ export function isPendingVerification(plan) {
   return plan?.status === 'Achieved' && plan?.quality_score == null;
 }
 
+/**
+ * Pending verification splits in two, because only one half is the admin's to act on:
+ * - awaiting grading: the department submitted the month, so the plan is in the admin's
+ *   grading queue (the queue only offers plans with submission_status 'submitted').
+ * - awaiting submission: the PIC marked it Achieved but the month is still a draft, so the
+ *   department has to submit it before anyone can grade it.
+ */
+export function isAwaitingGrading(plan) {
+  return isPendingVerification(plan) && plan?.submission_status === 'submitted';
+}
+
+export function isAwaitingSubmission(plan) {
+  return isPendingVerification(plan) && plan?.submission_status !== 'submitted';
+}
+
 export function countVerifiedAchieved(plans = []) {
   return plans.filter(isVerifiedAchieved).length;
 }

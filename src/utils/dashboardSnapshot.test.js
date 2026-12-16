@@ -86,6 +86,21 @@ describe('computePlanStats', () => {
     expect(stats.uniqueInitiatives).toBe(4);
   });
 
+  it('splits pending verification into submitted (to grade) and draft (not submitted)', () => {
+    const stats = computePlanStats([
+      plan({ month: 'Jan', status: 'Achieved', quality_score: null, submission_status: 'submitted' }),
+      plan({ month: 'Jan', status: 'Achieved', quality_score: null, submission_status: 'draft' }),
+      plan({ month: 'Feb', status: 'Achieved', quality_score: null }),
+      plan({ month: 'Feb', status: 'Achieved', quality_score: 80, submission_status: 'submitted' }),
+    ], 3);
+
+    expect(stats.pendingVerification).toBe(3);
+    expect(stats.awaitingGrading).toBe(1);
+    expect(stats.awaitingSubmission).toBe(2);
+    expect(stats.assessableAwaitingGrading).toBe(1);
+    expect(stats.assessableAwaitingSubmission).toBe(2);
+  });
+
   it('leaves future open plans out of the rate but keeps them in the counts', () => {
     const stats = computePlanStats([plan({ month: 'Jan', status: 'Achieved', quality_score: 90 }), plan({ month: 'Dec' })], 3);
 

@@ -32,22 +32,26 @@ describe('DivisionBreakdownWidget', () => {
     expect(screen.getByText(/filed no plans in this period/i)).toHaveTextContent('CMC, BS');
   });
 
-  it('warns that ungraded Achieved plans are excluded from completion', () => {
+  it('separates submitted plans waiting for a grade from plans whose month is not submitted', () => {
     const rows = summarizeByDivision(
       [
-        { division_id: 'comms', status: 'Achieved', quality_score: null },
-        { division_id: 'comms', status: 'Achieved', quality_score: 90 },
+        { division_id: 'comms', status: 'Achieved', quality_score: null, submission_status: 'submitted' },
+        { division_id: 'comms', status: 'Achieved', quality_score: null, submission_status: 'draft' },
+        { division_id: 'comms', status: 'Achieved', quality_score: null, submission_status: 'draft' },
+        { division_id: 'comms', status: 'Achieved', quality_score: 90, submission_status: 'submitted' },
       ],
       DIVISIONS
     );
     render(<DivisionBreakdownWidget rows={rows} periodLabel="Jan - Dec 2026" />);
-    expect(screen.getByText(/1 plan marked Achieved but not yet graded/i)).toBeInTheDocument();
+    expect(screen.getByText(/1 plan submitted as Achieved and waiting to be graded/i)).toBeInTheDocument();
+    expect(screen.getByText(/2 plans marked Achieved but the month is not submitted yet/i)).toBeInTheDocument();
   });
 
   it('stays silent about grading when every Achieved plan has a score', () => {
     const rows = summarizeByDivision([{ division_id: 'comms', status: 'Achieved', quality_score: 90 }], DIVISIONS);
     render(<DivisionBreakdownWidget rows={rows} periodLabel="Jan - Dec 2026" />);
-    expect(screen.queryByText(/not yet graded/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/waiting to be graded/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/not submitted yet/i)).not.toBeInTheDocument();
   });
 
   it('drills into the division whose row is clicked', () => {
@@ -80,8 +84,8 @@ describe('DivisionBreakdownWidget', () => {
 
     render(<DivisionBreakdownWidget rows={rows} periodLabel="Jan - Dec 2026" />);
     const bsRow = screen.getByText('BS').closest('tr');
-    // Plans, Verified, Awaiting grade, Open, Score
+    // Plans, Verified, Awaiting grade, Not submitted, Open, Score
     expect([...bsRow.querySelectorAll('td')].map((cell) => cell.textContent.trim()))
-      .toEqual(['BSBusiness Solutions', '1', '0', '—', '1', '—']);
+      .toEqual(['BSBusiness Solutions', '1', '0', '—', '—', '1', '—']);
   });
 });

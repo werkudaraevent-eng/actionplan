@@ -7,7 +7,7 @@
  * The KPI block is computed by computePlanStats, the same function the KPI cards use, so the
  * export cannot drift from the cards. Breakdowns follow the dashboard charts' own rules.
  */
-import { isVerifiedAchieved, isPendingVerification } from './completionUtils';
+import { isVerifiedAchieved, isPendingVerification, isAwaitingGrading, isAwaitingSubmission } from './completionUtils';
 import { getFailureReason } from './failureReasonUtils';
 
 export const SNAPSHOT_FORMAT = 'werkudara-dashboard-snapshot';
@@ -81,13 +81,18 @@ export function computePlanStats(plans = [], currentMonthIndex = new Date().getM
       achieved: 0,
       verifiedAchieved: 0,
       pendingVerification: 0,
+      awaitingGrading: 0,
+      awaitingSubmission: 0,
       inProgress: 0,
       open: 0,
       notAchieved: 0,
       completionRate: 0,
       qualityScore: null,
       gradedCount: 0,
-      assessableCount: 0
+      assessableCount: 0,
+      assessablePending: 0,
+      assessableAwaitingGrading: 0,
+      assessableAwaitingSubmission: 0
     };
   }
 
@@ -96,6 +101,8 @@ export function computePlanStats(plans = [], currentMonthIndex = new Date().getM
   const achieved = plans.filter(p => p.status === 'Achieved').length;
   const verifiedAchieved = plans.filter(isVerifiedAchieved).length;
   const pendingVerification = plans.filter(isPendingVerification).length;
+  const awaitingGrading = plans.filter(isAwaitingGrading).length;
+  const awaitingSubmission = plans.filter(isAwaitingSubmission).length;
   const inProgress = plans.filter(p => p.status === 'On Progress').length;
   const open = plans.filter(p => p.status === 'Open').length;
   const notAchieved = plans.filter(p => p.status === 'Not Achieved').length;
@@ -111,6 +118,8 @@ export function computePlanStats(plans = [], currentMonthIndex = new Date().getM
   const assessableCount = assessablePlans.length;
   const assessableVerifiedAchieved = assessablePlans.filter(isVerifiedAchieved).length;
   const assessablePending = assessablePlans.filter(isPendingVerification).length;
+  const assessableAwaitingGrading = assessablePlans.filter(isAwaitingGrading).length;
+  const assessableAwaitingSubmission = assessablePending - assessableAwaitingGrading;
   const completionRate = assessableCount > 0 ? Number(((assessableVerifiedAchieved / assessableCount) * 100).toFixed(1)) : 0;
   // Provisional rate if all currently-pending claims were verified, shown in the badge/tooltip.
   const claimedCompletionRate = assessableCount > 0 ? Number((((assessableVerifiedAchieved + assessablePending) / assessableCount) * 100).toFixed(1)) : 0;
@@ -138,12 +147,16 @@ export function computePlanStats(plans = [], currentMonthIndex = new Date().getM
     achieved,
     verifiedAchieved,
     pendingVerification,
+    awaitingGrading,
+    awaitingSubmission,
     inProgress,
     open,
     notAchieved,
     completionRate,
     claimedCompletionRate,
     assessablePending,
+    assessableAwaitingGrading,
+    assessableAwaitingSubmission,
     qualityScore,
     gradedCount,
     assessableCount
@@ -164,6 +177,8 @@ function summarize(rows) {
     plans: rows.length,
     achieved_verified: achievedVerified,
     pending_verification: rows.filter(isPendingVerification).length,
+    awaiting_grading: rows.filter(isAwaitingGrading).length,
+    awaiting_submission: rows.filter(isAwaitingSubmission).length,
     not_achieved: rows.filter((plan) => plan.status === 'Not Achieved').length,
     on_progress: rows.filter((plan) => plan.status === 'On Progress').length,
     open: rows.filter((plan) => plan.status === 'Open').length,
@@ -233,7 +248,7 @@ function describe({ dashboard, companyName, periodLabel, hasDivisions, hasHistor
       plan: 'One action plan of one department for one month. An initiative that runs for four months appears as four plans.',
       status: 'Open = not started; On Progress = being worked on; Achieved = the department reports it done; Not Achieved = the month closed without achieving it.',
       verified_achievement: 'Status Achieved AND a quality_score given by an admin reviewer (plans[].counts_as_completed). Only these count toward completion.',
-      pending_verification: 'Status Achieved but not scored by a reviewer yet (plans[].pending_verification). Not counted as completed until it is scored.',
+      pending_verification: 'Status Achieved but not scored by a reviewer yet (plans[].pending_verification). Not counted as completed until it is scored. Splits into awaiting_grading (month submitted, so it is in the reviewer\'s grading queue) and awaiting_submission (month still a draft, so the department must submit it before it can be graded).',
       completion_rate_percent: 'Verified achievements ÷ plans × 100. In kpi the denominator is assessable plans (months already due, or plans already resolved), so future Open plans do not lower the rate.',
       verification_score_avg: 'Average quality_score (0–100) given by the reviewer. In kpi: over Achieved and Not Achieved plans that have a score. In trend_by_month and by_*: over submitted plans that have a score, as the dashboard charts do. The two can differ by a few tenths.',
       target: 'context.completion_target_percent is the company\'s annual target. The dashboard compares both completion rate and verification score against it; *_gap_to_target_points = value − target, in percentage points.',
@@ -376,6 +391,8 @@ export function buildDashboardSnapshot({
     achieved: stats.achieved,
     achieved_verified: stats.verifiedAchieved,
     achieved_pending_verification: stats.pendingVerification,
+    achieved_awaiting_grading: stats.awaitingGrading,
+    achieved_awaiting_submission: stats.awaitingSubmission,
     not_achieved: stats.notAchieved,
     on_progress: stats.inProgress,
     open: stats.open,
@@ -571,6 +588,8 @@ export function snapshotToMarkdown(snapshot) {
     ['Achieved (claimed)', kpi.achieved],
     ['Achieved, verified', kpi.achieved_verified],
     ['Achieved, pending verification', kpi.achieved_pending_verification],
+    ['  of which submitted, awaiting grading', kpi.achieved_awaiting_grading],
+    ['  of which not submitted yet', kpi.achieved_awaiting_submission],
     ['Not achieved', kpi.not_achieved],
     ['On progress', kpi.on_progress],
     ['Open', kpi.open],

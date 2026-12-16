@@ -9,6 +9,7 @@
  */
 import { isVerifiedAchieved, isPendingVerification, isAwaitingGrading, isAwaitingSubmission } from './completionUtils';
 import { getFailureReason } from './failureReasonUtils';
+import { buildStrategyLabeler } from './strategyUtils';
 
 export const SNAPSHOT_FORMAT = 'werkudara-dashboard-snapshot';
 export const SNAPSHOT_VERSION = 1;
@@ -542,7 +543,7 @@ export function buildDashboardSnapshot({
     by_division: byDivision,
     by_priority: byPriority,
     by_focus_area: breakdown('focus_area', (plan) => plan.area_focus?.trim() || 'Unspecified'),
-    by_strategy: breakdown('strategy', (plan) => plan.goal_strategy?.trim() || 'Uncategorized'),
+    by_strategy: breakdown('strategy', buildStrategyLabeler(plans)),
     by_report_format: breakdown('report_format', (plan) => plan.report_format?.trim() || 'No Format'),
     by_pic: byPic,
     failure_reasons: failureReasons,

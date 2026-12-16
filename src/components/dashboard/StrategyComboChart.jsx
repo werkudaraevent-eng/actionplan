@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LabelList } from 'recharts';
 import { Target, Star, CheckCircle2, ChevronDown } from 'lucide-react';
 import { isVerifiedAchieved } from '../../utils/completionUtils';
+import { buildStrategyLabeler } from '../../utils/strategyUtils';
 
 // Sort dropdown for charts
 function SortDropdown({ value, onChange }) {
@@ -26,10 +27,11 @@ export default function StrategyComboChart({ plans, isCompletionView = true, sor
   const chartData = useMemo(() => {
     if (!plans || plans.length === 0) return [];
 
-    // Group by goal_strategy and calculate count + both metrics
+    // Group by goal_strategy (case/spacing-insensitive) and calculate count + both metrics
+    const strategyOf = buildStrategyLabeler(plans);
     const strategyMap = {};
     plans.forEach((plan) => {
-      const strategy = plan.goal_strategy?.trim() || 'Uncategorized';
+      const strategy = strategyOf(plan);
       if (!strategyMap[strategy]) {
         strategyMap[strategy] = { total: 0, achieved: 0, scores: [], submitted: 0 };
       }

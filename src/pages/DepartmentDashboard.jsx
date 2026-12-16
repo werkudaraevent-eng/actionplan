@@ -20,6 +20,7 @@ import DashboardExportButton from '../components/dashboard/DashboardExportButton
 import { getFailureReason } from '../utils/failureReasonUtils';
 import { Switch } from '../components/ui/switch';
 import { Label } from '../components/ui/label';
+import { buildStrategyLabeler } from '../utils/strategyUtils';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 
 // Sort months chronologically
@@ -589,25 +590,26 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
     // Use YTD-filtered plans for breakdown chart
     const plansToUse = isYTDMode ? ytdFilteredPlans : yearFilteredPlans;
 
+    const strategyOf = buildStrategyLabeler(plansToUse);
     plansToUse.forEach((plan) => {
       const addToDataMap = (key) => {
-        const shortName = key.length > 25 ? key.substring(0, 22) + '...' : key;
-        if (!dataMap[shortName]) {
-          dataMap[shortName] = { total: 0, achieved: 0, scores: [], fullName: key };
+        // Key by the full label: keying by the truncated name merged different entries
+        if (!dataMap[key]) {
+          dataMap[key] = { total: 0, achieved: 0, scores: [], fullName: key };
         }
-        dataMap[shortName].total++;
+        dataMap[key].total++;
         // Track achieved count for completion metric (verified achievements only)
         if (isVerifiedAchieved(plan)) {
-          dataMap[shortName].achieved++;
+          dataMap[key].achieved++;
         }
         // Track quality scores for graded items (score metric)
         if (plan.submission_status === 'submitted' && plan.quality_score != null) {
-          dataMap[shortName].scores.push(plan.quality_score);
+          dataMap[key].scores.push(plan.quality_score);
         }
       };
 
       if (breakdownMetric === 'goal_strategy') {
-        addToDataMap(plan.goal_strategy?.trim() || 'Uncategorized');
+        addToDataMap(strategyOf(plan));
       } else {
         // PIC view: flatten multi-PIC — credit ALL assigned PICs
         const picKeys = getPicKeysForAggregation(plan, picProfileMap);
@@ -615,8 +617,9 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
       }
     });
 
-    return Object.entries(dataMap)
-      .map(([name, s]) => {
+    return Object.values(dataMap)
+      .map((s) => {
+        const name = s.fullName.length > 25 ? s.fullName.substring(0, 22) + '...' : s.fullName;
         // Calculate rate based on selected metric
         let rate;
         if (chartMetric === 'score') {

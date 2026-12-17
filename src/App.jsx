@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { CompanyProvider, useCompanyContext } from './context/CompanyContext';
@@ -11,28 +11,57 @@ import LoadingScreen from './components/common/LoadingScreen';
 import Sidebar from './components/layout/Sidebar';
 import OnboardingTour from './components/onboarding/OnboardingTour';
 import { useOnboarding } from './hooks/useOnboarding';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminSettings from './pages/AdminSettings';
-import AdminPermissions from './pages/AdminPermissions';
 
-import ExecutiveActionCenter from './pages/ExecutiveActionCenter';
-import GlobalAuditLog from './pages/GlobalAuditLog';
-import UserManagement from './components/user/UserManagement';
-import CompanyActionPlans from './pages/CompanyActionPlans';
-import DepartmentDashboard from './pages/DepartmentDashboard';
-import DepartmentView from './pages/DepartmentView';
-import StaffWorkspace from './pages/StaffWorkspace';
-import UserProfile from './pages/UserProfile';
-import ChangelogPage from './pages/ChangelogPage';
-import UserGuidePage from './pages/UserGuidePage';
-import HoldingManagement from './pages/HoldingManagement';
-import BulkOperationsPage from './pages/BulkOperationsPage';
-import MonthlyExecutiveReport from './pages/MonthlyExecutiveReport';
-import SubmissionMatrix from './pages/SubmissionMatrix';
-import UsageAnalytics from './pages/UsageAnalytics';
 import { supabase } from './lib/supabase';
 import { trackEvent } from './utils/usageTracking';
 import { AlertCircle, LogOut, ShieldAlert, Wrench, Lock, FlaskConical, Info, AlertTriangle, AlertOctagon, X } from 'lucide-react';
+
+// Pages load on first visit, so staff do not download admin screens and chart/export libraries up front.
+// After a new deploy, a tab opened on the old version asks for page files that no longer exist.
+// Reload once to pick up the new version instead of showing a blank page.
+const RELOAD_FLAG = 'page-chunk-reload';
+function lazyPage(load) {
+  return lazy(() => load().then(
+    (mod) => {
+      sessionStorage.removeItem(RELOAD_FLAG);
+      return mod;
+    },
+    (err) => {
+      if (!sessionStorage.getItem(RELOAD_FLAG)) {
+        sessionStorage.setItem(RELOAD_FLAG, '1');
+        window.location.reload();
+        return new Promise(() => {});
+      }
+      throw err;
+    },
+  ));
+}
+const AdminDashboard = lazyPage(() => import('./pages/AdminDashboard'));
+const AdminSettings = lazyPage(() => import('./pages/AdminSettings'));
+const AdminPermissions = lazyPage(() => import('./pages/AdminPermissions'));
+const ExecutiveActionCenter = lazyPage(() => import('./pages/ExecutiveActionCenter'));
+const GlobalAuditLog = lazyPage(() => import('./pages/GlobalAuditLog'));
+const UserManagement = lazyPage(() => import('./components/user/UserManagement'));
+const CompanyActionPlans = lazyPage(() => import('./pages/CompanyActionPlans'));
+const DepartmentDashboard = lazyPage(() => import('./pages/DepartmentDashboard'));
+const DepartmentView = lazyPage(() => import('./pages/DepartmentView'));
+const StaffWorkspace = lazyPage(() => import('./pages/StaffWorkspace'));
+const UserProfile = lazyPage(() => import('./pages/UserProfile'));
+const ChangelogPage = lazyPage(() => import('./pages/ChangelogPage'));
+const UserGuidePage = lazyPage(() => import('./pages/UserGuidePage'));
+const HoldingManagement = lazyPage(() => import('./pages/HoldingManagement'));
+const BulkOperationsPage = lazyPage(() => import('./pages/BulkOperationsPage'));
+const MonthlyExecutiveReport = lazyPage(() => import('./pages/MonthlyExecutiveReport'));
+const SubmissionMatrix = lazyPage(() => import('./pages/SubmissionMatrix'));
+const UsageAnalytics = lazyPage(() => import('./pages/UsageAnalytics'));
+
+function PageLoading() {
+  return (
+    <div className="flex items-center justify-center py-24 text-sm text-gray-600" role="status">
+      Loading page...
+    </div>
+  );
+}
 
 // Simple string hash for announcement dismiss tracking
 function simpleHash(str) {
@@ -430,6 +459,7 @@ function AppRoutes() {
         <OnboardingTour steps={onboarding.steps} onFinish={onboarding.finish} onSkip={onboarding.skip} />
       )}
       <main className="flex-1 overflow-y-auto overflow-x-hidden">
+        <Suspense fallback={<PageLoading />}>
         <Routes>
           {/* Default redirect based on role */}
           <Route path="/" element={<DefaultRedirect />} />
@@ -547,6 +577,7 @@ function AppRoutes() {
           {/* Catch-all redirect */}
           <Route path="*" element={<DefaultRedirect />} />
         </Routes>
+        </Suspense>
       </main>
       </div>
     </div>

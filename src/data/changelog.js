@@ -13,6 +13,15 @@
 
 export const CHANGELOG = [
   {
+    version: '1.35.0',
+    date: '2026-12-17',
+    title: 'Faster First Load',
+    changes: [
+      { type: 'improvement', description: 'The app now downloads each page the first time you open it, instead of every page at once. Staff opening My Action Plans download about 1 MB of code instead of 3.4 MB, and chart, Excel, and PDF tools load only on the pages that use them' },
+      { type: 'improvement', description: 'If the app is updated while you have it open, the next page you open reloads once to pick up the new version instead of failing to load' },
+    ],
+  },
+  {
     version: '1.34.0',
     date: '2026-12-16',
     title: 'See What Needs Your Update First',

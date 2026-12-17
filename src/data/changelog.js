@@ -13,6 +13,21 @@
 
 export const CHANGELOG = [
   {
+    version: '1.36.0',
+    date: '2026-12-17',
+    title: 'A Sidebar That Works With Keyboard and New Tabs',
+    changes: [
+      { type: 'fix', description: 'The cover of the Monthly Executive Report is readable again. Its text was white on a white background, on screen and in the printed PDF' },
+      { type: 'improvement', description: 'Every menu item in the sidebar is now a real link: Ctrl or Cmd + click and middle click open it in a new tab, and screen readers announce which page is current' },
+      { type: 'improvement', description: 'Opening a department, switching department, or switching company happens straight away. The half-second wait and the "Department Selected" and "Workspace Switched" messages are gone' },
+      { type: 'improvement', description: 'An open department shows its two pages, Dashboard and Action Plans, above its divisions, and the page or division you are on is highlighted' },
+      { type: 'improvement', description: 'The account menu closes with Escape, can be used with the arrow keys, and returns focus to its button when it closes' },
+      { type: 'improvement', description: 'In the narrow sidebar, groups are separated by a visible line, each icon shows its name on hover and on keyboard focus, and Action Center shows a dot instead of a number that covered its icon' },
+      { type: 'improvement', description: 'Staff and leaders with one department see its name under the company name at the top of the sidebar' },
+      { type: 'improvement', description: 'The sidebar now always uses Werkudara blue. The Dark and Light sidebar themes are removed; the Light one did not have enough contrast to read' },
+    ],
+  },
+  {
     version: '1.35.0',
     date: '2026-12-17',
     title: 'Faster First Load',

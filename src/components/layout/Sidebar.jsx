@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, Inbox, History, Shield, Gavel, Crown, Globe, Loader2, ScrollText, Sun, Moon, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
+import * as Tooltip from '@radix-ui/react-tooltip';
+import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, History, Shield, Gavel, Crown, Globe, ScrollText, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useDepartmentContext } from '../../context/DepartmentContext';
 import { useCompanyContext } from '../../context/CompanyContext';
@@ -8,24 +10,85 @@ import { useDepartments } from '../../hooks/useDepartments';
 import { useDivisions } from '../../hooks/useDivisions';
 import { usePermission } from '../../hooks/usePermission';
 import { supabase } from '../../lib/supabase';
-import { useToast } from '../common/Toast';
 import { getLatestVersion } from '../../data/changelog';
-import { SIDEBAR_THEMES, SANDBOX_THEME, getSavedTheme, saveTheme, getSavedSidebarCollapsed, saveSidebarCollapsed } from '../../data/sidebarThemes';
+import { CORPORATE_THEME, SANDBOX_THEME, getSavedSidebarCollapsed, saveSidebarCollapsed } from '../../data/sidebarThemes';
 
 // A native <option> inherits its colour from the <select>, but the OS paints the open
-// list on its own background rather than the select's. Every sidebar theme sets pale
-// text for the closed control — blue-100, gray-300, amber-100 — so the options came out
-// nearly white on the white popup and only the highlighted row, which the OS repaints
-// with system colours, could be read.
+// list on its own background rather than the select's. The sidebar sets pale text for
+// the closed control, so the options came out nearly white on the white popup and only
+// the highlighted row, which the OS repaints with system colours, could be read.
 //
-// Pinning the list to dark-on-white keeps it legible under every theme and on both
-// platforms, instead of depending on whatever the popup happens to be drawn with.
+// Pinning the list to dark-on-white keeps it legible on both platforms, instead of
+// depending on whatever the popup happens to be drawn with.
 const OPTION_LIST_STYLES = '[&>option]:bg-white [&>option]:text-gray-900 [&>option:disabled]:text-gray-400';
+
+// In the icon rail a destination has no visible words, so its name has to appear on
+// hover and on keyboard focus alike. A `title` tooltip does neither reliably: it waits
+// a second and never shows for focus. Radix renders into a portal, so the nav's own
+// scroll container does not clip it either.
+function RailTip({ label, show, children }) {
+  if (!show) return children;
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content
+          side="right"
+          sideOffset={10}
+          className="z-[9999] rounded-md bg-gray-900 px-2.5 py-1.5 text-xs font-medium text-white shadow-lg"
+        >
+          {label}
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
+  );
+}
+
+// One destination in the menu. A real link, so it opens in a new tab with Ctrl/Cmd+click
+// or a middle click, shows its address on hover, and tells a screen reader which page
+// is current.
+function NavItem({ to, icon: Icon, label, active, collapsed, theme, tour, count = 0, countLabel, idleClass, activeClass, className = 'mb-1' }) {
+  const name = count > 0 ? `${label}, ${countLabel} waiting` : label;
+  return (
+    <RailTip label={name} show={collapsed}>
+      <Link
+        to={to}
+        data-tour={tour}
+        aria-current={active ? 'page' : undefined}
+        aria-label={collapsed ? name : undefined}
+        className={`relative w-full py-2.5 rounded-lg transition-colors flex items-center gap-2 ${collapsed ? 'justify-center px-0' : 'px-3'} ${className} ${active ? (activeClass || theme.navActive) : (idleClass || `${theme.navText} ${theme.navHover}`)}`}
+      >
+        <Icon className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+        {collapsed ? (
+          // No room for a number beside a 16px icon, so the rail marks that something
+          // is waiting and the tooltip and accessible name carry the count.
+          count > 0 && <span aria-hidden="true" className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-400" />
+        ) : (
+          <>
+            <span className="text-sm flex-1 min-w-0 truncate">{label}</span>
+            {count > 0 && (
+              <span className="bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
+                {countLabel}
+              </span>
+            )}
+          </>
+        )}
+      </Link>
+    </RailTip>
+  );
+}
+
+function GroupLabel({ collapsed, theme, children, className = '' }) {
+  if (collapsed) return <div className={`h-px my-3 mx-2 ${theme.rule}`} aria-hidden="true" />;
+  return <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2 ${className}`}>{children}</p>;
+}
+
+const MENU_ITEM = 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-200 outline-none cursor-pointer data-[highlighted]:bg-white/10 data-[highlighted]:text-white';
 
 export default function Sidebar() {
   const navigate = useNavigate();
   const location = useLocation();
-  const { profile, isAdmin, isHoldingAdmin, isExecutive, isStaff, isLeader, departmentCode, signOut } = useAuth();
+  const { profile, isAdmin, isHoldingAdmin, isExecutive, isStaff, departmentCode, signOut } = useAuth();
   const { currentDept, accessibleDepts, switchDept, hasMultipleDepts } = useDepartmentContext();
   const { can } = usePermission();
   const { companies, activeCompanyId, activeCompany, setActiveCompanyId, canSwitchCompany, isHoldingContext, isSandbox } = useCompanyContext();
@@ -57,16 +120,7 @@ export default function Sidebar() {
     });
   };
 
-  // Sidebar theme state
-  const [themeId, setThemeId] = useState(getSavedTheme);
-
-  // Resolve active theme: sandbox overrides user preference
-  const theme = isSandbox ? SANDBOX_THEME : (SIDEBAR_THEMES[themeId] || SIDEBAR_THEMES.corporate);
-
-  const handleThemeChange = (newThemeId) => {
-    setThemeId(newThemeId);
-    saveTheme(newThemeId);
-  };
+  const theme = isSandbox ? SANDBOX_THEME : CORPORATE_THEME;
 
   // Check if user has unread changelog entries
   const [hasNewChangelog, setHasNewChangelog] = useState(() => {
@@ -88,62 +142,20 @@ export default function Sidebar() {
   // Pending drop requests count (Admin + Executive)
   const [pendingDropCount, setPendingDropCount] = useState(0);
 
-  // Workspace switch transition
-  const [isSwitching, setIsSwitching] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
-  const { toast } = useToast();
 
+  // Switching company or department used to wait half a second behind a spinner and
+  // then announce itself in a toast. The page heading already says where you are, so
+  // both were only delay. The pages show their own loading state while data arrives.
   const handleWorkspaceSwitch = (newCompanyId) => {
-    if (isSwitching || newCompanyId === activeCompanyId) return;
-    const targetCompany = companies.find(c => c.id === newCompanyId);
-    setIsSwitching(true);
-    setTimeout(() => {
-      setActiveCompanyId(newCompanyId);
-      toast({
-        title: 'Workspace Switched',
-        description: `Now viewing ${targetCompany?.name || 'workspace'}.`,
-        variant: 'success'
-      });
-      setIsSwitching(false);
-    }, 500);
+    if (newCompanyId === activeCompanyId) return;
+    setActiveCompanyId(newCompanyId);
   };
-
-  // Department switch transition
-  const [isActivatingDeptCode, setIsActivatingDeptCode] = useState(null);
-
-  const handleDeptSwitch = (dept) => {
-    if (isActivatingDeptCode) return;
-    // If already on the same dept, do nothing
-    if (isActive(`/dept/${dept.code}`)) return;
-    setIsActivatingDeptCode(dept.code);
-    setTimeout(() => {
-      navigate(`/dept/${dept.code}/plans`);
-      toast({
-        title: 'Department Selected',
-        description: `Now viewing ${dept.name}.`,
-        variant: 'success'
-      });
-      setIsActivatingDeptCode(null);
-    }, 500);
-  };
-
-  // Department dropdown transition (Staff/Leader)
-  const [isSwitchingDept, setIsSwitchingDept] = useState(false);
 
   const handleDeptDropdownSwitch = (newCode, navigateTo) => {
-    if (isSwitchingDept || newCode === currentDept) return;
-    const targetDept = accessibleDepts.find(d => d.code === newCode);
-    setIsSwitchingDept(true);
-    setTimeout(() => {
-      switchDept(newCode);
-      navigate(navigateTo);
-      toast({
-        title: 'Department Switched',
-        description: `Now viewing ${targetDept?.name || newCode}.`,
-        variant: 'success'
-      });
-      setIsSwitchingDept(false);
-    }, 500);
+    if (newCode === currentDept) return;
+    switchDept(newCode);
+    navigate(navigateTo);
   };
 
   useEffect(() => {
@@ -234,36 +246,26 @@ export default function Sidebar() {
     return dept ? dept.name : departmentCode;
   };
 
-  // Check if current path matches
-  const isActive = (path) => {
-    if (path === '/dashboard') return location.pathname === '/dashboard';
-    if (path === '/plans') return location.pathname === '/plans';
-    if (path === '/users') return location.pathname === '/users';
-    if (path === '/settings') return location.pathname === '/settings';
-    if (path === '/divisions') return location.pathname === '/divisions';
-    if (path === '/permissions') return location.pathname === '/permissions';
-    if (path === '/profile') return location.pathname === '/profile';
-    if (path === '/changelog') return location.pathname === '/changelog';
-    if (path === '/workspace') return location.pathname === '/workspace';
-    if (path === '/action-center') return location.pathname === '/action-center';
-    if (path === '/audit-log') return location.pathname === '/audit-log';
-    if (path === '/bulk-operations') return location.pathname === '/bulk-operations';
-    if (path === '/reports/monthly-executive') return location.pathname === '/reports/monthly-executive';
-    if (path === '/reports/submission-matrix') return location.pathname === '/reports/submission-matrix';
-    if (path === '/reports/usage-analytics') return location.pathname === '/reports/usage-analytics';
-    if (path === '/holding') return location.pathname === '/holding';
-    // Department routes
-    if (path.startsWith('/dept/')) {
-      return location.pathname === path || location.pathname.startsWith(path + '/');
-    }
-    return location.pathname === path;
-  };
+  const isActive = (path) => location.pathname === path;
+  const isInDept = (code) => location.pathname.startsWith(`/dept/${code}/`);
+  const activeDivision = new URLSearchParams(location.search).get('division');
 
   const actionCenterCount = pendingDropCount + (isAdmin ? pendingCount : 0);
   const actionCenterCountLabel = actionCenterCount > 99 ? '99+' : actionCenterCount;
 
+  // Staff and leaders with one department used to see its name as loose text under the
+  // menu, where it looked like a link and was not one. It belongs with the company name.
+  const showOwnDeptInHeader = !isAdmin && !isExecutive && !hasMultipleDepts && !!departmentCode;
+  const headerSubtitle = isSandbox ? 'Sandbox Environment' : showOwnDeptInHeader ? getUserDeptName() : 'Action Plan Tracker';
+
+  const navProps = { collapsed, theme };
+  const userName = profile?.full_name || 'Account';
+  const roleLabel = isHoldingAdmin ? 'Holding Admin' : isAdmin ? 'Administrator' : isExecutive ? 'Executive' : isStaff ? 'Staff' : 'Leader';
+  const userMenuName = `${userName}, account menu${hasNewChangelog ? ', new updates in changelog' : ''}`;
+
   return (
-    <div className={`${collapsed ? 'w-16 min-w-16' : 'w-64 min-w-64'} flex-shrink-0 ${theme.container} h-full flex flex-col relative z-40 transition-[width] duration-200`}>
+    <Tooltip.Provider delayDuration={150}>
+    <aside aria-label="Sidebar" className={`${collapsed ? 'w-16 min-w-16' : 'w-64 min-w-64'} flex-shrink-0 ${theme.container} h-full flex flex-col relative z-40 transition-[width] duration-200`}>
       {/* Header — Dynamic Tenant Branding */}
       <div className={`${collapsed ? 'p-2' : 'p-4'} border-b ${theme.headerBorder} flex-shrink-0`}>
         <div className={`flex items-center ${collapsed ? 'flex-col gap-2' : 'gap-3'}`}>
@@ -288,181 +290,97 @@ export default function Sidebar() {
           </div>
           {!collapsed && (
             <div className="min-w-0 flex-1">
-              <h1 className={`${theme.textPrimary} font-bold text-sm truncate`} title={activeCompany?.name || 'Werkudara Group'}>
+              <p className={`${theme.textPrimary} font-bold text-sm truncate`} title={activeCompany?.name || 'Werkudara Group'}>
                 {activeCompany?.name || 'Werkudara Group'}
-              </h1>
-              <p className={`${theme.textSecondary} text-xs`}>
-                {isSandbox ? 'Sandbox Environment' : 'Action Plan Tracker'}
+              </p>
+              <p className={`${theme.textSecondary} text-xs truncate`} title={headerSubtitle}>
+                {headerSubtitle}
               </p>
             </div>
           )}
 
           {/* Stays reachable in both states: beside the name when open, under the mark
               when railed, since a rail has no room for anything on the same line. */}
-          <button
-            type="button"
-            onClick={toggleCollapsed}
-            title={collapsed ? 'Perlebar sidebar' : 'Persempit sidebar'}
-            aria-label={collapsed ? 'Perlebar sidebar' : 'Persempit sidebar'}
-            aria-expanded={!collapsed}
-            className={`flex-shrink-0 p-1.5 rounded-lg transition-colors ${theme.navText} ${theme.navHover}`}
-          >
-            {collapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
-          </button>
+          <RailTip label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} show>
+            <button
+              type="button"
+              onClick={toggleCollapsed}
+              aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+              aria-expanded={!collapsed}
+              className={`flex-shrink-0 p-1.5 rounded-lg transition-colors ${theme.navText} ${theme.navHover}`}
+            >
+              {collapsed ? <PanelLeftOpen className="w-4 h-4" aria-hidden="true" /> : <PanelLeftClose className="w-4 h-4" aria-hidden="true" />}
+            </button>
+          </RailTip>
         </div>
       </div>
 
       {/* Company Switcher — visible only to holding_admin with multiple companies */}
       {canSwitchCompany && !collapsed && (
-        <div className="px-3 pb-3 flex-shrink-0">
-          <div className={`${theme.id === 'light' ? 'bg-brand/10 border-brand/20' : 'bg-gradient-to-r from-amber-600/20 to-amber-500/10 border-amber-500/30'} border rounded-lg p-2.5`}>
-            <label className={`${theme.id === 'light' ? 'text-brand' : 'text-amber-300'} text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5 mb-1.5`}>
+        <div className="px-3 pb-3 pt-3 flex-shrink-0">
+          <div className="bg-gradient-to-r from-amber-600/20 to-amber-500/10 border-amber-500/30 border rounded-lg p-2.5">
+            <label htmlFor="company-switcher" className="text-amber-300 text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5 mb-1.5">
               {isHoldingContext ? (
                 <>
-                  <Globe className="w-3 h-3" />
+                  <Globe className="w-3 h-3" aria-hidden="true" />
                   Active Context: Holding
                 </>
               ) : (
                 <>
-                  <Building2 className="w-3 h-3" />
+                  <Building2 className="w-3 h-3" aria-hidden="true" />
                   Active Subsidiary
                 </>
               )}
             </label>
-            <div className="relative">
-              {isSwitching && (
-                <div className="absolute right-2 top-1/2 -translate-y-1/2 z-10">
-                  <Loader2 className={`w-4 h-4 ${theme.id === 'light' ? 'text-brand' : 'text-amber-400'} animate-spin`} />
-                </div>
+            <select
+              id="company-switcher"
+              value={activeCompanyId || ''}
+              onChange={(e) => handleWorkspaceSwitch(e.target.value)}
+              className={`w-full max-w-full ${theme.selectBg} ${theme.selectText} ${OPTION_LIST_STYLES} text-sm rounded-md px-2.5 py-1.5 border border-amber-500/40 focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50 outline-none appearance-none cursor-pointer transition-all hover:opacity-90 overflow-hidden text-ellipsis`}
+              style={{ backgroundImage: `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23fbbf24' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: 'right 0.5rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.25rem' }}
+            >
+              {/* Holding entity at the top */}
+              {companies.filter(c => c.name === 'Werkudara Group').map(c => (
+                <option key={c.id} value={c.id}>
+                  Group Overview
+                </option>
+              ))}
+              {/* Separator */}
+              {companies.some(c => c.name === 'Werkudara Group') && companies.some(c => c.name !== 'Werkudara Group') && (
+                <option disabled>{'\u2500\u2500 Subsidiaries \u2500\u2500'}</option>
               )}
-              <select
-                id="company-switcher"
-                value={activeCompanyId || ''}
-                onChange={(e) => handleWorkspaceSwitch(e.target.value)}
-                disabled={isSwitching}
-                className={`w-full max-w-full ${theme.selectBg} ${theme.selectText} ${OPTION_LIST_STYLES} text-sm rounded-md px-2.5 py-1.5 border ${theme.id === 'light' ? 'border-brand/30 focus:border-brand focus:ring-1 focus:ring-brand/30' : 'border-amber-500/40 focus:border-amber-400 focus:ring-1 focus:ring-amber-400/50'} outline-none appearance-none cursor-pointer transition-all hover:opacity-90 overflow-hidden text-ellipsis ${isSwitching ? 'opacity-60 pointer-events-none' : ''}`}
-                style={{ backgroundImage: isSwitching ? 'none' : `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='${theme.id === 'light' ? '%2302378D' : '%23fbbf24'}' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`, backgroundPosition: 'right 0.5rem center', backgroundRepeat: 'no-repeat', backgroundSize: '1.25rem' }}
-              >
-                {/* Holding entity at the top */}
-                {companies.filter(c => c.name === 'Werkudara Group').map(c => (
-                  <option key={c.id} value={c.id}>
-                    Group Overview
-                  </option>
-                ))}
-                {/* Separator */}
-                {companies.some(c => c.name === 'Werkudara Group') && companies.some(c => c.name !== 'Werkudara Group') && (
-                  <option disabled>{'\u2500\u2500 Subsidiaries \u2500\u2500'}</option>
-                )}
-                {/* Operational subsidiaries */}
-                {companies.filter(c => c.name !== 'Werkudara Group').map(c => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+              {/* Operational subsidiaries */}
+              {companies.filter(c => c.name !== 'Werkudara Group').map(c => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       )}
 
       {/* Navigation - Scrollable with thin scrollbar on hover */}
-      <nav className={`flex-1 overflow-y-auto scrollbar-hover ${collapsed ? 'p-2 [&_button]:justify-center [&_button]:px-0' : 'p-3'}`}>
+      <nav aria-label="Main" className={`flex-1 overflow-y-auto scrollbar-hover ${collapsed ? 'p-2' : 'p-3'}`}>
         {isAdmin || isExecutive ? (
           <>
             {/* ADMIN/EXECUTIVE VIEW: Full menu (read-only for Executive) */}
-            {collapsed
-              ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-              : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2`}>Overview</p>}
-            <button
-              title={collapsed ? 'Company Dashboard' : undefined}
-              data-tour="nav-dashboard"
-              onClick={() => navigate('/dashboard')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/dashboard') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Company Dashboard</span>}
-            </button>
+            <GroupLabel {...navProps}>Overview</GroupLabel>
+            <NavItem {...navProps} to="/dashboard" icon={LayoutDashboard} label="Company Dashboard" tour="nav-dashboard" active={isActive('/dashboard')} />
+            <NavItem {...navProps} to="/plans" icon={ListChecks} label="All Action Plans" tour="nav-plans" active={isActive('/plans')} />
+            <NavItem {...navProps} to="/action-center" icon={Gavel} label="Action Center" tour="nav-action-center" active={isActive('/action-center')} count={actionCenterCount} countLabel={actionCenterCountLabel} />
+            <NavItem {...navProps} to="/reports/monthly-executive" icon={Presentation} label="Executive Report" active={isActive('/reports/monthly-executive')} />
+            <NavItem {...navProps} to="/reports/submission-matrix" icon={CalendarCheck} label="Submission Matrix" active={isActive('/reports/submission-matrix')} />
+            <NavItem {...navProps} to="/reports/usage-analytics" icon={Activity} label="Usage Analytics" active={isActive('/reports/usage-analytics')} className="mb-3" />
 
-            <button
-              title={collapsed ? 'All Action Plans' : undefined}
-              data-tour="nav-plans"
-              onClick={() => navigate('/plans')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/plans') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <ListChecks className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">All Action Plans</span>}
-            </button>
-
-            <button
-              title={collapsed ? (actionCenterCount > 0 ? `Action Center (${actionCenterCountLabel})` : 'Action Center') : undefined}
-              data-tour="nav-action-center"
-              onClick={() => navigate('/action-center')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/action-center') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              {/* In the rail there is no room beside the icon, so the count hangs off the
-                  icon's corner — anchored to the icon, not the button, so "99+" grows away
-                  from the glyph instead of across it. */}
-              <span className="relative flex">
-                <Gavel className="w-4 h-4" />
-                {collapsed && actionCenterCount > 0 && (
-                  <span className="absolute -top-2 left-2.5 bg-red-600 text-white text-xs font-bold leading-4 px-1 rounded-full min-w-[16px] text-center">
-                    {actionCenterCountLabel}
-                  </span>
-                )}
-              </span>
-              {!collapsed && <span className="text-sm flex-1">Action Center</span>}
-              {!collapsed && actionCenterCount > 0 && (
-                <span className="bg-red-600 text-white text-xs font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">
-                  {actionCenterCountLabel}
-                </span>
-              )}
-            </button>
-
-            <button
-              title={collapsed ? 'Executive Report' : undefined}
-              onClick={() => navigate('/reports/monthly-executive')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/reports/monthly-executive') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <Presentation className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Executive Report</span>}
-            </button>
-
-            <button
-              title={collapsed ? 'Submission Matrix' : undefined}
-              onClick={() => navigate('/reports/submission-matrix')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/reports/submission-matrix') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <CalendarCheck className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Submission Matrix</span>}
-            </button>
-
-            <button
-              title={collapsed ? 'Usage Analytics' : undefined}
-              onClick={() => navigate('/reports/usage-analytics')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-3 ${isActive('/reports/usage-analytics') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <Activity className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Usage Analytics</span>}
-            </button>
-
-            {collapsed
-
-              ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-
-              : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2`}>Departments</p>}
+            <GroupLabel {...navProps}>Departments</GroupLabel>
             <div className="space-y-1">
               {/* Three of these four branches are a sentence and nothing else, which a
                   64px rail cannot show. Only the list of departments survives collapsing. */}
               {(isHoldingContext || deptLoading || departments.length === 0) && collapsed ? null
                 : isHoldingContext ? (
-                <div className={`flex items-center gap-2 px-3 py-2 ${theme.textSecondary} opacity-80 text-xs`}>
-                  <Globe className="w-3 h-3 text-amber-400/70 flex-shrink-0" />
+                <div className={`flex items-center gap-2 px-3 py-2 ${theme.textSecondary} text-xs`}>
+                  <Globe className="w-3 h-3 text-amber-400 flex-shrink-0" aria-hidden="true" />
                   <span>Select a subsidiary to view departments</span>
                 </div>
               ) : deptLoading ? (
@@ -470,106 +388,80 @@ export default function Sidebar() {
               ) : departments.length === 0 ? (
                 <div className={`px-3 py-2 ${theme.textMuted} text-sm`}>No departments found</div>
               ) : (
-                <div className={`space-y-1 transition-opacity ${isActivatingDeptCode ? 'pointer-events-none' : ''}`}>
+                <ul className="space-y-1">
                   {departments.map((dept) => {
-                    const isDeptActive = isActive(`/dept/${dept.code}`);
-                    const isDeptLoading = isActivatingDeptCode === dept.code;
+                    const inDept = isInDept(dept.code);
+                    const dashboardPath = `/dept/${dept.code}/dashboard`;
+                    const plansPath = `/dept/${dept.code}/plans`;
                     const deptDivisions = divisionsByDept.get(dept.code) || [];
+                    const subLink = (active) => `w-full min-w-0 px-2 py-1.5 rounded-md transition-colors flex items-center gap-2 text-xs ${active ? 'bg-white/15 text-white font-semibold' : `${theme.navText} ${theme.navHover}`}`;
                     return (
-                      <div key={dept.code}>
-                        <button
-                          onClick={() => handleDeptSwitch(dept)}
-                          className={`w-full min-w-0 text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 ${isDeptLoading
-                            ? `${theme.navActive} opacity-70`
-                            : isDeptActive ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                            }`}
-                        >
-                          <span title={collapsed ? dept.name : undefined} className={`flex-shrink-0 text-center font-mono text-sm ${theme.badgeBg} rounded px-1.5 py-0.5 whitespace-nowrap`}>
-                            {isDeptLoading ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin mx-auto" />
-                            ) : dept.code}
-                          </span>
-                          {!collapsed && <span className="text-sm truncate min-w-0" title={dept.name}>{dept.name}</span>}
-                        </button>
+                      <li key={dept.code}>
+                        <RailTip label={dept.name} show={collapsed}>
+                          <Link
+                            to={plansPath}
+                            aria-current={inDept ? 'true' : undefined}
+                            aria-label={collapsed ? dept.name : undefined}
+                            className={`w-full min-w-0 py-2.5 rounded-lg transition-colors flex items-center gap-2 ${collapsed ? 'justify-center px-0' : 'px-3'} ${inDept ? theme.navActive : `${theme.navText} ${theme.navHover}`}`}
+                          >
+                            <span aria-hidden={collapsed ? 'true' : undefined} className={`flex-shrink-0 text-center font-mono text-sm ${theme.badgeBg} rounded px-1.5 py-0.5 whitespace-nowrap`}>
+                              {dept.code}
+                            </span>
+                            {!collapsed && <span className="text-sm truncate min-w-0" title={dept.name}>{dept.name}</span>}
+                          </Link>
+                        </RailTip>
 
-                        {/* Divisions of the department currently in view. Collapsed for the
-                            rest, so a company with many divisions keeps a readable sidebar. */}
-                        {!collapsed && isDeptActive && deptDivisions.length > 0 && (
-                          <div className="ml-4 pl-3 border-l border-white/15 space-y-0.5 mt-0.5 mb-1">
-                            {deptDivisions.map((division) => (
-                              <button
-                                key={division.id}
-                                onClick={() => navigate(`/dept/${dept.code}/dashboard?division=${division.id}`)}
-                                className={`w-full min-w-0 text-left px-2 py-1.5 rounded-md transition-all flex items-center gap-2 ${theme.navText} ${theme.navHover}`}
-                                title={division.name}
-                              >
-                                <Network className="w-3 h-3 flex-shrink-0 opacity-60" />
-                                <span className="font-mono text-xs flex-shrink-0">{division.code}</span>
-                                <span className="text-xs truncate min-w-0 opacity-70">{division.name}</span>
-                              </button>
-                            ))}
-                          </div>
+                        {/* The department in view opens up into its two pages and its
+                            divisions. The rest stay closed so a long list stays readable. */}
+                        {!collapsed && inDept && (
+                          <ul className="ml-4 pl-3 border-l border-white/15 space-y-0.5 mt-0.5 mb-1">
+                            <li>
+                              <Link to={dashboardPath} aria-current={isActive(dashboardPath) && !activeDivision ? 'page' : undefined} className={subLink(isActive(dashboardPath) && !activeDivision)}>
+                                <LayoutDashboard className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
+                                <span>Dashboard</span>
+                              </Link>
+                            </li>
+                            <li>
+                              <Link to={plansPath} aria-current={isActive(plansPath) ? 'page' : undefined} className={subLink(isActive(plansPath))}>
+                                <Table className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
+                                <span>Action Plans</span>
+                              </Link>
+                            </li>
+                            {deptDivisions.map((division) => {
+                              const active = isActive(dashboardPath) && activeDivision === String(division.id);
+                              return (
+                                <li key={division.id}>
+                                  <Link
+                                    to={`${dashboardPath}?division=${division.id}`}
+                                    aria-current={active ? 'page' : undefined}
+                                    className={subLink(active)}
+                                    title={division.name}
+                                  >
+                                    <Network className="w-3 h-3 flex-shrink-0" aria-hidden="true" />
+                                    <span className="font-mono flex-shrink-0">{division.code}</span>
+                                    <span className="truncate min-w-0">{division.name}</span>
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
                         )}
-                      </div>
+                      </li>
                     );
                   })}
-                </div>
+                </ul>
               )}
             </div>
 
             {/* System menu - Admin always sees full menu, others see based on permissions */}
             {isAdmin && (
               <>
-                {collapsed
-                  ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-                  : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 mt-4 px-2`}>System</p>}
-                <button
-                  title={collapsed ? 'Team Management' : undefined}
-                  data-tour="nav-users"
-                  onClick={() => navigate('/users')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/users') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <Users className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Team Management</span>}
-                </button>
-                <button
-                  title={collapsed ? 'Activity Log' : undefined}
-                  onClick={() => navigate('/audit-log')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/audit-log') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <History className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Activity Log</span>}
-                </button>
-                <button
-                  title={collapsed ? 'Bulk Operations' : undefined}
-                  onClick={() => navigate('/bulk-operations')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/bulk-operations') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <Layers className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Bulk Operations</span>}
-                </button>
-                <button
-                  title={collapsed ? 'Access Control' : undefined}
-                  onClick={() => navigate('/permissions')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/permissions') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <Shield className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Access Control</span>}
-                </button>
-                <button
-                  title={collapsed ? 'Admin Settings' : undefined}
-                  data-tour="nav-settings"
-                  onClick={() => navigate('/settings')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/settings') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <Settings className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Admin Settings</span>}
-                </button>
+                <GroupLabel {...navProps} className="mt-4">System</GroupLabel>
+                <NavItem {...navProps} to="/users" icon={Users} label="Team Management" tour="nav-users" active={isActive('/users')} />
+                <NavItem {...navProps} to="/audit-log" icon={History} label="Activity Log" active={isActive('/audit-log')} />
+                <NavItem {...navProps} to="/bulk-operations" icon={Layers} label="Bulk Operations" active={isActive('/bulk-operations')} />
+                <NavItem {...navProps} to="/permissions" icon={Shield} label="Access Control" active={isActive('/permissions')} />
+                <NavItem {...navProps} to="/settings" icon={Settings} label="Admin Settings" tour="nav-settings" active={isActive('/settings')} />
               </>
             )}
 
@@ -577,116 +469,44 @@ export default function Sidebar() {
             {isHoldingAdmin && (
               <>
                 {collapsed
-                  ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-                  : <p className={`${theme.id === 'light' ? 'text-brand' : 'text-amber-400'} text-xs uppercase tracking-wider mb-2 mt-4 px-2`}>Holding Admin</p>}
-                <button
-                  title={collapsed ? 'Manage Subsidiaries' : undefined}
-                  onClick={() => navigate('/holding')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 ${isActive('/holding') ? (theme.id === 'light' ? 'bg-brand text-white' : 'bg-amber-600/80 text-white') : (theme.id === 'light' ? 'text-gray-700 hover:bg-black/5' : 'text-amber-200 hover:bg-amber-700/30')
-                    }`}
-                >
-                  <Crown className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Manage Subsidiaries</span>}
-                </button>
+                  ? <div className={`h-px my-3 mx-2 ${theme.rule}`} aria-hidden="true" />
+                  : <p className="text-amber-400 text-xs uppercase tracking-wider mb-2 mt-4 px-2">Holding Admin</p>}
+                <NavItem
+                  {...navProps}
+                  to="/holding"
+                  icon={Crown}
+                  label="Manage Subsidiaries"
+                  active={isActive('/holding')}
+                  activeClass="bg-amber-600/80 text-white"
+                  idleClass="text-amber-200 hover:bg-amber-700/30"
+                  className=""
+                />
               </>
             )}
 
             {/* Team Management for non-admin users with permission */}
             {!isAdmin && can('user', 'view') && (
               <>
-                {collapsed
-                  ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-                  : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 mt-4 px-2`}>System</p>}
-                <button
-                  title={collapsed ? 'Team Management' : undefined}
-                  onClick={() => navigate('/users')}
-                  className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/users') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                    }`}
-                >
-                  <Users className="w-4 h-4" />
-                  {!collapsed && <span className="text-sm">Team Management</span>}
-                </button>
+                <GroupLabel {...navProps} className="mt-4">System</GroupLabel>
+                <NavItem {...navProps} to="/users" icon={Users} label="Team Management" active={isActive('/users')} />
               </>
-            )}
-          </>
-        ) : isStaff ? (
-          <>
-            {/* STAFF VIEW: My Tasks + Department Overview */}
-            {collapsed
-              ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-              : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2`}>My Workspace</p>}
-
-            {/* Department Switcher - Show if staff has multiple departments */}
-            {hasMultipleDepts && !collapsed && (
-              <div className="mb-3 px-2">
-                <label className={`block ${theme.textSecondary} text-xs mb-1`}>Department</label>
-                <div className="relative">
-                  <select
-                    value={currentDept}
-                    onChange={(e) => handleDeptDropdownSwitch(e.target.value, '/workspace')}
-                    disabled={isSwitchingDept}
-                    className={`w-full px-3 py-2 pr-8 ${theme.selectBg} border ${theme.selectBorder} rounded-lg ${theme.selectText} ${OPTION_LIST_STYLES} text-sm appearance-none cursor-pointer ${theme.navHover} transition-colors focus:outline-none focus:ring-2 focus:ring-white/20 ${isSwitchingDept ? 'opacity-60 pointer-events-none' : ''}`}
-                  >
-                    {accessibleDepts.map((dept) => (
-                      <option key={dept.code} value={dept.code}>
-                        {dept.code} - {dept.name}
-                      </option>
-                    ))}
-                  </select>
-                  {isSwitchingDept ? (
-                    <Loader2 className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} animate-spin`} />
-                  ) : (
-                    <ChevronDown className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} pointer-events-none`} />
-                  )}
-                </div>
-              </div>
-            )}
-
-            <button
-              title={collapsed ? 'My Action Plans' : undefined}
-              data-tour="nav-workspace"
-              onClick={() => navigate('/workspace')}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive('/workspace') ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <ClipboardList className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">My Action Plans</span>}
-            </button>
-
-            {/* Allow staff to view department dashboard */}
-            <button
-              title={collapsed ? 'Team Overview' : undefined}
-              onClick={() => navigate(`/dept/${currentDept}/dashboard`)}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 ${isActive(`/dept/${currentDept}/dashboard`) ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Team Overview</span>}
-            </button>
-
-            {!hasMultipleDepts && (
-              <p className={`${theme.textSecondary} text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
-                {getUserDeptName()}
-              </p>
             )}
           </>
         ) : (
           <>
-            {/* LEADER VIEW: Dashboard + Manage */}
-            {collapsed
-              ? <div className={`h-px my-3 mx-2 ${theme.divider}`} aria-hidden="true" />
-              : <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2`}>My Workspace</p>}
+            {/* STAFF and LEADER VIEW */}
+            <GroupLabel {...navProps}>My Workspace</GroupLabel>
 
-            {/* Department Switcher - Show if leader has multiple departments */}
+            {/* Department Switcher - Show if the user has multiple departments */}
             {hasMultipleDepts && !collapsed && (
               <div className="mb-3 px-2">
-                <label className={`block ${theme.textSecondary} text-xs mb-1`}>Department</label>
+                <label htmlFor="sidebar-dept-switcher" className={`block ${theme.textSecondary} text-xs mb-1`}>Department</label>
                 <div className="relative">
                   <select
+                    id="sidebar-dept-switcher"
                     value={currentDept}
-                    onChange={(e) => handleDeptDropdownSwitch(e.target.value, `/dept/${e.target.value}/dashboard`)}
-                    disabled={isSwitchingDept}
-                    className={`w-full px-3 py-2 pr-8 ${theme.selectBg} border ${theme.selectBorder} rounded-lg ${theme.selectText} ${OPTION_LIST_STYLES} text-sm appearance-none cursor-pointer ${theme.navHover} transition-colors focus:outline-none focus:ring-2 focus:ring-white/20 ${isSwitchingDept ? 'opacity-60 pointer-events-none' : ''}`}
+                    onChange={(e) => handleDeptDropdownSwitch(e.target.value, isStaff ? '/workspace' : `/dept/${e.target.value}/dashboard`)}
+                    className={`w-full px-3 py-2 pr-8 ${theme.selectBg} border ${theme.selectBorder} rounded-lg ${theme.selectText} ${OPTION_LIST_STYLES} text-sm appearance-none cursor-pointer ${theme.navHover} transition-colors focus:outline-none focus:ring-2 focus:ring-white/20`}
                   >
                     {accessibleDepts.map((dept) => (
                       <option key={dept.code} value={dept.code}>
@@ -694,139 +514,103 @@ export default function Sidebar() {
                       </option>
                     ))}
                   </select>
-                  {isSwitchingDept ? (
-                    <Loader2 className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} animate-spin`} />
-                  ) : (
-                    <ChevronDown className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} pointer-events-none`} />
-                  )}
+                  <ChevronDown className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} pointer-events-none`} aria-hidden="true" />
                 </div>
               </div>
             )}
 
-            {/* Dashboard Link */}
-            <button
-              title={collapsed ? 'Dashboard' : undefined}
-              data-tour="nav-dashboard"
-              onClick={() => navigate(`/dept/${currentDept}/dashboard`)}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 mb-1 ${isActive(`/dept/${currentDept}/dashboard`) ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <LayoutDashboard className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Dashboard</span>}
-            </button>
-
-            {/* Manage Action Plans Link */}
-            <button
-              title={collapsed ? 'Manage Action Plans' : undefined}
-              data-tour="nav-plans"
-              onClick={() => navigate(`/dept/${currentDept}/plans`)}
-              className={`w-full text-left px-3 py-2.5 rounded-lg transition-all flex items-center gap-2 ${isActive(`/dept/${currentDept}/plans`) ? theme.navActive : `${theme.navText} ${theme.navHover}`
-                }`}
-            >
-              <Table className="w-4 h-4" />
-              {!collapsed && <span className="text-sm">Manage Action Plans</span>}
-            </button>
-
-            {!hasMultipleDepts && (
-              <p className={`${theme.textSecondary} text-xs mt-3 px-2 truncate`} title={getUserDeptName()}>
-                {getUserDeptName()}
-              </p>
+            {isStaff ? (
+              <>
+                <NavItem {...navProps} to="/workspace" icon={ClipboardList} label="My Action Plans" tour="nav-workspace" active={isActive('/workspace')} />
+                {/* Allow staff to view department dashboard */}
+                <NavItem {...navProps} to={`/dept/${currentDept}/dashboard`} icon={LayoutDashboard} label="Team Overview" active={isActive(`/dept/${currentDept}/dashboard`)} className="" />
+              </>
+            ) : (
+              <>
+                <NavItem {...navProps} to={`/dept/${currentDept}/dashboard`} icon={LayoutDashboard} label="Dashboard" tour="nav-dashboard" active={isActive(`/dept/${currentDept}/dashboard`)} />
+                <NavItem {...navProps} to={`/dept/${currentDept}/plans`} icon={Table} label="Manage Action Plans" tour="nav-plans" active={isActive(`/dept/${currentDept}/plans`)} className="" />
+              </>
             )}
           </>
         )}
       </nav>
 
-      {/* Footer — User menu with dropdown */}
+      {/* Footer — account menu. Radix gives it Escape to close, focus moved into the
+          list and back to the button, arrow keys, and the ARIA a menu button needs. */}
       <div className={`${collapsed ? 'p-2' : 'p-3'} border-t ${theme.divider} flex-shrink-0 relative`}>
-        <button
-          data-tour="profile-menu"
-          onClick={() => setShowUserMenu(!showUserMenu)}
-          title={collapsed ? profile?.full_name : undefined}
-          className={`w-full flex items-center rounded-lg transition-all ${collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-2'} ${theme.navText} ${theme.navHover}`}
-        >
-          <div className={`w-7 h-7 flex-shrink-0 rounded-full flex items-center justify-center text-white font-semibold text-xs overflow-hidden ${isHoldingAdmin && !profile?.avatar_url ? 'bg-gradient-to-br from-amber-400 to-amber-600' : `bg-gradient-to-br ${theme.logoFallbackFrom} ${theme.logoFallbackTo}`}`}>
-            {profile?.avatar_url ? (
-              <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
-            ) : (
-              <span>{isHoldingAdmin ? <Crown className="w-3.5 h-3.5" /> : (profile?.full_name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '?')}</span>
-            )}
-          </div>
-          {!collapsed && (
-            <>
-              <div className="min-w-0 flex-1 text-left">
-                <p className={`${theme.textPrimary} font-medium text-sm truncate leading-tight`}>{profile?.full_name}</p>
-                <p className={`${theme.textSecondary} text-xs truncate leading-tight`}>
-                  {isHoldingAdmin ? 'Holding Admin' : isAdmin ? 'Administrator' : isExecutive ? 'Executive' : isStaff ? `Staff` : `Leader`}
-                </p>
-              </div>
-              <ChevronDown className={`w-3.5 h-3.5 ${theme.textSecondary} transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
-            </>
-          )}
-          {hasNewChangelog && (
-            <span className="absolute top-2 right-3 w-2 h-2 bg-emerald-400 rounded-full" />
-          )}
-        </button>
+        <DropdownMenu.Root open={showUserMenu} onOpenChange={setShowUserMenu} modal={false}>
+          <RailTip label={userMenuName} show={collapsed && !showUserMenu}>
+            <DropdownMenu.Trigger asChild>
+              <button
+                type="button"
+                data-tour="profile-menu"
+                aria-label={collapsed ? userMenuName : undefined}
+                className={`relative w-full flex items-center rounded-lg transition-colors ${collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-2'} ${theme.navText} ${theme.navHover}`}
+              >
+                <div aria-hidden="true" className={`w-7 h-7 flex-shrink-0 rounded-full flex items-center justify-center text-white font-semibold text-xs overflow-hidden ${isHoldingAdmin && !profile?.avatar_url ? 'bg-gradient-to-br from-amber-400 to-amber-600' : `bg-gradient-to-br ${theme.logoFallbackFrom} ${theme.logoFallbackTo}`}`}>
+                  {profile?.avatar_url ? (
+                    <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
+                  ) : (
+                    <span>{isHoldingAdmin ? <Crown className="w-3.5 h-3.5" /> : (profile?.full_name?.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '?')}</span>
+                  )}
+                </div>
+                {!collapsed && (
+                  <>
+                    <div className="min-w-0 flex-1 text-left">
+                      <p className={`${theme.textPrimary} font-medium text-sm truncate leading-tight`}>{userName}</p>
+                      <p className={`${theme.textSecondary} text-xs truncate leading-tight`}>{roleLabel}</p>
+                    </div>
+                    <ChevronDown aria-hidden="true" className={`w-3.5 h-3.5 ${theme.textSecondary} transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
+                    {hasNewChangelog && <span className="sr-only">New updates in changelog</span>}
+                  </>
+                )}
+                {hasNewChangelog && (
+                  <span aria-hidden="true" className={`absolute w-2 h-2 bg-emerald-400 rounded-full ${collapsed ? 'top-1.5 right-2' : 'top-2 right-3'}`} />
+                )}
+              </button>
+            </DropdownMenu.Trigger>
+          </RailTip>
 
-        {/* Dropdown menu */}
-        {showUserMenu && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setShowUserMenu(false)} />
-            <div className={`absolute bottom-full mb-2 ${collapsed ? 'left-2 w-56' : 'left-3 right-3'} ${theme.id === 'light' ? 'bg-white border-gray-200' : 'bg-gray-900 border-gray-700'} border rounded-xl shadow-xl z-50 overflow-hidden`}>
-              <div className="p-1">
-                <button
-                  onClick={() => { navigate('/profile'); setShowUserMenu(false); }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${theme.id === 'light' ? 'text-gray-700 hover:bg-gray-100' : 'text-gray-300 hover:bg-gray-800'}`}
-                >
-                  <UserCircle className="w-4 h-4" />
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content
+              side="top"
+              align="start"
+              sideOffset={8}
+              collisionPadding={8}
+              style={collapsed ? undefined : { width: 'var(--radix-dropdown-menu-trigger-width)' }}
+              className={`${collapsed ? 'w-56' : ''} z-50 overflow-hidden rounded-xl border border-gray-700 bg-gray-900 p-1 shadow-xl`}
+            >
+              <DropdownMenu.Item asChild className={MENU_ITEM}>
+                <Link to="/profile">
+                  <UserCircle className="w-4 h-4" aria-hidden="true" />
                   My Profile
-                </button>
-                <button
-                  onClick={() => { navigate('/guide'); setShowUserMenu(false); }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${theme.id === 'light' ? 'text-gray-700 hover:bg-gray-100' : 'text-gray-300 hover:bg-gray-800'}`}
-                >
-                  <Compass className="w-4 h-4" />
+                </Link>
+              </DropdownMenu.Item>
+              <DropdownMenu.Item asChild className={MENU_ITEM}>
+                <Link to="/guide">
+                  <Compass className="w-4 h-4" aria-hidden="true" />
                   User Guide
-                </button>
-                <button
-                  onClick={() => { navigate('/changelog'); setShowUserMenu(false); }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${theme.id === 'light' ? 'text-gray-700 hover:bg-gray-100' : 'text-gray-300 hover:bg-gray-800'}`}
-                >
-                  <ScrollText className="w-4 h-4" />
+                </Link>
+              </DropdownMenu.Item>
+              <DropdownMenu.Item asChild className={MENU_ITEM}>
+                <Link to="/changelog">
+                  <ScrollText className="w-4 h-4" aria-hidden="true" />
                   <span className="flex-1 text-left">Changelog</span>
                   {hasNewChangelog && (
                     <span className="px-1.5 py-0.5 text-xs font-bold bg-emerald-400 text-emerald-900 rounded-full">New</span>
                   )}
-                </button>
-                {!isSandbox && (() => {
-                  const themeKeys = Object.keys(SIDEBAR_THEMES);
-                  const currentIdx = themeKeys.indexOf(themeId);
-                  const nextIdx = (currentIdx + 1) % themeKeys.length;
-                  const nextTheme = SIDEBAR_THEMES[themeKeys[nextIdx]];
-                  const ThemeIcon = theme.icon === 'Moon' ? Moon : theme.icon === 'Building2' ? Building2 : Sun;
-                  return (
-                    <button
-                      onClick={() => { handleThemeChange(themeKeys[nextIdx]); setShowUserMenu(false); }}
-                      className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${theme.id === 'light' ? 'text-gray-700 hover:bg-gray-100' : 'text-gray-300 hover:bg-gray-800'}`}
-                    >
-                      <ThemeIcon className="w-4 h-4" />
-                      <span className="flex-1 text-left">{theme.label} Theme</span>
-                      <span className={`w-2.5 h-2.5 rounded-full ${theme.preview}`} />
-                    </button>
-                  );
-                })()}
-                <div className={`my-1 border-t ${theme.id === 'light' ? 'border-gray-200' : 'border-gray-700'}`} />
-                <button
-                  onClick={() => { handleSignOut(); setShowUserMenu(false); }}
-                  className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm transition-colors ${theme.id === 'light' ? 'text-red-600 hover:bg-red-50' : 'text-red-400 hover:bg-red-900/20'}`}
-                >
-                  <LogOut className="w-4 h-4" />
-                  Sign Out
-                </button>
-              </div>
-            </div>
-          </>
-        )}
+                </Link>
+              </DropdownMenu.Item>
+              <DropdownMenu.Separator className="my-1 border-t border-gray-700" />
+              <DropdownMenu.Item onSelect={handleSignOut} className={`${MENU_ITEM} text-red-400 data-[highlighted]:bg-red-900/30 data-[highlighted]:text-red-300`}>
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                Sign Out
+              </DropdownMenu.Item>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
       </div>
-    </div>
+    </aside>
+    </Tooltip.Provider>
   );
 }

@@ -92,16 +92,17 @@ function hasLinkOnlyEvidence(plan) {
   return !!String(plan.outcome_link || '').trim() && attachmentCount === 0;
 }
 
-function Slide({ eyebrow, title, badge, children, className = '' }) {
+function Slide({ eyebrow, title, badge, children, className = '', dark = false }) {
+  const surface = dark ? 'border-slate-800 bg-slate-950 text-white' : 'border-slate-200 bg-white text-slate-950';
   return (
-    <section className={`report-slide relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden rounded-[28px] border border-slate-200 bg-white shadow-[0_30px_80px_rgba(15,23,42,0.12)] ${className}`}>
+    <section className={`report-slide relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden rounded-[28px] border ${surface} shadow-[0_30px_80px_rgba(15,23,42,0.12)] ${className}`}>
       <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand via-sky-400 to-emerald-400" />
       <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/5" />
       <div className="relative z-10 flex h-full flex-col p-10">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.28em] text-brand/70">{eyebrow}</p>
-            <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">{title}</h2>
+            <p className={`text-xs font-bold uppercase tracking-[0.28em] ${dark ? 'text-sky-200' : 'text-brand/70'}`}>{eyebrow}</p>
+            <h2 className="mt-2 text-3xl font-black tracking-tight">{title}</h2>
           </div>
           {badge || <div className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-500">Monthly Executive Report</div>}
         </div>
@@ -747,12 +748,12 @@ export default function MonthlyExecutiveReport() {
 
       <main className="report-slides space-y-8 px-6 py-8">
         {/* 1 — Cover */}
-        <Slide eyebrow={`${selectedMonth} ${selectedYear}`} title="Monthly Executive Report" badge={<div className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/70">Board Deck</div>} className="bg-slate-950 text-white">
+        <Slide eyebrow={`${selectedMonth} ${selectedYear}`} title="Monthly Executive Report" badge={<div className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-white/70">Board Deck</div>} dark>
           <div className="grid h-full grid-cols-[1.2fr_0.8fr] gap-8">
             <div className="flex flex-col justify-end">
               <p className="text-6xl font-black tracking-tight text-white">{companyName}</p>
               <p className="mt-5 max-w-2xl text-xl text-slate-300">Action plan performance, risk posture, and next-month decision agenda.</p>
-              <p className="mt-3 text-sm font-semibold text-slate-500">Division scope: {divisionLabel}</p>
+              <p className="mt-3 text-sm font-semibold text-slate-400">Division scope: {divisionLabel}</p>
               <div className="mt-10 flex flex-wrap gap-3 text-sm font-semibold text-slate-300">
                 <span className="rounded-full border border-white/15 px-4 py-2">Period: {selectedMonth} {selectedYear}</span>
                 <span className="rounded-full border border-white/15 px-4 py-2">Scope: {selectedDept === 'All' ? 'All Departments' : selectedDept}</span>

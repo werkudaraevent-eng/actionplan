@@ -194,6 +194,8 @@ html, body {
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
     break-after: page;
     page-break-after: always;
   }

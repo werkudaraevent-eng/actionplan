@@ -26,7 +26,7 @@ const TABS = [
   { id: 'targets', label: 'Company Targets', icon: Target },
   { id: 'historical', label: 'Historical Data', icon: History },
   { id: 'dropdowns', label: 'Dropdown Options', icon: List },
-  { id: 'focus-area-pics', label: 'Focus Area PICs', icon: UserCheck },
+  { id: 'focus-area-pics', label: 'Focus Areas', icon: UserCheck },
   { id: 'data', label: 'Data Management', icon: Database },
   { id: 'system', label: 'System', icon: Shield },
   { id: 'email', label: 'Email & Notifications', icon: Mail },

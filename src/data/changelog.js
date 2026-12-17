@@ -13,6 +13,15 @@
 
 export const CHANGELOG = [
   {
+    version: '1.39.0',
+    date: '2026-12-17',
+    title: 'Strategies Under Their Focus Area',
+    changes: [
+      { type: 'feature', description: 'Admins can file each strategy under a focus area in Admin Settings → Focus Areas (the tab was called Focus Area PICs)' },
+      { type: 'improvement', description: 'In the plan form, choosing a focus area offers only its strategies, plus the ones not filed under a focus area yet. A listed strategy from another focus area is cleared when the focus area changes; a typed-in strategy is kept' },
+    ],
+  },
+  {
     version: '1.38.0',
     date: '2026-12-17',
     title: 'Focus Area PICs Grade Their Focus Areas',

@@ -43,6 +43,7 @@ const ExecutiveActionCenter = lazyPage(() => import('./pages/ExecutiveActionCent
 const GlobalAuditLog = lazyPage(() => import('./pages/GlobalAuditLog'));
 const UserManagement = lazyPage(() => import('./components/user/UserManagement'));
 const CompanyActionPlans = lazyPage(() => import('./pages/CompanyActionPlans'));
+const FocusAreaReview = lazyPage(() => import('./pages/FocusAreaReview'));
 const DepartmentDashboard = lazyPage(() => import('./pages/DepartmentDashboard'));
 const DepartmentView = lazyPage(() => import('./pages/DepartmentView'));
 const StaffWorkspace = lazyPage(() => import('./pages/StaffWorkspace'));
@@ -558,6 +559,11 @@ function AppRoutes() {
           } />
 
           {/* Staff Workspace */}
+          <Route path="/focus-area-review" element={
+            <ProtectedRoute>
+              <FocusAreaReview />
+            </ProtectedRoute>
+          } />
           <Route path="/workspace" element={
             <ProtectedRoute allowedRoles={['staff']}>
               <StaffWorkspace />

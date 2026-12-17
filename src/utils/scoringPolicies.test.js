@@ -10,7 +10,22 @@ describe('scoring policies', () => {
     expect(normalizeScoringPolicies({ allow_multiple_pics: false })).toEqual({
       allow_multiple_pics: false,
       require_evidence_not_achieved: true,
+      allow_multiple_focus_area_pics: false,
+      focus_area_pic_start_year: 2027,
     });
+  });
+
+  it('defaults focus area grading to one PIC per area, from 2027', () => {
+    const policies = normalizeScoringPolicies({});
+    expect(policies.allow_multiple_focus_area_pics).toBe(false);
+    expect(policies.focus_area_pic_start_year).toBe(2027);
+  });
+
+  it('keeps a stored focus area policy and ignores values of the wrong type', () => {
+    expect(normalizeScoringPolicies({ allow_multiple_focus_area_pics: true, focus_area_pic_start_year: 2028 }))
+      .toMatchObject({ allow_multiple_focus_area_pics: true, focus_area_pic_start_year: 2028 });
+    expect(normalizeScoringPolicies({ allow_multiple_focus_area_pics: 'yes', focus_area_pic_start_year: '2028' }))
+      .toMatchObject({ allow_multiple_focus_area_pics: false, focus_area_pic_start_year: 2027 });
   });
 
   it('honours an explicit false', () => {

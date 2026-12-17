@@ -13,6 +13,19 @@
 
 export const CHANGELOG = [
   {
+    version: '1.37.0',
+    date: '2026-12-17',
+    title: 'Calmer Colors and a Sidebar That Fits Smaller Laptops',
+    changes: [
+      { type: 'improvement', description: 'On screens narrower than 1280 px the sidebar starts as a narrow icon bar, so pages get more room. Expand it once and it stays expanded on that screen size; your choice on a wide screen is kept separately' },
+      { type: 'improvement', description: 'The Achieved card lists verified, to grade and not submitted on separate lines, so the numbers no longer run into each other, and card titles show up to three lines before they are cut' },
+      { type: 'improvement', description: 'Purple is no longer used as a decoration. Admin badges and avatars use Werkudara blue, mention and audit event colors use teal, and Executive keeps indigo' },
+      { type: 'improvement', description: 'The Monthly Executive Report deck uses a plain blue top bar and plain section labels instead of gradients, uppercase labels and decorative shapes' },
+      { type: 'improvement', description: 'If your device is set to reduce motion, animations and smooth scrolling are turned off. Loading spinners still turn so you can see the app is working' },
+      { type: 'improvement', description: 'The company logo placeholder and user avatars in the sidebar use a solid color instead of a gradient' },
+    ],
+  },
+  {
     version: '1.36.0',
     date: '2026-12-17',
     title: 'A Sidebar That Works With Keyboard and New Tabs',

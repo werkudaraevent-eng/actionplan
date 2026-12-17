@@ -443,8 +443,8 @@ export default function HoldingManagement() {
                     </div>
                     <div className="bg-white rounded-xl border border-gray-100 p-5">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                                <Shield className="w-5 h-5 text-purple-600" />
+                            <div className="w-10 h-10 bg-brand/10 rounded-lg flex items-center justify-center">
+                                <Shield className="w-5 h-5 text-brand" />
                             </div>
                             <div>
                                 <p className="text-2xl font-bold text-gray-800">
@@ -587,7 +587,7 @@ export default function HoldingManagement() {
 
                                 // Generate vibrant gradient for avatar fallback
                                 const gradients = [
-                                    'from-violet-500 to-purple-600',
+                                    'from-teal-500 to-teal-600',
                                     'from-blue-500 to-indigo-600',
                                     'from-emerald-500 to-blue-700',
                                     'from-orange-500 to-red-500',

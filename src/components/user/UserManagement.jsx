@@ -591,7 +591,7 @@ export default function UserManagement({ initialFilter = '' }) {
     <tr key={user.id} className="hover:bg-gray-50 transition-colors">
       <td className="px-6 py-4">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-medium text-sm ${user.role === 'holding_admin' ? 'bg-gradient-to-br from-amber-400 to-amber-600' : user.role === 'admin' ? 'bg-purple-500' : user.role === 'executive' ? 'bg-indigo-500' : user.role === 'staff' ? 'bg-gray-500' : 'bg-blue-600'
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-medium text-sm ${user.role === 'holding_admin' ? 'bg-gradient-to-br from-amber-400 to-amber-600' : user.role === 'admin' ? 'bg-brand' : user.role === 'executive' ? 'bg-indigo-500' : user.role === 'staff' ? 'bg-gray-500' : 'bg-blue-600'
             }`}>
             {user.role === 'holding_admin' ? <Crown className="w-5 h-5" /> : getInitials(user.full_name)}
           </div>
@@ -605,7 +605,7 @@ export default function UserManagement({ initialFilter = '' }) {
         <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium ${user.role === 'holding_admin'
           ? 'bg-amber-100 text-amber-700'
           : user.role === 'admin'
-            ? 'bg-purple-100 text-purple-700'
+            ? 'bg-brand/10 text-brand'
             : user.role === 'executive'
               ? 'bg-indigo-100 text-indigo-700'
               : user.role === 'staff'

@@ -692,14 +692,14 @@ export default function ExecutiveActionCenter() {
                             <button
                                 onClick={() => setActiveTab('needs_grading')}
                                 className={`flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all ${activeTab === 'needs_grading'
-                                    ? 'bg-white shadow text-purple-700'
+                                    ? 'bg-white shadow text-brand'
                                     : 'text-gray-600 hover:text-gray-900'
                                     }`}
                             >
                                 <ClipboardCheck className="w-4 h-4" />
                                 Needs Grading
                                 {needsGradingCount > 0 && (
-                                    <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'needs_grading' ? 'bg-purple-100 text-purple-700' : 'bg-orange-500 text-white'
+                                    <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold min-w-[20px] text-center ${activeTab === 'needs_grading' ? 'bg-brand/10 text-brand' : 'bg-orange-500 text-white'
                                         }`}>
                                         {needsGradingCount}
                                     </span>
@@ -797,11 +797,11 @@ export default function ExecutiveActionCenter() {
                                         value={gradingSearch}
                                         onChange={(e) => setGradingSearch(e.target.value)}
                                         placeholder="Search plan, goal, PIC..."
-                                        className="w-full pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-purple-200"
+                                        className="w-full pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand/20"
                                     />
                                 </div>
                                 <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
-                                    <Building2 className="w-4 h-4 text-purple-500" />
+                                    <Building2 className="w-4 h-4 text-brand" />
                                     <select
                                         value={gradingDeptFilter}
                                         onChange={(e) => setGradingDeptFilter(e.target.value)}
@@ -815,7 +815,7 @@ export default function ExecutiveActionCenter() {
                                     </select>
                                 </div>
                                 <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
-                                    <Calendar className="w-4 h-4 text-purple-500" />
+                                    <Calendar className="w-4 h-4 text-brand" />
                                     <select
                                         value={gradingMonthFilter}
                                         onChange={(e) => setGradingMonthFilter(e.target.value)}
@@ -829,7 +829,7 @@ export default function ExecutiveActionCenter() {
                                     </select>
                                 </div>
                                 <div className="flex items-center gap-2 bg-white border border-gray-200 rounded-lg px-3 py-1.5 focus-within:ring-2 focus-within:ring-blue-600">
-                                    <Star className="w-4 h-4 text-purple-500" />
+                                    <Star className="w-4 h-4 text-brand" />
                                     <select
                                         value={gradingPriorityFilter}
                                         onChange={(e) => setGradingPriorityFilter(e.target.value)}

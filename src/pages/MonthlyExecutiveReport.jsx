@@ -96,12 +96,13 @@ function Slide({ eyebrow, title, badge, children, className = '', dark = false }
   const surface = dark ? 'border-slate-800 bg-slate-950 text-white' : 'border-slate-200 bg-white text-slate-950';
   return (
     <section className={`report-slide relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden rounded-[28px] border ${surface} shadow-[0_30px_80px_rgba(15,23,42,0.12)] ${className}`}>
-      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-brand via-sky-400 to-emerald-400" />
-      <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/5" />
+      {/* One solid brand rule ties the slides together; the rainbow gradient and the
+          corner circle were decoration from a slide template. */}
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-brand" />
       <div className="relative z-10 flex h-full flex-col p-10">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
-            <p className={`text-xs font-bold uppercase tracking-[0.28em] ${dark ? 'text-sky-200' : 'text-brand/70'}`}>{eyebrow}</p>
+            <p className={`text-sm font-semibold ${dark ? 'text-sky-200' : 'text-brand'}`}>{eyebrow}</p>
             <h2 className="mt-2 text-3xl font-black tracking-tight">{title}</h2>
           </div>
           {badge || <div className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-500">Monthly Executive Report</div>}
@@ -116,8 +117,7 @@ function KpiCard({ icon: Icon, label, value, detail, tone = 'neutral' }) {
   return (
     <div className={`rounded-2xl border p-5 ${statusTone[tone]}`}>
       <div className="mb-4 flex items-center justify-between">
-        <Icon className="h-6 w-6" />
-        <span className="text-xs font-bold uppercase tracking-widest opacity-60">KPI</span>
+        <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
       <p className="text-sm font-semibold opacity-70">{label}</p>
       <p className="mt-2 text-4xl font-black tracking-tight">{value}</p>
@@ -292,10 +292,10 @@ function AiTopicPanel({ state, onRetry, dense = false }) {
 
   const { result } = state;
   return (
-    <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl border border-brand/15 bg-gradient-to-br from-brand/[0.03] to-white p-5">
+    <div className="flex h-full flex-col gap-3 overflow-hidden rounded-3xl border border-brand/15 bg-brand/[0.03] p-5">
       <div className="flex items-center gap-2">
         <BrainCircuit className="h-4 w-4 text-brand" />
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-brand">AI Analysis</p>
+        <p className="text-sm font-semibold text-brand">AI analysis</p>
       </div>
       <p className={`font-black leading-snug text-slate-950 ${dense ? 'text-base' : 'text-lg'}`}>{result.headline}</p>
       <HighlightChips highlights={result.highlights} />
@@ -713,7 +713,6 @@ export default function MonthlyExecutiveReport() {
       <div className="report-toolbar sticky top-0 z-30 border-b border-slate-200 bg-white/95 px-6 py-4 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand">Executive Deck</p>
             <h1 className="text-2xl font-black text-slate-950">Monthly Executive Report</h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -762,7 +761,7 @@ export default function MonthlyExecutiveReport() {
             </div>
             <div className="flex items-end justify-end">
               <div className="rounded-[2rem] border border-white/10 bg-white/5 p-8 backdrop-blur">
-                <p className="text-sm font-bold uppercase tracking-[0.3em] text-sky-300">Completion</p>
+                <p className="text-sm font-semibold text-sky-300">Completion</p>
                 <p className="mt-4 text-7xl font-black text-white">{pct(report.completionRate)}</p>
                 <p className="mt-2 text-slate-300">{report.achieved} achieved from {report.total} plans</p>
               </div>
@@ -819,7 +818,7 @@ export default function MonthlyExecutiveReport() {
         <Slide eyebrow="Decision agenda" title="Action items & recommendations" badge={slideBadge('decision_agenda')}>
           <div className="grid h-full grid-cols-[1fr_1fr] gap-5">
             <div className="flex min-h-0 flex-col gap-2">
-              <p className="text-xs font-black uppercase tracking-widest text-brand">Priority action items</p>
+              <p className="text-sm font-semibold text-brand">Priority action items</p>
               <div className="min-h-0 flex-1 overflow-y-auto">
                 <SmallTable
                   rows={report.actionItems.slice(0, 10)}

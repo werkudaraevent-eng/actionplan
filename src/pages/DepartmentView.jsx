@@ -29,6 +29,7 @@ import { getCarryOverLevel } from '../utils/resolutionWizardUtils';
 import { getPicDisplayName, collectAllPicUuids, batchResolveProfiles } from '../utils/picUtils';
 import { usePicProfiles } from '../hooks/usePicProfiles';
 import { buildDivisionSettings, filterCompanyRows, buildDivisionFingerprint } from '../utils/divisionManagementUtils';
+import { scrollBehavior } from '../utils/motion';
 
 // NOTE: Manual audit logging REMOVED - DB trigger handles all audit logging automatically
 // See migration: enhanced_audit_trigger_super_detailed
@@ -2130,7 +2131,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                     // Scroll to the data table so user can see the red "Action Required" badges
                     const tableEl = document.querySelector('[data-table-container]') || document.querySelector('table');
                     if (tableEl) {
-                      tableEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      tableEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                     }
                   }}
                   className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium whitespace-nowrap"
@@ -2303,8 +2304,8 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center">
-                <Calendar className="w-6 h-6 text-purple-600" />
+              <div className="w-12 h-12 rounded-full bg-brand/10 flex items-center justify-center">
+                <Calendar className="w-6 h-6 text-brand" />
               </div>
               <div>
                 <h3 className="text-lg font-semibold text-gray-800">Select Report Period</h3>
@@ -2320,7 +2321,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                     setShowMonthSelector(false);
                     proceedWithFinalize(item.month);
                   }}
-                  className={`w-full p-4 rounded-lg border-2 text-left transition-all hover:border-purple-400 hover:bg-purple-50 ${item.incompleteCount > 0
+                  className={`w-full p-4 rounded-lg border-2 text-left transition-all hover:border-brand/50 hover:bg-brand/5 ${item.incompleteCount > 0
                     ? 'border-amber-200 bg-amber-50'
                     : 'border-gray-200 bg-white'
                     }`}
@@ -2478,12 +2479,12 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
             <div className="flex items-center gap-3 mb-4">
               <div className={`w-12 h-12 rounded-full flex items-center justify-center ${modalConfig.type === 'warning' ? 'bg-amber-100' :
                 modalConfig.type === 'success' ? 'bg-green-100' :
-                  modalConfig.type === 'confirm' ? 'bg-purple-100' :
+                  modalConfig.type === 'confirm' ? 'bg-brand/10' :
                     'bg-blue-100'
                 }`}>
                 {modalConfig.type === 'warning' && <AlertTriangle className="w-6 h-6 text-amber-600" />}
                 {modalConfig.type === 'success' && <CheckCircle2 className="w-6 h-6 text-green-600" />}
-                {modalConfig.type === 'confirm' && <Lock className="w-6 h-6 text-purple-600" />}
+                {modalConfig.type === 'confirm' && <Lock className="w-6 h-6 text-brand" />}
                 {modalConfig.type === 'info' && <Info className="w-6 h-6 text-blue-600" />}
               </div>
               <h3 className="text-lg font-semibold text-gray-800">{modalConfig.title}</h3>
@@ -2511,7 +2512,7 @@ export default function DepartmentView({ departmentCode, initialStatusFilter = '
                   disabled={submitting}
                   className={`flex-1 px-4 py-2.5 text-white rounded-lg transition-colors disabled:opacity-50 flex items-center justify-center gap-2 ${modalConfig.actionType === 'recall'
                     ? 'bg-amber-600 hover:bg-amber-700'
-                    : 'bg-purple-600 hover:bg-purple-700'
+                    : 'bg-brand hover:bg-brand/90'
                     }`}
                 >
                   {submitting ? (

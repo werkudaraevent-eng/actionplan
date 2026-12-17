@@ -83,6 +83,20 @@ function GroupLabel({ collapsed, theme, children, className = '' }) {
   return <p className={`${theme.textSecondary} text-xs uppercase tracking-wider mb-2 px-2 ${className}`}>{children}</p>;
 }
 
+const NARROW_QUERY = '(max-width: 1279px)';
+
+function useNarrowScreen() {
+  const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(NARROW_QUERY).matches);
+  useEffect(() => {
+    if (!window.matchMedia) return undefined;
+    const query = window.matchMedia(NARROW_QUERY);
+    const onChange = (event) => setNarrow(event.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+  return narrow;
+}
+
 const MENU_ITEM = 'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-200 outline-none cursor-pointer data-[highlighted]:bg-white/10 data-[highlighted]:text-white';
 
 export default function Sidebar() {
@@ -112,10 +126,19 @@ export default function Sidebar() {
 
   // Collapsed to an icon rail. Everything keeps its place and its icon; only the words
   // and the controls too wide to survive 64px are withheld.
-  const [collapsed, setCollapsed] = useState(getSavedSidebarCollapsed);
+  //
+  // Below 1280px the full sidebar takes a quarter of the screen, so there it starts as
+  // a rail. Each width keeps its own choice: widening the sidebar on a small laptop does
+  // not widen it on a desktop monitor, and the other way round.
+  const isNarrowScreen = useNarrowScreen();
+  const [collapsedWide, setCollapsedWide] = useState(() => getSavedSidebarCollapsed('wide'));
+  const [collapsedNarrow, setCollapsedNarrow] = useState(() => getSavedSidebarCollapsed('narrow'));
+  const collapsed = isNarrowScreen ? collapsedNarrow : collapsedWide;
   const toggleCollapsed = () => {
-    setCollapsed((previous) => {
-      saveSidebarCollapsed(!previous);
+    const screen = isNarrowScreen ? 'narrow' : 'wide';
+    const setter = isNarrowScreen ? setCollapsedNarrow : setCollapsedWide;
+    setter((previous) => {
+      saveSidebarCollapsed(screen, !previous);
       return !previous;
     });
   };
@@ -292,7 +315,7 @@ export default function Sidebar() {
               </div>
             ) : null}
             <div
-              className={`w-full h-full bg-gradient-to-br ${theme.logoFallbackFrom} ${theme.logoFallbackTo} rounded-lg flex items-center justify-center ${activeCompany?.logo_url ? 'hidden' : ''}`}
+              className={`w-full h-full ${theme.logoFallback} rounded-lg flex items-center justify-center ${activeCompany?.logo_url ? 'hidden' : ''}`}
             >
               <span className={`${theme.textPrimary} font-bold text-sm`}>
                 {(activeCompany?.name || 'W').charAt(0).toUpperCase()}
@@ -329,7 +352,7 @@ export default function Sidebar() {
       {/* Company Switcher — visible only to holding_admin with multiple companies */}
       {canSwitchCompany && !collapsed && (
         <div className="px-3 pb-3 pt-3 flex-shrink-0">
-          <div className="bg-gradient-to-r from-amber-600/20 to-amber-500/10 border-amber-500/30 border rounded-lg p-2.5">
+          <div className="bg-amber-500/15 border-amber-500/30 border rounded-lg p-2.5">
             <label htmlFor="company-switcher" className="text-amber-300 text-xs uppercase tracking-wider font-semibold flex items-center gap-1.5 mb-1.5">
               {isHoldingContext ? (
                 <>
@@ -579,7 +602,7 @@ export default function Sidebar() {
                 aria-label={collapsed ? userMenuName : undefined}
                 className={`relative w-full flex items-center rounded-lg transition-colors ${collapsed ? 'justify-center px-0 py-2' : 'gap-2.5 px-2.5 py-2'} ${theme.navText} ${theme.navHover}`}
               >
-                <div aria-hidden="true" className={`w-7 h-7 flex-shrink-0 rounded-full flex items-center justify-center text-white font-semibold text-xs overflow-hidden ${isHoldingAdmin && !profile?.avatar_url ? 'bg-gradient-to-br from-amber-400 to-amber-600' : `bg-gradient-to-br ${theme.logoFallbackFrom} ${theme.logoFallbackTo}`}`}>
+                <div aria-hidden="true" className={`w-7 h-7 flex-shrink-0 rounded-full flex items-center justify-center text-white font-semibold text-xs overflow-hidden ${isHoldingAdmin && !profile?.avatar_url ? 'bg-amber-600' : `${theme.logoFallback}`}`}>
                   {profile?.avatar_url ? (
                     <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
                   ) : (

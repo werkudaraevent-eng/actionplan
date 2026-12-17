@@ -47,7 +47,7 @@ const PERMISSION_MATRIX = {
 
 const ROLES = [
   { key: 'admin', label: 'Admin', color: 'bg-red-100 text-red-800', description: 'Full system access' },
-  { key: 'executive', label: 'Executive', color: 'bg-purple-100 text-purple-800', description: 'Company-wide read access' },
+  { key: 'executive', label: 'Executive', color: 'bg-indigo-100 text-indigo-800', description: 'Company-wide read access' },
   { key: 'leader', label: 'Leader', color: 'bg-blue-100 text-blue-800', description: 'Department management' },
   { key: 'staff', label: 'Staff', color: 'bg-gray-100 text-gray-800', description: 'Basic access' },
 ];

@@ -46,14 +46,14 @@ const CHANGE_TYPE_CONFIG = {
   // Submissions (blue)
   'SUBMITTED_FOR_REVIEW': { label: 'Submitted', color: 'bg-blue-100 text-blue-700', icon: Send, group: 'submission' },
   'LEADER_BATCH_SUBMIT': { label: 'Batch Submit', color: 'bg-blue-100 text-blue-700', icon: Send, group: 'submission' },
-  'MARKED_READY': { label: 'Ready', color: 'bg-purple-100 text-purple-700', icon: CheckCircle2, group: 'submission' },
+  'MARKED_READY': { label: 'Ready', color: 'bg-teal-100 text-teal-700', icon: CheckCircle2, group: 'submission' },
   // Success (green)
   'CREATED': { label: 'Created', color: 'bg-green-100 text-green-700', icon: Plus, group: 'success' },
   'RESTORE': { label: 'Restored', color: 'bg-green-100 text-green-700', icon: RotateCcw, group: 'success' },
   'APPROVED': { label: 'Graded', color: 'bg-green-100 text-green-700', icon: CheckCircle2, group: 'success' },
   'UNLOCK_APPROVED': { label: 'Unlocked', color: 'bg-green-100 text-green-700', icon: CheckCircle2, group: 'success' },
   // Info / updates (slate/gray)
-  'REMARK_UPDATE': { label: 'Remark', color: 'bg-purple-100 text-purple-700', icon: FileText, group: 'update' },
+  'REMARK_UPDATE': { label: 'Remark', color: 'bg-teal-100 text-teal-700', icon: FileText, group: 'update' },
   'OUTCOME_UPDATE': { label: 'Evidence', color: 'bg-blue-100 text-blue-800', icon: Link2, group: 'update' },
   'FULL_UPDATE': { label: 'Updated', color: 'bg-gray-100 text-gray-600', icon: Pencil, group: 'update' },
   // Comments (slate)

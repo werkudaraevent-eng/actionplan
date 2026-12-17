@@ -14,7 +14,7 @@ import {
 } from '../../utils/aiSettingsUtils';
 
 const NO_MODELS = { list: [], loading: false, error: null, loaded: false };
-const INPUT_CLASS = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500';
+const INPUT_CLASS = 'w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand focus:border-brand';
 
 function hasKeyFor(status, provider, draftKey = '') {
   return !!(draftKey.trim() || status?.keys?.[provider]?.stored || status?.secret_fallback?.[provider]);
@@ -227,10 +227,10 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
 
   return (
     <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-      <div className="p-5 border-b border-gray-100 bg-purple-50">
+      <div className="p-5 border-b border-gray-100 bg-brand/5">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-purple-100 rounded-lg">
-            <BrainCircuit className="w-5 h-5 text-purple-700" />
+          <div className="p-2.5 bg-brand/10 rounded-lg">
+            <BrainCircuit className="w-5 h-5 text-brand" />
           </div>
           <div>
             <h3 className="text-lg font-bold text-gray-800">AI Evidence Assessment</h3>
@@ -249,7 +249,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             type="button"
             onClick={() => updateForm('enabled', !form.enabled)}
             aria-label={form.enabled ? 'Disable AI analysis' : 'Enable AI analysis'}
-            className={`p-1 rounded-lg transition-colors ${form.enabled ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-500 hover:bg-gray-100'}`}
+            className={`p-1 rounded-lg transition-colors ${form.enabled ? 'text-brand hover:bg-brand/5' : 'text-gray-500 hover:bg-gray-100'}`}
           >
             {form.enabled ? <ToggleRight className="w-9 h-9" /> : <ToggleLeft className="w-9 h-9" />}
           </button>
@@ -267,11 +267,11 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
                   role="radio"
                   aria-checked={selected}
                   onClick={() => handleProviderChange(option.id)}
-                  className={`text-left p-4 rounded-xl border-2 transition-colors ${selected ? 'border-purple-600 bg-purple-50' : 'border-gray-200 hover:border-purple-300'}`}
+                  className={`text-left p-4 rounded-xl border-2 transition-colors ${selected ? 'border-brand bg-brand/5' : 'border-gray-200 hover:border-brand/30'}`}
                 >
                   <span className="flex items-center gap-2 font-semibold text-gray-800">
-                    <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${selected ? 'border-purple-600' : 'border-gray-300'}`}>
-                      {selected && <span className="w-2 h-2 rounded-full bg-purple-600" />}
+                    <span className={`w-4 h-4 rounded-full border-2 flex items-center justify-center ${selected ? 'border-brand' : 'border-gray-300'}`}>
+                      {selected && <span className="w-2 h-2 rounded-full bg-brand" />}
                     </span>
                     {option.label}
                   </span>
@@ -300,7 +300,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
 
         <div className="p-4 rounded-xl border border-gray-100 space-y-3">
           <div className="flex items-center gap-2">
-            <KeyRound className="w-4 h-4 text-purple-700" />
+            <KeyRound className="w-4 h-4 text-brand" />
             <label htmlFor="ai-api-key" className="text-sm font-medium text-gray-700">API Key</label>
           </div>
 
@@ -353,7 +353,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             </button>
           </div>
           <p className="text-xs text-gray-500">
-            {isAnthropic && <>Create one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer" className="text-purple-700 hover:underline">console.anthropic.com</a>. </>}
+            {isAnthropic && <>Create one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noreferrer" className="text-brand hover:underline">console.anthropic.com</a>. </>}
             A pasted key is used for the model list and Test right away, and saved when you press Save AI Settings.
           </p>
         </div>
@@ -371,7 +371,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
                 type="button"
                 onClick={reloadModels}
                 disabled={models.loading}
-                className="inline-flex items-center gap-1 text-purple-700 hover:text-purple-800 disabled:opacity-50"
+                className="inline-flex items-center gap-1 text-brand hover:text-brand/80 disabled:opacity-50"
               >
                 <RefreshCw className="w-3.5 h-3.5" /> Refresh list
               </button>
@@ -433,7 +433,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
                 type="button"
                 onClick={() => updateForm('vision', !form.vision)}
                 aria-label={form.vision ? 'Turn vision mode off' : 'Turn vision mode on'}
-                className={`p-1 rounded-lg transition-colors ${form.vision ? 'text-purple-700 hover:bg-purple-50' : 'text-gray-500 hover:bg-gray-100'}`}
+                className={`p-1 rounded-lg transition-colors ${form.vision ? 'text-brand hover:bg-brand/5' : 'text-gray-500 hover:bg-gray-100'}`}
               >
                 {form.vision ? <ToggleRight className="w-9 h-9" /> : <ToggleLeft className="w-9 h-9" />}
               </button>
@@ -471,7 +471,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             type="button"
             onClick={handleTest}
             disabled={testing || saving}
-            className="flex items-center gap-2 px-4 py-2 border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 border border-brand/30 text-brand rounded-lg hover:bg-brand/5 disabled:opacity-50"
           >
             {testing ? <Loader2 className="w-4 h-4 animate-spin" /> : <PlugZap className="w-4 h-4" />}
             Test Connection
@@ -480,7 +480,7 @@ export default function AiSettingsSection({ companyId, initialConfig, onSaveConf
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="flex items-center gap-2 px-4 py-2 bg-purple-700 text-white rounded-lg hover:bg-purple-800 disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-brand text-white rounded-lg hover:bg-brand/90 disabled:opacity-50"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save AI Settings

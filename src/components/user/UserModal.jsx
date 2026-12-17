@@ -8,7 +8,7 @@ import { useDialogA11y } from '../../hooks/useDialogA11y';
 
 const ROLES = [
   { value: 'holding_admin', label: 'Holding Admin', icon: Crown, description: 'Absolute access to all subsidiaries and holding-level settings', color: 'amber', restricted: true },
-  { value: 'admin', label: 'Administrator', icon: Shield, description: 'Full access to all departments and settings', color: 'purple' },
+  { value: 'admin', label: 'Administrator', icon: Shield, description: 'Full access to all departments and settings', color: 'brand' },
   { value: 'executive', label: 'Executive', icon: Shield, description: 'View-only access to Company Dashboard & All Plans', color: 'indigo' },
   { value: 'leader', label: 'Leader', icon: Users, description: 'Manage own department plans and team', color: 'blue' },
   { value: 'staff', label: 'Staff', icon: User, description: 'View and update own assigned tasks only', color: 'gray' },
@@ -290,21 +290,21 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
                   const isSelected = formData.role === role.value;
                   const colorClasses = {
                     amber: isSelected ? 'border-amber-500 bg-amber-50 ring-2 ring-amber-500' : 'border-gray-200 hover:border-gray-300',
-                    purple: isSelected ? 'border-purple-500 bg-purple-50 ring-2 ring-purple-500' : 'border-gray-200 hover:border-gray-300',
+                    brand: isSelected ? 'border-brand bg-brand/5 ring-2 ring-brand' : 'border-gray-200 hover:border-gray-300',
                     indigo: isSelected ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-500' : 'border-gray-200 hover:border-gray-300',
                     blue: isSelected ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-600' : 'border-gray-200 hover:border-gray-300',
                     gray: isSelected ? 'border-gray-500 bg-gray-50 ring-2 ring-gray-500' : 'border-gray-200 hover:border-gray-300',
                   };
                   const iconColorClasses = {
                     amber: isSelected ? 'text-amber-600' : 'text-gray-500',
-                    purple: isSelected ? 'text-purple-600' : 'text-gray-500',
+                    brand: isSelected ? 'text-brand' : 'text-gray-500',
                     indigo: isSelected ? 'text-indigo-600' : 'text-gray-500',
                     blue: isSelected ? 'text-blue-700' : 'text-gray-500',
                     gray: isSelected ? 'text-gray-600' : 'text-gray-500',
                   };
                   const textColorClasses = {
                     amber: isSelected ? 'text-amber-700' : 'text-gray-700',
-                    purple: isSelected ? 'text-purple-700' : 'text-gray-700',
+                    brand: isSelected ? 'text-brand' : 'text-gray-700',
                     indigo: isSelected ? 'text-indigo-700' : 'text-gray-700',
                     blue: isSelected ? 'text-blue-800' : 'text-gray-700',
                     gray: isSelected ? 'text-gray-700' : 'text-gray-700',
@@ -475,7 +475,7 @@ export default function UserModal({ isOpen, onClose, onSave, editData, departmen
 
             {/* Info for Admin/Executive role */}
             {(formData.role === 'admin' || formData.role === 'holding_admin') && (
-              <div className="px-3 py-2 bg-purple-50 border border-purple-200 rounded-lg text-xs text-purple-700">
+              <div className="px-3 py-2 bg-brand/5 border border-brand/20 rounded-lg text-xs text-brand">
                 Administrators have full access to all departments and system settings.
               </div>
             )}

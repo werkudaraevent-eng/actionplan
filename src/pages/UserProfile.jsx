@@ -41,7 +41,7 @@ export default function UserProfile() {
 
   // Get role badge styling
   const getRoleBadge = () => {
-    if (isAdmin) return { bg: 'bg-purple-50', text: 'text-purple-700', ring: 'ring-purple-200', dot: 'bg-purple-500' };
+    if (isAdmin) return { bg: 'bg-brand/5', text: 'text-brand', ring: 'ring-brand/20', dot: 'bg-brand' };
     if (isExecutive) return { bg: 'bg-indigo-50', text: 'text-indigo-700', ring: 'ring-indigo-200', dot: 'bg-indigo-500' };
     if (isLeader) return { bg: 'bg-blue-50', text: 'text-blue-700', ring: 'ring-blue-200', dot: 'bg-blue-500' };
     return { bg: 'bg-gray-50', text: 'text-gray-600', ring: 'ring-gray-200', dot: 'bg-gray-400' };

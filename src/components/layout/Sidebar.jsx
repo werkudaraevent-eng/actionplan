@@ -2,13 +2,14 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, ChevronRight, History, Shield, Gavel, Crown, Globe, ScrollText, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, ChevronRight, History, Shield, Gavel, Crown, Globe, ScrollText, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen, Target } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useDepartmentContext } from '../../context/DepartmentContext';
 import { useCompanyContext } from '../../context/CompanyContext';
 import { useDepartments } from '../../hooks/useDepartments';
 import { useDivisions } from '../../hooks/useDivisions';
 import { usePermission } from '../../hooks/usePermission';
+import { useMyFocusAreas } from '../../hooks/useMyFocusAreas';
 import { supabase } from '../../lib/supabase';
 import { getLatestVersion } from '../../data/changelog';
 import { CORPORATE_THEME, SANDBOX_THEME, getSavedSidebarCollapsed, saveSidebarCollapsed, getSavedDeptsOpen, saveDeptsOpen } from '../../data/sidebarThemes';
@@ -106,6 +107,8 @@ export default function Sidebar() {
   const { currentDept, accessibleDepts, switchDept, hasMultipleDepts } = useDepartmentContext();
   const { can } = usePermission();
   const { companies, activeCompanyId, activeCompany, setActiveCompanyId, canSwitchCompany, isHoldingContext, isSandbox } = useCompanyContext();
+  // Focus area PICs get their grading page in the workspace menu (admins grade everywhere already).
+  const { isPic: isFocusAreaPic } = useMyFocusAreas(isHoldingContext ? null : activeCompanyId);
 
   // MULTI-TENANT: Use company-scoped departments for the sidebar list
   // This is the same hook used by DepartmentContext, scoped to activeCompanyId
@@ -572,6 +575,10 @@ export default function Sidebar() {
                   <ChevronDown className={`absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 ${theme.textMuted} pointer-events-none`} aria-hidden="true" />
                 </div>
               </div>
+            )}
+
+            {isFocusAreaPic && (
+              <NavItem {...navProps} to="/focus-area-review" icon={Target} label="Focus Area Review" active={isActive('/focus-area-review')} />
             )}
 
             {isStaff ? (

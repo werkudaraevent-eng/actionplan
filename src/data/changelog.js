@@ -13,6 +13,19 @@
 
 export const CHANGELOG = [
   {
+    version: '1.38.0',
+    date: '2026-12-17',
+    title: 'Focus Area PICs Grade Their Focus Areas',
+    changes: [
+      { type: 'feature', description: 'Admins can appoint a PIC for each focus area in Admin Settings → Focus Area PICs. The PIC grades the submitted plans of that focus area in every department, including their own' },
+      { type: 'feature', description: 'New Focus Area Review page for PICs: plans to grade, graded, not submitted yet, and from before the start year, with search and a department filter' },
+      { type: 'feature', description: 'Focus area grading starts with the 2027 plans. The first year can be changed per company; earlier plans stay with the admin' },
+      { type: 'feature', description: 'One PIC per focus area by default. Turn on "More than one PIC per focus area" to appoint more' },
+      { type: 'improvement', description: 'Admins can still grade any plan, so nothing waits when a PIC is away' },
+      { type: 'security', description: 'On plans a PIC cannot otherwise edit, the PIC can change only the grading fields, and scores are set only through the grading check on the server' },
+    ],
+  },
+  {
     version: '1.37.1',
     date: '2026-12-17',
     title: 'Only Graders Can Grade',

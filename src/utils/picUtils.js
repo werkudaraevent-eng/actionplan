@@ -218,10 +218,16 @@ export function isUserPicOfPlan(plan, profile) {
  * Defaults for system_settings.scoring_policies. A key missing from the stored JSONB
  * falls back to these, so companies saved before a key existed keep the old behaviour.
  * - require_evidence_not_achieved: Not Achieved needs at least one evidence attachment.
+ * - allow_multiple_focus_area_pics: more than one grader (PIC) per focus area.
+ * - focus_area_pic_start_year: first plan year graded by focus area PICs instead of the admin.
+ *   The database reads the same two keys (company_allows_multiple_focus_area_pics,
+ *   focus_area_pic_start_year), with the same defaults.
  */
 export const DEFAULT_SCORING_POLICIES = Object.freeze({
     allow_multiple_pics: true,
     require_evidence_not_achieved: true,
+    allow_multiple_focus_area_pics: false,
+    focus_area_pic_start_year: 2027,
 });
 
 export function normalizeScoringPolicies(raw) {
@@ -229,6 +235,12 @@ export function normalizeScoringPolicies(raw) {
     return {
         allow_multiple_pics: policies.allow_multiple_pics ?? DEFAULT_SCORING_POLICIES.allow_multiple_pics,
         require_evidence_not_achieved: policies.require_evidence_not_achieved ?? DEFAULT_SCORING_POLICIES.require_evidence_not_achieved,
+        allow_multiple_focus_area_pics: typeof policies.allow_multiple_focus_area_pics === 'boolean'
+            ? policies.allow_multiple_focus_area_pics
+            : DEFAULT_SCORING_POLICIES.allow_multiple_focus_area_pics,
+        focus_area_pic_start_year: Number.isInteger(policies.focus_area_pic_start_year)
+            ? policies.focus_area_pic_start_year
+            : DEFAULT_SCORING_POLICIES.focus_area_pic_start_year,
     };
 }
 

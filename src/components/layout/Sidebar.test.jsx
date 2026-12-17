@@ -30,6 +30,8 @@ vi.mock('../../hooks/useDivisions', () => ({ useDivisions: () => ({ divisions: [
 vi.mock('../../hooks/usePermission', () => ({ usePermission: () => ({ can: () => false }) }));
 vi.mock('../common/Toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock('../../lib/supabase', () => ({ supabase: null }));
+let focusAreas = { isPic: false };
+vi.mock('../../hooks/useMyFocusAreas', () => ({ useMyFocusAreas: () => focusAreas }));
 
 const { default: Sidebar } = await import('./Sidebar');
 
@@ -245,5 +247,20 @@ describe('Sidebar on a screen under 1280px', () => {
     localStorage.setItem('sidebar_collapsed', 'true');
     const { container } = render(<Sidebar />);
     expect(container.firstChild.className).toContain('min-w-16');
+  });
+});
+
+describe('Sidebar focus area review', () => {
+  beforeEach(() => { localStorage.clear(); auth = STAFF; });
+  afterEach(() => { cleanup(); focusAreas = { isPic: false }; });
+
+  it('shows Focus Area Review only to a focus area PIC', () => {
+    render(<Sidebar />);
+    expect(screen.queryByRole('link', { name: 'Focus Area Review' })).not.toBeInTheDocument();
+    cleanup();
+
+    focusAreas = { isPic: true };
+    render(<Sidebar />);
+    expect(screen.getByRole('link', { name: 'Focus Area Review' })).toHaveAttribute('href', '/focus-area-review');
   });
 });

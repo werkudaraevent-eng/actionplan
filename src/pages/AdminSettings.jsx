@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Settings, Building2, Target, History, Plus, Pencil, Trash2, Save, X, Loader2, Upload, Download, User, UserPlus, Users, List, ToggleLeft, ToggleRight, ChevronUp, ChevronDown, Database, AlertTriangle, FileSpreadsheet, Shield, ShieldAlert, Lock, Calendar, RefreshCw, Mail, Star, Power, Megaphone, ArrowRightLeft, Paperclip } from 'lucide-react';
+import { Settings, Building2, Target, History, Plus, Pencil, Trash2, Save, X, Loader2, Upload, Download, User, UserPlus, Users, List, ToggleLeft, ToggleRight, ChevronUp, ChevronDown, Database, AlertTriangle, FileSpreadsheet, Shield, ShieldAlert, Lock, Calendar, RefreshCw, Mail, Star, Power, Megaphone, ArrowRightLeft, Paperclip, UserCheck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import * as XLSX from 'xlsx';
 import Papa from 'papaparse';
@@ -19,12 +19,14 @@ import { useCompanyContext } from '../context/CompanyContext';
 import { buildDivisionSettings, filterCompanyRows } from '../utils/divisionManagementUtils';
 import { getCarryOverLevel } from '../utils/resolutionWizardUtils';
 import { DEFAULT_SCORING_POLICIES, normalizeScoringPolicies } from '../utils/picUtils';
+import FocusAreaPicsTab from '../components/settings/FocusAreaPicsTab';
 
 const TABS = [
   { id: 'departments', label: 'Departments', icon: Building2 },
   { id: 'targets', label: 'Company Targets', icon: Target },
   { id: 'historical', label: 'Historical Data', icon: History },
   { id: 'dropdowns', label: 'Dropdown Options', icon: List },
+  { id: 'focus-area-pics', label: 'Focus Area PICs', icon: UserCheck },
   { id: 'data', label: 'Data Management', icon: Database },
   { id: 'system', label: 'System', icon: Shield },
   { id: 'email', label: 'Email & Notifications', icon: Mail },
@@ -92,6 +94,7 @@ export default function AdminSettings({ onNavigateToUsers }) {
         {activeTab === 'targets' && <TargetsTab />}
         {activeTab === 'historical' && <HistoricalTab />}
         {activeTab === 'dropdowns' && <DropdownOptionsTab />}
+        {activeTab === 'focus-area-pics' && <FocusAreaPicsTab />}
         {activeTab === 'data' && <DataManagementTab />}
         {activeTab === 'system' && <SystemSettingsTab />}
         {activeTab === 'email' && <EmailSettingsSection />}

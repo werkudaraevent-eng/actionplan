@@ -20,14 +20,17 @@ const describeError = (error) => {
 };
 
 /**
- * Admin Settings → Focus Area PICs. Appoints who grades each focus area, and holds the
- * two company policies that go with it (one or more PICs, first plan year).
+ * Admin Settings → Focus Areas. Appoints who grades each focus area, holds the two company
+ * policies that go with it (one or more PICs, first plan year), and files strategies under
+ * their focus area.
  */
 export default function FocusAreaPicsTab() {
   const { activeCompanyId, isHoldingContext } = useCompanyContext();
   const { toast } = useToast();
   const [areas, setAreas] = useState([]);
   const [pics, setPics] = useState([]);
+  const [strategies, setStrategies] = useState([]);
+  const [busyStrategy, setBusyStrategy] = useState(null);
   const [people, setPeople] = useState([]);
   const [policies, setPolicies] = useState(normalizeScoringPolicies(null));
   const [startYearInput, setStartYearInput] = useState('');
@@ -39,14 +42,17 @@ export default function FocusAreaPicsTab() {
     if (!activeCompanyId || isHoldingContext) { setLoading(false); return; }
     setLoading(true);
     try {
-      const [areaRes, picRes, peopleRes, settingsRes] = await Promise.all([
+      const [areaRes, picRes, peopleRes, settingsRes, strategyRes] = await Promise.all([
         supabase.from('master_options').select('id, label, sort_order').eq('company_id', activeCompanyId)
           .eq('category', 'AREA_OF_FOCUS').eq('is_active', true).order('sort_order', { ascending: true }),
         supabase.from('focus_area_pics').select('id, focus_area_id, user_id').eq('company_id', activeCompanyId),
         supabase.from('profiles').select('id, full_name, role, department_code').eq('company_id', activeCompanyId).order('full_name'),
         supabase.from('system_settings').select('scoring_policies').eq('company_id', activeCompanyId).maybeSingle(),
+        supabase.from('dropdown_options').select('id, label, focus_area_id, sort_order').eq('company_id', activeCompanyId)
+          .eq('category', 'goal').eq('is_active', true).order('sort_order', { ascending: true }),
       ]);
-      for (const res of [areaRes, picRes, peopleRes, settingsRes]) if (res.error) throw res.error;
+      for (const res of [areaRes, picRes, peopleRes, settingsRes, strategyRes]) if (res.error) throw res.error;
+      setStrategies(strategyRes.data || []);
       setAreas((areaRes.data || []).filter((area) => area.label !== 'Other'));
       setPics(picRes.data || []);
       setPeople((peopleRes.data || []).filter((person) => (person.role || '').toLowerCase() !== 'holding_admin'));
@@ -122,6 +128,20 @@ export default function FocusAreaPicsTab() {
       await load();
     } finally {
       setBusyArea(null);
+    }
+  };
+
+  const setStrategyArea = async (strategy, focusAreaId) => {
+    setBusyStrategy(strategy.id);
+    try {
+      const { error } = await supabase.from('dropdown_options')
+        .update({ focus_area_id: focusAreaId || null }).eq('id', strategy.id);
+      if (error) throw error;
+      setStrategies((prev) => prev.map((row) => (row.id === strategy.id ? { ...row, focus_area_id: focusAreaId || null } : row)));
+    } catch (error) {
+      toast({ title: 'Could not file the strategy', description: describeError(error), variant: 'error' });
+    } finally {
+      setBusyStrategy(null);
     }
   };
 
@@ -260,6 +280,37 @@ export default function FocusAreaPicsTab() {
           })}
         </ul>
       )}
+
+      <div className="pt-2">
+        <h2 className="text-lg font-semibold text-gray-900">Strategies by focus area</h2>
+        <p className="text-sm text-gray-600 mt-1">
+          File each strategy under its focus area. In the plan form, choosing a focus area then offers only its
+          strategies, plus the ones not filed yet. Strategies themselves are added under Dropdown Options.
+        </p>
+        {strategies.length === 0 ? (
+          <p className="text-sm text-gray-600 mt-3">No strategies yet.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-gray-100 border border-gray-200 rounded-xl bg-white">
+            {strategies.map((strategy) => (
+              <li key={strategy.id} className="p-3 flex flex-col md:flex-row md:items-center gap-2">
+                <span className="flex-1 text-sm text-gray-900">{strategy.label}</span>
+                <label className="md:w-80">
+                  <span className="sr-only">Focus area of {strategy.label}</span>
+                  <select
+                    value={strategy.focus_area_id || ''}
+                    disabled={busyStrategy === strategy.id}
+                    onChange={(event) => setStrategyArea(strategy, event.target.value)}
+                    className={`w-full px-3 py-1.5 border rounded-lg bg-white text-sm ${strategy.focus_area_id ? 'border-gray-300' : 'border-amber-300'}`}
+                  >
+                    <option value="">Not filed yet</option>
+                    {areas.map((area) => <option key={area.id} value={area.id}>{area.label}</option>)}
+                  </select>
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

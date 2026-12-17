@@ -18,6 +18,7 @@ import EvidenceManager from './EvidenceManager';
 import CompletionRequirementsHint from './CompletionRequirementsHint';
 import SubsidiaryBanner from '../common/SubsidiaryBanner';
 import { useDialogA11y } from '../../hooks/useDialogA11y';
+import { strategiesForFocusArea, strategyFitsFocusArea } from '../../utils/strategyFocusAreaUtils';
 
 export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, editData, departmentCode, staffMode = false, onRecall }) {
   const { profile, isAdmin, isExecutive, isLeader, departmentCode: userDeptCode } = useAuth();
@@ -516,7 +517,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
       // MULTI-TENANT: Strict company_id filter to prevent cross-tenant leakage
       const { data: dropdownData, error: dropdownErr } = await supabase
         .from('dropdown_options')
-        .select('id, label, category, sort_order')
+        .select('id, label, category, sort_order, focus_area_id')
         .in('category', ['category', 'goal', 'action_plan'])
         .eq('is_active', true)
         .eq('company_id', activeCompanyId)
@@ -551,6 +552,12 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
       setLoadingDropdowns(false);
     }
   };
+
+  // Strategies of the chosen focus area, plus those not filed under any focus area yet.
+  const visibleGoalOptions = useMemo(
+    () => strategiesForFocusArea(goalOptions, areaFocusOptions, formData.area_focus),
+    [goalOptions, areaFocusOptions, formData.area_focus]
+  );
 
   // Filter staff by selected department - now handled by useDepartmentUsers hook
   // Sort users: Primary first, then Secondary (Access Rights)
@@ -1713,7 +1720,9 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                         } else if (val === '__CUSTOM__') {
                           setIsCustomAreaFocus(true);
                         } else {
-                          setFormData({ ...formData, area_focus: val });
+                          // A listed strategy filed under another focus area no longer fits.
+                          const keepGoal = strategyFitsFocusArea(formData.goal_strategy, goalOptions, areaFocusOptions, val);
+                          setFormData({ ...formData, area_focus: val, ...(keepGoal ? {} : { goal_strategy: '' }) });
                         }
                       }}
                       className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-blue-600 bg-white"
@@ -1762,7 +1771,7 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                   </div>
                 ) : (
                   <select
-                    value={goalOptions.some(o => o.label === formData.goal_strategy) ? formData.goal_strategy : (formData.goal_strategy ? '__CUSTOM__' : '')}
+                    value={visibleGoalOptions.some(o => o.label === formData.goal_strategy) ? formData.goal_strategy : (formData.goal_strategy ? '__CUSTOM__' : '')}
                     onChange={(e) => {
                       const val = e.target.value;
                       if (val === '__CUSTOM_ENTRY__') {
@@ -1780,10 +1789,10 @@ export default function ActionPlanModal({ isOpen, onClose, onSave, onCarryOver, 
                     required={!isCustomGoal}
                   >
                     <option value="">Select strategy...</option>
-                    {goalOptions.map((opt) => (
+                    {visibleGoalOptions.map((opt) => (
                       <option key={opt.id} value={opt.label}>{opt.label}</option>
                     ))}
-                    {formData.goal_strategy && !goalOptions.some(o => o.label === formData.goal_strategy) && (
+                    {formData.goal_strategy && !visibleGoalOptions.some(o => o.label === formData.goal_strategy) && (
                       <option value="__CUSTOM__">{formData.goal_strategy}</option>
                     )}
                     <option value="__CUSTOM_ENTRY__" className="text-blue-700">+ Type Custom Strategy...</option>

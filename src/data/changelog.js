@@ -13,6 +13,16 @@
 
 export const CHANGELOG = [
   {
+    version: '1.37.1',
+    date: '2026-12-17',
+    title: 'Only Graders Can Grade',
+    changes: [
+      { type: 'security', description: 'Grading is now checked on the server: only an admin of the plan\'s company or a holding admin can grade a plan. Before, the grade button was hidden from other users but the server accepted a grade from anyone' },
+      { type: 'fix', description: 'The reviewer saved on a graded plan is always the person who graded it' },
+      { type: 'fix', description: 'Strict grading uses the pass thresholds of the plan\'s own company. It used Werkudara\'s settings for every company' },
+    ],
+  },
+  {
     version: '1.37.0',
     date: '2026-12-17',
     title: 'Calmer Colors and a Sidebar That Fits Smaller Laptops',

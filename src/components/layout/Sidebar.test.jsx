@@ -211,3 +211,39 @@ describe('Admin department list', () => {
     expect(screen.getByRole('button', { name: 'Show all 3 departments' })).toBeInTheDocument();
   });
 });
+
+describe('Sidebar on a screen under 1280px', () => {
+  const setNarrow = (matches) => {
+    window.matchMedia = vi.fn().mockImplementation((query) => ({
+      matches: query.includes('max-width: 1279px') ? matches : false,
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    }));
+  };
+  beforeEach(() => localStorage.clear());
+  afterEach(() => {
+    cleanup();
+    delete window.matchMedia;
+  });
+
+  it('starts as a rail', () => {
+    setNarrow(true);
+    const { container } = render(<Sidebar />);
+    expect(container.firstChild.className).toContain('min-w-16');
+  });
+
+  it('keeps its own choice, apart from the wide screen one', () => {
+    setNarrow(true);
+    render(<Sidebar />);
+    fireEvent.click(screen.getByRole('button', { name: /Expand sidebar/i }));
+    expect(localStorage.getItem('sidebar_collapsed_narrow')).toBe('false');
+    expect(localStorage.getItem('sidebar_collapsed')).toBeNull();
+
+    cleanup();
+    setNarrow(false);
+    localStorage.setItem('sidebar_collapsed', 'true');
+    const { container } = render(<Sidebar />);
+    expect(container.firstChild.className).toContain('min-w-16');
+  });
+});

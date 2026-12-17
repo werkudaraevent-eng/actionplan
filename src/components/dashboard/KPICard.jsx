@@ -100,7 +100,7 @@ export default function KPICard({
         <div className={`${isCompact ? 'w-8 h-8' : 'w-10 h-10'} ${toneClass} rounded-lg flex items-center justify-center shrink-0`}>
           {Icon && <Icon className={isCompact ? 'w-4 h-4' : 'w-5 h-5'} aria-hidden="true" />}
         </div>
-        <p className={`flex-1 min-w-0 self-center text-gray-600 font-medium leading-snug line-clamp-2 ${isCompact ? 'text-xs' : 'text-sm'}`}>{label}</p>
+        <p className={`flex-1 min-w-0 self-center text-gray-600 font-medium leading-snug line-clamp-3 ${isCompact ? 'text-xs' : 'text-sm'}`}>{label}</p>
       </div>
       <div className="mt-2 flex items-center justify-between gap-2">
         <p className={`font-bold tabular-nums leading-none ${featured ? 'text-3xl text-brand' : isCompact ? 'text-2xl' : 'text-3xl'}`}>{value}</p>

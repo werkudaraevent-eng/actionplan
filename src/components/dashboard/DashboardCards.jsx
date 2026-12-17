@@ -132,7 +132,7 @@ export default function DashboardCards({
   // Dynamic gradient for Verification Score based on performance
   const getScoreGradient = (score) => {
     if (score === null) return 'from-gray-400 to-gray-500';
-    if (score >= 80) return 'from-purple-500 to-purple-600';
+    if (score >= 80) return 'from-emerald-500 to-emerald-600';
     if (score >= 60) return 'from-amber-500 to-amber-600';
     return 'from-red-500 to-red-600';
   };

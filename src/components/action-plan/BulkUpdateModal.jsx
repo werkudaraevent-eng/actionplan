@@ -280,8 +280,8 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
         <div className="p-6 border-b border-gray-100 shrink-0 bg-white rounded-t-2xl">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                <RefreshCw className="w-5 h-5 text-purple-600" />
+              <div className="w-10 h-10 bg-brand/10 rounded-lg flex items-center justify-center">
+                <RefreshCw className="w-5 h-5 text-brand" />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-gray-800">Universal Bulk Update</h2>
@@ -327,7 +327,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
               <div>
                 <p className="text-sm font-medium text-gray-700 mb-2">Upload Your File</p>
                 <div
-                  className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer ${dragActive ? 'border-purple-500 bg-purple-50' : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
+                  className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer ${dragActive ? 'border-brand bg-brand/5' : 'border-gray-300 hover:border-gray-400 hover:bg-gray-50'
                     }`}
                   onDragEnter={handleDrag}
                   onDragLeave={handleDrag}
@@ -345,7 +345,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                   <Upload className="w-10 h-10 text-gray-500 mx-auto mb-3" />
                   {file ? (
                     <div>
-                      <p className="text-sm text-purple-600 font-medium">{file.name}</p>
+                      <p className="text-sm text-brand font-medium">{file.name}</p>
                       <p className="text-xs text-gray-500 mt-1">Click to change file</p>
                     </div>
                   ) : (
@@ -372,11 +372,11 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
                 </p>
               </div>
 
-              <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-                <p className="text-sm font-medium text-purple-800 mb-2">Columns to Update:</p>
+              <div className="bg-brand/5 border border-brand/20 rounded-lg p-4">
+                <p className="text-sm font-medium text-brand mb-2">Columns to Update:</p>
                 <div className="flex flex-wrap gap-2">
                   {columnsToUpdate.map(col => (
-                    <span key={col} className="px-2.5 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-medium">
+                    <span key={col} className="px-2.5 py-1 bg-brand/10 text-brand rounded-full text-xs font-medium">
                       {col}
                     </span>
                   ))}
@@ -427,7 +427,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
           {/* Step 3: Processing */}
           {step === 3 && (
             <div className="text-center py-8">
-              <Loader2 className="w-12 h-12 text-purple-500 animate-spin mx-auto mb-4" />
+              <Loader2 className="w-12 h-12 text-brand animate-spin mx-auto mb-4" />
               <p className="text-gray-700 font-medium mb-2">Processing Updates...</p>
               <p className="text-sm text-gray-500 mb-4">
                 Updating {parsedData.length} records in batches of {BATCH_SIZE}
@@ -436,7 +436,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
               {/* Progress Bar */}
               <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
                 <div
-                  className="bg-purple-600 h-3 rounded-full transition-all duration-300"
+                  className="bg-brand h-3 rounded-full transition-all duration-300"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -516,7 +516,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
               </button>
               <button
                 onClick={processUpdate}
-                className="flex-1 py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors font-medium"
+                className="flex-1 py-2.5 bg-brand text-white rounded-lg hover:bg-brand/90 transition-colors font-medium"
               >
                 Update {parsedData.length} Records
               </button>
@@ -533,7 +533,7 @@ export default function BulkUpdateModal({ isOpen, onClose, onUpdateComplete }) {
               </button>
               <button
                 onClick={handleClose}
-                className="flex-1 py-2.5 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+                className="flex-1 py-2.5 bg-brand text-white rounded-lg hover:bg-brand/90 transition-colors"
               >
                 Done
               </button>

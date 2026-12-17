@@ -26,8 +26,8 @@ export const CORPORATE_THEME = {
   // The line between groups in the icon rail. A background, not a border colour: the
   // rule is an empty 1px box, so a border class left it invisible.
   rule: 'bg-white/15',
-  logoFallbackFrom: 'from-blue-400',
-  logoFallbackTo: 'to-[#02378D]',
+  // A plain mark when a company has no logo_url: the company's initial on a flat tile.
+  logoFallback: 'bg-white/15',
 };
 
 // Sandbox companies get amber, so nobody mistakes test data for the real thing.
@@ -47,19 +47,25 @@ export const SANDBOX_THEME = {
   badgeBg: 'bg-amber-900/30',
   divider: 'border-amber-700/50',
   rule: 'bg-amber-600/60',
-  logoFallbackFrom: 'from-amber-500',
-  logoFallbackTo: 'to-amber-700',
+  logoFallback: 'bg-amber-600',
 };
 
 // Collapsed sidebar preference: a per-device display choice, not something that belongs
 // to the account. Someone who narrows the sidebar on a small laptop should not have it
 // narrowed on their desktop.
-export function getSavedSidebarCollapsed() {
-  return localStorage.getItem('sidebar_collapsed') === 'true';
+//
+// Kept separately for wide screens and for screens under 1280px. With nothing saved, a
+// wide screen starts with the full sidebar and a narrow one with the rail.
+const COLLAPSED_KEYS = { wide: 'sidebar_collapsed', narrow: 'sidebar_collapsed_narrow' };
+
+export function getSavedSidebarCollapsed(screen = 'wide') {
+  const saved = localStorage.getItem(COLLAPSED_KEYS[screen]);
+  if (saved === null) return screen === 'narrow';
+  return saved === 'true';
 }
 
-export function saveSidebarCollapsed(collapsed) {
-  localStorage.setItem('sidebar_collapsed', collapsed ? 'true' : 'false');
+export function saveSidebarCollapsed(screen, collapsed) {
+  localStorage.setItem(COLLAPSED_KEYS[screen], collapsed ? 'true' : 'false');
 }
 
 // Whether the admin department list is unfolded. Same kind of choice as the rail: it

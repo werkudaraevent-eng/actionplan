@@ -240,7 +240,7 @@ export default function ReportStatusMenu({
         );
       case 'ready':
         return (
-          <span className="text-xs text-violet-600 font-medium">
+          <span className="text-xs text-brand font-medium">
             Ready
           </span>
         );
@@ -304,7 +304,7 @@ export default function ReportStatusMenu({
         <button
           onClick={() => handleSubmit(monthData.month)}
           disabled={submitting || disabled}
-          className="px-2.5 py-1 text-xs font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
+          className="px-2.5 py-1 text-xs font-semibold text-white bg-brand hover:bg-brand/90 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
         >
           {isLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Send className="w-3 h-3" />}
           Submit
@@ -365,7 +365,7 @@ export default function ReportStatusMenu({
             {summary.lockedNeedAttention}
           </span>
         ) : summary.ready > 0 ? (
-          <span className="px-1.5 py-0.5 text-xs font-bold bg-violet-600 text-white rounded-full leading-none">
+          <span className="px-1.5 py-0.5 text-xs font-bold bg-brand text-white rounded-full leading-none">
             {summary.ready}
           </span>
         ) : null}

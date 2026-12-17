@@ -160,7 +160,7 @@ export default function GlobalStatsGrid({
               <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs">
                 {stats.assessablePending > 0 ? (
                   <span
-                    className="text-xs text-gray-900 font-bold whitespace-nowrap"
+                    className="text-xs text-gray-900 font-bold"
                     title={`${stats.claimedCompletionRate}% if the ${stats.assessablePending} plans claimed Achieved are graded`}
                   >
                     {stats.assessableAwaitingGrading > 0 && `${stats.assessableAwaitingGrading} to grade`}
@@ -306,15 +306,16 @@ export default function GlobalStatsGrid({
               </span>
               <span className="text-xs text-gray-500 whitespace-nowrap">of Total</span>
             </div>
-            <div className="flex items-center gap-1.5 text-xs font-semibold">
-              <span className="text-emerald-700">{stats.verifiedAchieved} verified</span>
+            {/* One line each: side by side, a narrow card broke them into "2 to / grade". */}
+            <ul className="space-y-0.5 text-xs font-semibold">
+              <li className="text-emerald-700 whitespace-nowrap">{stats.verifiedAchieved} verified</li>
               {stats.awaitingGrading > 0 && (
-                <span className="text-amber-700">{stats.awaitingGrading} to grade</span>
+                <li className="text-amber-700 whitespace-nowrap">{stats.awaitingGrading} to grade</li>
               )}
               {stats.awaitingSubmission > 0 && (
-                <span className="text-gray-500">{stats.awaitingSubmission} not submitted</span>
+                <li className="text-gray-600 whitespace-nowrap">{stats.awaitingSubmission} not submitted</li>
               )}
-            </div>
+            </ul>
           </div>
         )}
         tooltipContent={

@@ -1258,7 +1258,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
               <div className="flex bg-white rounded-lg p-1 shadow-sm border border-gray-200">
                 <button
                   onClick={() => setIsCompletionView(false)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${!isCompletionView ? 'bg-purple-100 text-purple-700 shadow-sm' : 'text-gray-500 hover:bg-gray-50'}`}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${!isCompletionView ? 'bg-brand/10 text-brand shadow-sm' : 'text-gray-500 hover:bg-gray-50'}`}
                 >
                   Score
                 </button>
@@ -1277,7 +1277,7 @@ export default function DepartmentDashboard({ departmentCode, onNavigate }) {
             <div className="flex items-center gap-2 flex-wrap text-xs">
               <span className="text-gray-500">Active:</span>
               {selectedYear !== CURRENT_YEAR && (
-                <span className="px-2 py-1 bg-purple-50 text-purple-700 rounded-full">
+                <span className="px-2 py-1 bg-brand/5 text-brand rounded-full">
                   {selectedYear}
                 </span>
               )}

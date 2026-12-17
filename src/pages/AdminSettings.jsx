@@ -1463,10 +1463,10 @@ function DataManagementTab() {
       />
 
       {/* Universal Bulk Update Section */}
-      <div className="bg-white p-6 rounded-xl border border-purple-200">
+      <div className="bg-white p-6 rounded-xl border border-brand/20">
         <div className="flex items-start gap-4">
-          <div className="p-3 bg-purple-50 rounded-lg">
-            <RefreshCw className="w-6 h-6 text-purple-600" />
+          <div className="p-3 bg-brand/5 rounded-lg">
+            <RefreshCw className="w-6 h-6 text-brand" />
           </div>
           <div className="flex-1">
             <h3 className="text-lg font-bold text-gray-800">Universal Bulk Update</h3>
@@ -1475,9 +1475,9 @@ function DataManagementTab() {
             </p>
 
             {/* Info Box */}
-            <div className="mt-4 p-3 bg-purple-50 border border-purple-200 rounded-lg">
-              <p className="text-xs text-purple-700">
-                <strong>How it works:</strong> Your Excel file must have an <code className="bg-purple-100 px-1 rounded">id</code> column (UUID).
+            <div className="mt-4 p-3 bg-brand/5 border border-brand/20 rounded-lg">
+              <p className="text-xs text-brand">
+                <strong>How it works:</strong> Your Excel file must have an <code className="bg-brand/10 px-1 rounded">id</code> column (UUID).
                 Any other column names will be matched to database columns and updated.
               </p>
             </div>
@@ -1486,14 +1486,14 @@ function DataManagementTab() {
             <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Step 1: Export Template */}
               <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1.5"><Download className="w-4 h-4 text-purple-500" /> Step 1: Get Template</p>
+                <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1.5"><Download className="w-4 h-4 text-brand" /> Step 1: Get Template</p>
                 <p className="text-xs text-gray-500 mb-3">
                   Download a template with IDs and reference columns. Add your update columns.
                 </p>
                 <button
                   onClick={handleExportForBulkUpdate}
                   disabled={plans.length === 0}
-                  className="w-full px-4 py-2 border border-purple-400 text-purple-600 font-medium rounded-lg hover:bg-purple-50 flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  className="w-full px-4 py-2 border border-brand/50 text-brand font-medium rounded-lg hover:bg-brand/5 flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
                 >
                   <FileSpreadsheet className="w-4 h-4" />
                   Export IDs Template
@@ -1502,13 +1502,13 @@ function DataManagementTab() {
 
               {/* Step 2: Upload Update File */}
               <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1.5"><Upload className="w-4 h-4 text-purple-500" /> Step 2: Upload Updates</p>
+                <p className="text-sm font-semibold text-gray-700 mb-2 flex items-center gap-1.5"><Upload className="w-4 h-4 text-brand" /> Step 2: Upload Updates</p>
                 <p className="text-xs text-gray-500 mb-3">
                   Upload your filled Excel file to update matching records.
                 </p>
                 <button
                   onClick={() => setShowBulkUpdateModal(true)}
-                  className="w-full px-4 py-2 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 flex items-center justify-center gap-2 transition-colors"
+                  className="w-full px-4 py-2 bg-brand text-white font-medium rounded-lg hover:bg-brand/90 flex items-center justify-center gap-2 transition-colors"
                 >
                   <Upload className="w-4 h-4" />
                   Upload Update File
@@ -2437,10 +2437,10 @@ function SystemSettingsTab() {
 
       {/* Grading Strategy Configuration */}
       <div className="bg-white rounded-xl border border-gray-100 overflow-hidden">
-        <div className="p-5 border-b border-gray-100 bg-purple-50">
+        <div className="p-5 border-b border-gray-100 bg-brand/5">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 bg-purple-100 rounded-lg">
-              <Star className="w-5 h-5 text-purple-600" />
+            <div className="p-2.5 bg-brand/10 rounded-lg">
+              <Star className="w-5 h-5 text-brand" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-gray-800">Grading Strategy Configuration</h3>
@@ -2453,12 +2453,12 @@ function SystemSettingsTab() {
 
         <div className="p-5 space-y-5">
           {/* Strict Mode Toggle */}
-          <div className="flex items-start gap-4 bg-purple-50/50 rounded-xl p-4 border border-purple-200">
+          <div className="flex items-start gap-4 bg-brand/5 rounded-xl p-4 border border-brand/20">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-1">
                 <label className="font-semibold text-gray-800">Strict Grading Mode</label>
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${gradingSettings.is_strict_grading_enabled
-                  ? 'bg-purple-100 text-purple-700'
+                  ? 'bg-brand/10 text-brand'
                   : 'bg-gray-200 text-gray-600'
                   }`}>
                   {gradingSettings.is_strict_grading_enabled ? 'STRICT' : 'FLEXIBLE'}
@@ -2473,7 +2473,7 @@ function SystemSettingsTab() {
             <button
               onClick={() => setGradingSettings(prev => ({ ...prev, is_strict_grading_enabled: !prev.is_strict_grading_enabled }))}
               className={`p-1 rounded-lg transition-all flex-shrink-0 ${gradingSettings.is_strict_grading_enabled
-                ? 'text-purple-600 hover:bg-purple-100'
+                ? 'text-brand hover:bg-brand/10'
                 : 'text-gray-500 hover:bg-gray-100'
                 }`}
             >

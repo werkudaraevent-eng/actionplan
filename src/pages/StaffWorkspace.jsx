@@ -16,6 +16,7 @@ import NeedsUpdatePanel from '../components/action-plan/NeedsUpdatePanel';
 import UnifiedPageHeader from '../components/layout/UnifiedPageHeader';
 import { useToast } from '../components/common/Toast';
 import { supabase, withTimeout } from '../lib/supabase';
+import { scrollBehavior } from '../utils/motion';
 
 // Month order for YTD calculations and sorting
 const MONTH_ORDER = {
@@ -489,7 +490,7 @@ export default function StaffWorkspace() {
 
     // Smooth scroll to table after a brief delay for filter to apply
     setTimeout(() => {
-      tableRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      tableRef.current?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     }, 100);
   };
 

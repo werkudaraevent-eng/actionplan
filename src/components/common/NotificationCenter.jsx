@@ -32,8 +32,8 @@ const NOTIFICATION_CONFIG = {
   },
   MENTION: { 
     icon: AtSign, 
-    color: 'text-purple-500', 
-    bgColor: 'bg-purple-100',
+    color: 'text-teal-600', 
+    bgColor: 'bg-teal-100',
     label: 'Mention',
     tier: 'standard',
   },

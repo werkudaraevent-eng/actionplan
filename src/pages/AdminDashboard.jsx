@@ -1667,7 +1667,7 @@ export default function AdminDashboard({ onNavigate }) {
               <div className="flex bg-white rounded-lg p-1 shadow-sm border border-gray-200">
                 <button
                   onClick={() => setIsCompletionView(false)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${!isCompletionView ? 'bg-purple-100 text-purple-700 shadow-sm' : 'text-gray-500 hover:bg-gray-50'}`}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all ${!isCompletionView ? 'bg-brand/10 text-brand shadow-sm' : 'text-gray-500 hover:bg-gray-50'}`}
                 >
                   Score
                 </button>
@@ -1686,7 +1686,7 @@ export default function AdminDashboard({ onNavigate }) {
             <div className="flex items-center gap-2 flex-wrap text-xs">
               <span className="text-gray-500">Active:</span>
               {selectedYear !== CURRENT_YEAR && (
-                <span className="px-2 py-1 bg-purple-50 text-purple-700 rounded-full">
+                <span className="px-2 py-1 bg-brand/5 text-brand rounded-full">
                   {selectedYear}
                 </span>
               )}
@@ -1869,7 +1869,7 @@ export default function AdminDashboard({ onNavigate }) {
                     {/* Timeline Dot - Color coded by action type */}
                     <div className={`absolute left-0 top-1.5 h-4 w-4 rounded-full border-2 border-white shadow-sm flex items-center justify-center ${update.changeType?.includes('SUBMIT') ? 'bg-emerald-500' :
                       update.changeType?.includes('STATUS') ? 'bg-blue-500' :
-                        update.changeType?.includes('CREATE') ? 'bg-purple-500' :
+                        update.changeType?.includes('CREATE') ? 'bg-teal-500' :
                           update.changeType?.includes('UPDATE') ? 'bg-amber-500' :
                             'bg-gray-400'
                       }`}>
@@ -1900,7 +1900,7 @@ export default function AdminDashboard({ onNavigate }) {
                       <div className="flex items-center gap-1 mt-0.5">
                         <span className={`text-xs font-medium px-1.5 py-0.5 rounded ${update.changeType?.includes('SUBMIT') ? 'bg-emerald-50 text-emerald-700' :
                           update.changeType?.includes('STATUS') ? 'bg-blue-50 text-blue-700' :
-                            update.changeType?.includes('CREATE') ? 'bg-purple-50 text-purple-700' :
+                            update.changeType?.includes('CREATE') ? 'bg-teal-50 text-teal-700' :
                               update.changeType?.includes('UPDATE') ? 'bg-amber-50 text-amber-700' :
                                 'bg-gray-100 text-gray-600'
                           }`}>

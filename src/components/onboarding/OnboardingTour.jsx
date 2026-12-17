@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { scrollBehavior } from '../../utils/motion';
 
 const PADDING = 8;
 const CARD_WIDTH = 340;
@@ -70,7 +71,7 @@ export default function OnboardingTour({ steps = [], onFinish, onSkip }) {
   useLayoutEffect(() => {
     if (!step) return undefined;
     const el = step.target ? document.querySelector(`[data-tour="${step.target}"]`) : null;
-    if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (el) el.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
 
     // Let the smooth scroll land before measuring, or the highlight sits where the
     // element used to be.

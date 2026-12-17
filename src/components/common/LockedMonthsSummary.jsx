@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase';
 import { isPlanLocked, getLockDeadline } from '../../utils/lockUtils';
 import { useCompanyContext } from '../../context/CompanyContext';
 import LockContextModal from './LockContextModal';
+import { scrollBehavior } from '../../utils/motion';
 
 // Month order for sorting
 const MONTHS_ORDER = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -273,7 +274,7 @@ export default function LockedMonthsSummary({
                     if (onMonthClick) onMonthClick(month);
                     setTimeout(() => {
                       const tableEl = document.querySelector('[data-table-container]') || document.querySelector('table');
-                      if (tableEl) tableEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      if (tableEl) tableEl.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
                     }, 300);
                   }}
                   className="text-red-700 hover:text-red-900 font-bold underline bg-transparent border-none text-sm whitespace-nowrap flex-shrink-0 ml-4"

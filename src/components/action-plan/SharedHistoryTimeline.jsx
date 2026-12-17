@@ -13,9 +13,9 @@ import MentionText from '../common/MentionText';
 // Change type labels and styling for audit logs
 export const CHANGE_TYPE_LABELS = {
   'SUBMITTED_FOR_REVIEW': { label: 'Submitted to Admin', color: 'bg-blue-100 text-blue-700', icon: '📤' },
-  'MARKED_READY': { label: 'Marked Ready for Leader', color: 'bg-purple-100 text-purple-700', icon: '✅' },
+  'MARKED_READY': { label: 'Marked Ready for Leader', color: 'bg-teal-100 text-teal-700', icon: '✅' },
   'STATUS_UPDATE': { label: 'Status Changed', color: 'bg-amber-100 text-amber-700', icon: '🔄' },
-  'REMARK_UPDATE': { label: 'Remark Updated', color: 'bg-purple-100 text-purple-700', icon: '📝' },
+  'REMARK_UPDATE': { label: 'Remark Updated', color: 'bg-teal-100 text-teal-700', icon: '📝' },
   'OUTCOME_UPDATE': { label: 'Proof of Evidence Updated', color: 'bg-blue-100 text-blue-800', icon: '🔗' },
   'FULL_UPDATE': { label: 'Record Updated', color: 'bg-gray-100 text-gray-600', icon: '✏️' },
   'CREATED': { label: 'Created', color: 'bg-green-100 text-green-700', icon: '➕' },
@@ -38,7 +38,7 @@ export const CHANGE_TYPE_LABELS = {
   'ESCALATION_CHANGE': { label: 'Escalation Changed', color: 'bg-orange-100 text-orange-700', icon: '⬆️' },
   'RESCHEDULED': { label: 'Rescheduled', color: 'bg-indigo-100 text-indigo-700', icon: '📅' },
   'PLAN_DETAILS_UPDATED': { label: 'Plan Details Updated', color: 'bg-gray-100 text-gray-600', icon: '✏️' },
-  'RESOLUTION_CHANGED': { label: 'Follow-up Changed', color: 'bg-violet-100 text-violet-700', icon: '🔀' },
+  'RESOLUTION_CHANGED': { label: 'Follow-up Changed', color: 'bg-teal-100 text-teal-700', icon: '🔀' },
   'FORCED_RESOLUTION': { label: 'Forced Resolution', color: 'bg-orange-100 text-orange-700', icon: '⚡' },
   // Progress log type (for unified display)
   'PROGRESS_UPDATE': { label: 'Progress Update', color: 'bg-blue-100 text-blue-700', icon: '💬' },

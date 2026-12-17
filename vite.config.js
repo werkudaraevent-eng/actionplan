@@ -94,22 +94,9 @@ export default defineConfig({
     })
   ],
   build: {
-    // Split heavy chunks to optimize bundle size
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (id.includes('node_modules')) {
-            // Split PDF libraries into separate chunk
-            if (id.includes('jspdf') || id.includes('html2canvas')) {
-              return 'pdf-libs';
-            }
-            // Put other vendor libs in 'vendor'
-            return 'vendor';
-          }
-        }
-      }
-    },
-    // Increase warning limit to 1MB
+    // Each page is its own chunk (React.lazy in App.jsx), and Rollup moves chart,
+    // spreadsheet and PDF libraries into the chunks of the pages that use them.
+    // A catch-all 'vendor' chunk would put all of them back in the first download.
     chunkSizeWarningLimit: 1000
   }
 })

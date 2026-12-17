@@ -5,13 +5,14 @@ import { MemoryRouter } from 'react-router-dom';
 // The sidebar sits on top of three contexts, three hooks and Supabase realtime. None of
 // that is what collapsing does, so it is all stubbed and the test is left looking only at
 // what the rail is supposed to change. Routing is real: the menu is made of links.
-vi.mock('../../context/AuthContext', () => ({
-  useAuth: () => ({
-    profile: { id: 'u1', full_name: 'Bagus Contoh', role: 'staff' },
-    isAdmin: false, isHoldingAdmin: false, isExecutive: false,
-    isStaff: true, isLeader: false, departmentCode: 'SM', signOut: vi.fn(),
-  }),
-}));
+const STAFF = {
+  profile: { id: 'u1', full_name: 'Bagus Contoh', role: 'staff' },
+  isAdmin: false, isHoldingAdmin: false, isExecutive: false,
+  isStaff: true, isLeader: false, departmentCode: 'SM', signOut: vi.fn(),
+};
+const ADMIN = { ...STAFF, profile: { id: 'u2', full_name: 'Ayu Admin', role: 'admin' }, isAdmin: true, isStaff: false };
+let auth = STAFF;
+vi.mock('../../context/AuthContext', () => ({ useAuth: () => auth }));
 vi.mock('../../context/DepartmentContext', () => ({
   useDepartmentContext: () => ({
     currentDept: 'SM', accessibleDepts: [], switchDept: vi.fn(), hasMultipleDepts: false,
@@ -23,7 +24,8 @@ vi.mock('../../context/CompanyContext', () => ({
     setActiveCompanyId: vi.fn(), canSwitchCompany: false, isHoldingContext: false, isSandbox: false,
   }),
 }));
-vi.mock('../../hooks/useDepartments', () => ({ useDepartments: () => ({ departments: [], loading: false }) }));
+let departments = [];
+vi.mock('../../hooks/useDepartments', () => ({ useDepartments: () => ({ departments, loading: false }) }));
 vi.mock('../../hooks/useDivisions', () => ({ useDivisions: () => ({ divisions: [], hierarchyEnabled: false }) }));
 vi.mock('../../hooks/usePermission', () => ({ usePermission: () => ({ can: () => false }) }));
 vi.mock('../common/Toast', () => ({ useToast: () => ({ toast: vi.fn() }) }));
@@ -31,7 +33,7 @@ vi.mock('../../lib/supabase', () => ({ supabase: null }));
 
 const { default: Sidebar } = await import('./Sidebar');
 
-const render = (ui) => rtlRender(<MemoryRouter initialEntries={['/workspace']}>{ui}</MemoryRouter>);
+const render = (ui, path = '/workspace') => rtlRender(<MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>);
 
 // Radix opens a menu on pointerdown rather than click.
 const openMenu = (trigger) => fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: 'mouse' });
@@ -152,5 +154,60 @@ describe('Sidebar collapse', () => {
 
     fireEvent.click(toggle);
     expect(screen.getByRole('button', { name: /Expand sidebar/i })).toHaveAttribute('aria-expanded', 'false');
+  });
+});
+
+describe('Admin department list', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    auth = ADMIN;
+    departments = [
+      { code: 'MKT', name: 'Marketing' },
+      { code: 'FIN', name: 'Finance' },
+      { code: 'OPS', name: 'Operations' },
+    ];
+  });
+  afterEach(() => {
+    cleanup();
+    auth = STAFF;
+    departments = [];
+  });
+
+  it('starts folded, showing only the department in view', () => {
+    render(<Sidebar />, '/dept/FIN/plans');
+
+    const toggle = screen.getByRole('button', { name: /Departments/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('link', { name: /Finance/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Marketing/ })).not.toBeInTheDocument();
+    // System stays reachable right below.
+    expect(screen.getByRole('link', { name: 'Admin Settings' })).toBeInTheDocument();
+  });
+
+  it('shows no department when none is open, until unfolded', () => {
+    render(<Sidebar />, '/dashboard');
+    // Department links read as their code, then their name.
+    expect(screen.queryByRole('link', { name: /^(MKT|FIN|OPS)/ })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Departments/ }));
+    for (const name of [/^MKT\s*Marketing$/, /^FIN\s*Finance$/, /^OPS\s*Operations$/]) {
+      expect(screen.getByRole('link', { name })).toBeInTheDocument();
+    }
+  });
+
+  it('remembers that the list was unfolded', () => {
+    render(<Sidebar />, '/dashboard');
+    fireEvent.click(screen.getByRole('button', { name: /Departments/ }));
+    expect(localStorage.getItem('sidebar_depts_open')).toBe('true');
+
+    cleanup();
+    render(<Sidebar />, '/dashboard');
+    expect(screen.getByRole('button', { name: /Departments/ })).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  it('names the fold button in the rail', () => {
+    localStorage.setItem('sidebar_collapsed', 'true');
+    render(<Sidebar />, '/dashboard');
+    expect(screen.getByRole('button', { name: 'Show all 3 departments' })).toBeInTheDocument();
   });
 });

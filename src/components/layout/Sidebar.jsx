@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import * as Tooltip from '@radix-ui/react-tooltip';
-import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, History, Shield, Gavel, Crown, Globe, ScrollText, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { Building2, LogOut, LayoutDashboard, ClipboardList, Table, Settings, Users, ListChecks, UserCircle, ChevronDown, ChevronRight, History, Shield, Gavel, Crown, Globe, ScrollText, Layers, Presentation, CalendarCheck, Activity, Network, Compass, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useDepartmentContext } from '../../context/DepartmentContext';
 import { useCompanyContext } from '../../context/CompanyContext';
@@ -11,7 +11,7 @@ import { useDivisions } from '../../hooks/useDivisions';
 import { usePermission } from '../../hooks/usePermission';
 import { supabase } from '../../lib/supabase';
 import { getLatestVersion } from '../../data/changelog';
-import { CORPORATE_THEME, SANDBOX_THEME, getSavedSidebarCollapsed, saveSidebarCollapsed } from '../../data/sidebarThemes';
+import { CORPORATE_THEME, SANDBOX_THEME, getSavedSidebarCollapsed, saveSidebarCollapsed, getSavedDeptsOpen, saveDeptsOpen } from '../../data/sidebarThemes';
 
 // A native <option> inherits its colour from the <select>, but the OS paints the open
 // list on its own background rather than the select's. The sidebar sets pale text for
@@ -116,6 +116,17 @@ export default function Sidebar() {
   const toggleCollapsed = () => {
     setCollapsed((previous) => {
       saveSidebarCollapsed(!previous);
+      return !previous;
+    });
+  };
+
+  // The department list grows with the company and used to push System, and Admin
+  // Settings with it, below the bottom of a 900px laptop screen. Folded, it shows only
+  // the department in view, so the menu keeps one height however many there are.
+  const [deptsOpen, setDeptsOpen] = useState(getSavedDeptsOpen);
+  const toggleDepts = () => {
+    setDeptsOpen((previous) => {
+      saveDeptsOpen(!previous);
       return !previous;
     });
   };
@@ -373,11 +384,32 @@ export default function Sidebar() {
             <NavItem {...navProps} to="/reports/submission-matrix" icon={CalendarCheck} label="Submission Matrix" active={isActive('/reports/submission-matrix')} />
             <NavItem {...navProps} to="/reports/usage-analytics" icon={Activity} label="Usage Analytics" active={isActive('/reports/usage-analytics')} className="mb-3" />
 
-            <GroupLabel {...navProps}>Departments</GroupLabel>
-            <div className="space-y-1">
+            {(() => {
+              const toggleName = deptsOpen ? 'Show only the current department' : `Show all ${departments.length} departments`;
+              return (
+                <RailTip label={toggleName} show={collapsed}>
+                  <button
+                    type="button"
+                    onClick={toggleDepts}
+                    aria-expanded={deptsOpen}
+                    aria-controls="sidebar-department-list"
+                    aria-label={collapsed ? toggleName : undefined}
+                    className={`w-full py-2.5 mb-1 rounded-lg transition-colors flex items-center gap-2 ${collapsed ? 'justify-center px-0' : 'px-3'} ${theme.navText} ${theme.navHover}`}
+                  >
+                    <Building2 className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+                    {!collapsed && <span className="text-sm flex-1 text-left">Departments</span>}
+                    {!collapsed && departments.length > 0 && <span className={`text-xs ${theme.textSecondary}`}>{departments.length}</span>}
+                    {deptsOpen
+                      ? <ChevronDown className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+                      : <ChevronRight className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />}
+                  </button>
+                </RailTip>
+              );
+            })()}
+            <div id="sidebar-department-list" className="space-y-1">
               {/* Three of these four branches are a sentence and nothing else, which a
                   64px rail cannot show. Only the list of departments survives collapsing. */}
-              {(isHoldingContext || deptLoading || departments.length === 0) && collapsed ? null
+              {(isHoldingContext || deptLoading || departments.length === 0) && (collapsed || !deptsOpen) ? null
                 : isHoldingContext ? (
                 <div className={`flex items-center gap-2 px-3 py-2 ${theme.textSecondary} text-xs`}>
                   <Globe className="w-3 h-3 text-amber-400 flex-shrink-0" aria-hidden="true" />
@@ -389,7 +421,7 @@ export default function Sidebar() {
                 <div className={`px-3 py-2 ${theme.textMuted} text-sm`}>No departments found</div>
               ) : (
                 <ul className="space-y-1">
-                  {departments.map((dept) => {
+                  {departments.filter((dept) => deptsOpen || isInDept(dept.code)).map((dept) => {
                     const inDept = isInDept(dept.code);
                     const dashboardPath = `/dept/${dept.code}/dashboard`;
                     const plansPath = `/dept/${dept.code}/plans`;

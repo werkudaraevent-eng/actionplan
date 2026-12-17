@@ -61,3 +61,13 @@ export function getSavedSidebarCollapsed() {
 export function saveSidebarCollapsed(collapsed) {
   localStorage.setItem('sidebar_collapsed', collapsed ? 'true' : 'false');
 }
+
+// Whether the admin department list is unfolded. Same kind of choice as the rail: it
+// stays on this device. Folded by default, so the menu fits a laptop screen.
+export function getSavedDeptsOpen() {
+  return localStorage.getItem('sidebar_depts_open') === 'true';
+}
+
+export function saveDeptsOpen(open) {
+  localStorage.setItem('sidebar_depts_open', open ? 'true' : 'false');
+}
